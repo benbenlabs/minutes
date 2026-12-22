@@ -1,0 +1,437 @@
+/* Flow within the project workspace at both side-panel and page widths. */
+.rg-shell {
+  container-type: inline-size;
+  min-width: 0;
+  max-width: 860px;
+  padding: var(--space-xs);
+  margin: 0 auto;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+.rg-shell,
+.rg-stack,
+.rg-grid,
+.rg-card,
+.rg-evidence {
+  display: grid;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-m);
+}
+.rg-shell :where(h2, h3, p, blockquote, pre) {
+  margin: 0;
+  line-height: 1.42;
+}
+.rg-shell h2 {
+  font-size: var(--font-size-500);
+  font-weight: 650;
+}
+.rg-shell h3 {
+  font-size: var(--font-size-400);
+  font-weight: 650;
+}
+.rg-shell :where(input, textarea, select, button, details) {
+  min-width: 0;
+  max-width: 100%;
+}
+.rg-shell :where(button, summary) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.rg-shell summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent-text);
+  padding: var(--space-s) 0;
+}
+.rg-shell summary:focus-visible,
+.rg-shell :where(input, select, button, textarea):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.rg-shell details[open] > :not(summary) {
+  margin-block: var(--space-xs) var(--space-s);
+}
+.rg-shell :where(h3, summary, button, input, select, textarea) {
+  scroll-margin-block: var(--space-m);
+}
+.rg-shell :where(button.button) {
+  min-height: 34px;
+  height: auto;
+  padding: 6px 10px;
+}
+.rg-line {
+  display: flex;
+  gap: var(--space-s);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.rg-line > * {
+  max-width: 100%;
+  min-width: 0;
+}
+.rg-state {
+  font-weight: 600;
+  color: var(--accent-text);
+}
+.rg-text {
+  font-weight: 600;
+  white-space: pre-wrap;
+}
+.rg-minor,
+.rg-status {
+  font-size: var(--font-size-200);
+  color: var(--muted);
+}
+.rg-status:empty,
+.rg-stack:empty,
+.rg-stack[hidden],
+.rg-line:empty {
+  display: none;
+}
+.rg-status {
+  color: var(--ok);
+}
+.rg-error {
+  color: var(--error);
+}
+.rg-alert {
+  color: var(--fg);
+  background: var(--warning-bg);
+  border-inline-start: 3px solid var(--warning);
+  padding: 6px 8px;
+  border-radius: var(--radius-s);
+}
+.rg-card {
+  background: var(--surface);
+  padding: var(--space-m);
+  border-radius: var(--radius-l);
+  border: 1px solid var(--border-subtle);
+  gap: var(--space-s);
+}
+.rg-card .rg-card {
+  padding: var(--space-s);
+  border-radius: var(--radius-s);
+}
+.rg-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  font-weight: 600;
+  gap: var(--space-xs);
+}
+.rg-field :where(input, select, textarea) {
+  font-weight: 400;
+  width: 100%;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-m);
+  min-height: 36px;
+  padding: 6px;
+}
+.rg-field textarea {
+  resize: vertical;
+  line-height: 1.45;
+  min-height: 86px;
+}
+.rg-check {
+  display: flex;
+  gap: var(--space-s);
+  align-items: flex-start;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.rg-check input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  accent-color: var(--accent);
+  margin: 0;
+}
+.rg-shell blockquote,
+.rg-shell pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font-family: var(--font-body);
+  font-size: var(--font-size-300);
+}
+.rg-shell pre {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: var(--space-m);
+  max-height: 42vh;
+  overflow: auto;
+}
+.rg-agenda-view:has(.rg-agenda-tools) {
+  gap: var(--space-s);
+}
+.rg-agenda-tools > button {
+  flex: 1 1 auto;
+}
+.rg-agenda-view :is(.rg-prose, pre) {
+  unicode-bidi: plaintext;
+}
+.rg-agenda-view pre:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.rg-export > *,
+.rg-export .rg-choices {
+  min-inline-size: 0;
+}
+.rg-export .rg-line > h3 {
+  flex: 1 1 auto;
+}
+.rg-export .rg-meta {
+  display: block;
+  margin-block-start: var(--space-xxs);
+}
+.rg-export .rg-choices .rg-check {
+  line-height: var(--line-height-300);
+}
+.rg-task {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-xs);
+}
+.rg-task + .rg-task {
+  border-block-start: 1px solid var(--border-subtle);
+}
+.rg-task .rg-issue-key,
+.rg-copy-label {
+  display: block;
+  color: var(--accent-text);
+  font-weight: 600;
+  margin-block-start: var(--space-xxs);
+  font-size: var(--font-size-200);
+}
+.rg-copy-label:empty,
+.rg-copies[hidden] {
+  display: none;
+}
+.rg-copies {
+  border-block-start: 1px solid var(--border-subtle);
+  padding-block-start: var(--space-s);
+  scroll-margin-block: var(--space-m);
+}
+.rg-copies .rg-minor {
+  flex: 1 1 14ch;
+  line-height: var(--line-height-200);
+}
+.rg-issue-list {
+  border-block-start: 1px solid var(--border-subtle);
+}
+.rg-issue-list .rg-stack {
+  gap: var(--space-s);
+}
+.rg-issue-list .rg-minor:empty {
+  display: none;
+}
+.rg-issue-list .rg-match {
+  scroll-margin-block: var(--space-m);
+}
+.rg-issue-list .rg-text {
+  margin-block-start: calc(-1 * var(--space-xs));
+  unicode-bidi: plaintext;
+}
+.rg-issue-list :is(h3, p):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+#project-workspace #project-register .rg-task .rg-link {
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-200);
+}
+.rg-preview {
+  scroll-margin-block: var(--space-m);
+  gap: var(--space-s);
+}
+.rg-preview pre {
+  border-radius: var(--radius-l);
+  line-height: 1.6;
+}
+.rg-preview pre:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.rg-preview p:empty {
+  display: none;
+}
+@container (min-width: 680px) {
+  .rg-export:has(.rg-preview) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+.rg-shell blockquote {
+  border-inline-start: 3px solid var(--brand-stroke);
+  padding-inline-start: var(--space-m);
+}
+/* The same private preview opens from Overview or Prepare. Keep the
+   destination below the action even when the panel is wide. */
+#project-workspace .pj-notes.rg-notes,
+#project-workspace .rg-notes-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-s);
+}
+#project-workspace .pj-notes.rg-notes {
+  padding: var(--space-m-nudge);
+}
+#project-workspace .rg-notes > button {
+  justify-self: start;
+}
+#project-workspace .rg-notes-preview > p:empty {
+  display: none;
+}
+#project-workspace .rg-notes-preview,
+#project-workspace .rg-notes-preview h3 {
+  scroll-margin-block: var(--space-m);
+}
+#project-workspace .rg-notes-preview h3 {
+  justify-self: start;
+  border-radius: var(--radius-s);
+}
+#project-workspace .rg-notes-preview .rg-check {
+  font-weight: 500;
+  align-items: center;
+  padding-block: var(--space-xs);
+}
+#project-workspace .rg-notes-preview .rg-check input {
+  min-height: 18px;
+}
+#project-workspace .rg-insertion {
+  min-inline-size: 0;
+  padding: var(--space-m-nudge);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#project-workspace .rg-current-notes {
+  color: var(--muted);
+}
+#project-workspace .rg-new-notes {
+  display: block;
+  max-block-size: 31vh;
+  overflow: auto;
+}
+#project-workspace .rg-new-notes::before {
+  display: block;
+  content: attr(aria-label);
+  margin-block-end: var(--space-xs);
+  border-block-start: 1px solid var(--brand-stroke);
+  padding-block-start: var(--space-xs);
+  font-size: var(--font-size-200);
+  font-weight: 600;
+  color: var(--accent-text);
+}
+#project-workspace .rg-notes-preview :is(h3, .rg-new-notes):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+@container (min-width:530px) {
+  .rg-card {
+    padding: var(--space-l);
+  }
+  .rg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rg-shell blockquote {
+    font-size: var(--font-size-400);
+  }
+}
+.rg-task .rg-due {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.rg-carry {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 4px 10px;
+  border-block-end: 1px solid var(--border-subtle);
+}
+.rg-carry > :empty {
+  display: none;
+}
+.rg-carry .rg-minor {
+  margin: 0;
+}
+.rg-carry .rg-task-current {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--ok);
+  font-weight: 600;
+  line-height: var(--line-height-300);
+}
+.rg-carry details .rg-card {
+  padding: 10px;
+}
+#project-register #agenda-carry {
+  color: var(--accent-text);
+}
+
+.rg-preview .rg-draft {
+  gap: var(--space-s);
+  scroll-margin-block: var(--space-m);
+}
+.rg-draft pre {
+  max-height: 24vh;
+  unicode-bidi: plaintext;
+}
+.rg-draft :is(details, .rg-line) {
+  min-inline-size: 0;
+}
+.rg-draft h3:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+
+/* Keep one set of draft controls in view while comparing task versions. */
+.rg-agenda:has(.rg-task-review) > .rg-carry,
+.rg-task-review > .rg-minor:empty {
+  display: none;
+}
+.rg-carry .rg-task-summary {
+  padding-inline-start: var(--space-s);
+  border-inline-start: 3px solid var(--brand-stroke);
+  line-height: var(--line-height-300);
+}
+.rg-carry .rg-task-summary strong {
+  color: var(--accent-text);
+}
+#project-workspace .rg-task-review .rg-card {
+  gap: var(--space-xs);
+}
+.rg-task-review .rg-check {
+  font-weight: 600;
+  align-items: flex-start;
+  line-height: var(--line-height-300);
+  padding-block: var(--space-xs);
+}
+.rg-task-review .rg-check span {
+  min-inline-size: 0;
+  unicode-bidi: plaintext;
+}
+#project-workspace .rg-task-review .rg-card:has(> .rg-check :checked) {
+  border-inline-start: 3px solid var(--brand-stroke);
+}
+.rg-task-review .rg-prose {
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+}
+.rg-task-review h3:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}

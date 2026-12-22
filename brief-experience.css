@@ -1,0 +1,595 @@
+/* Keep the writing surface and saved items together across panel widths. */
+#view-brief {
+  max-width: 980px;
+  margin: auto;
+}
+#view-brief > :is(.brief-card, .ai-assistant, .health-timeline-card) {
+  margin-inline: var(--gutter);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--sheet-radius);
+  padding-inline: clamp(12px, 4vw, 20px);
+}
+#brief-card {
+  padding-block: 12px;
+  overflow-wrap: anywhere;
+}
+#brief-card :is(.brief-heading, .brief-tools, .brief-save-row) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+#brief-title {
+  padding: 0;
+  font-size: 18px;
+  line-height: 24px;
+}
+#brief-card .brief-content {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 8px 0 12px;
+}
+#brief-card :is(.brief-editor, .brief-notes, .brief-section, .brief-item) {
+  min-width: 0;
+}
+#brief-card :is(.text-button, .button, select) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 32px;
+  font-size: 13px;
+  line-height: 18px;
+}
+#brief-card .button {
+  padding: 6px 11px;
+}
+#brief-card .text-button {
+  padding-inline: 6px;
+  --icon-size: 15px;
+}
+#brief-card :is(#brief-read-transcript, #brief-outline) {
+  color: var(--accent-text);
+  margin-inline-end: -6px;
+}
+#brief-card :is(.brief-tools label, h3) {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+#brief-overview {
+  display: block;
+  margin-block: 6px 8px;
+  padding: 10px 12px;
+  min-width: 0;
+  font-size: var(--reading-size, 16px);
+  line-height: 1.45;
+  border-radius: var(--radius-l);
+  caret-color: var(--accent-text);
+}
+#brief-overview:focus {
+  border-color: var(--brand-stroke);
+}
+#brief-draft-status {
+  flex: 1 1 96px;
+}
+#brief-draft-status.brief-unsaved {
+  color: var(--warning);
+}
+#brief-card .brief-notes {
+  border-block-start: 1px solid var(--border-subtle);
+  padding-block-start: 12px;
+}
+#brief-card #brief-add {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: transparent;
+  box-shadow: none;
+}
+#brief-card #brief-add:hover {
+  border-color: var(--brand-stroke);
+}
+#brief-card #brief-filter {
+  flex: 1 1 112px;
+  max-width: 220px;
+  width: auto;
+  padding-inline: 8px;
+  font-weight: 600;
+}
+#brief-help {
+  margin-block-start: 8px;
+  font-size: 13px;
+  line-height: 19px;
+}
+#brief-card .brief-sections:not(:empty) {
+  gap: 14px;
+  margin-block-start: 12px;
+}
+#brief-card .brief-section {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+#brief-card h3[data-icon] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-text);
+}
+#brief-card h3 span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+#brief-card .brief-list {
+  gap: 0;
+}
+#brief-card .brief-item {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding-block-start: 8px;
+  line-height: 21px;
+}
+#brief-card .brief-item + .brief-item {
+  margin-block-start: 5px;
+  border-block-start: 1px solid var(--border-subtle);
+}
+#brief-card .brief-item p {
+  white-space: pre-wrap;
+}
+#brief-card .action-check input:checked + span {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+#brief-card .brief-collapsed :is(p:first-child, .action-check span),
+#brief-card .brief-source {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+#brief-card .brief-source {
+  -webkit-line-clamp: 2;
+  border-inline-start: 2px solid var(--border);
+  padding-inline-start: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 19px;
+}
+#brief-card .brief-item-actions {
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-inline-start: -6px;
+}
+#brief-card .brief-item-actions .text-button {
+  min-height: 28px;
+}
+#brief-card :is(.brief-more, [data-icon="link2"]) {
+  color: var(--accent-text);
+}
+#brief-card .brief-more {
+  margin-inline-start: -6px;
+}
+#brief-stats {
+  border-block-start: 1px solid var(--border-subtle);
+  padding-block-start: 10px;
+  color: var(--subtle);
+}
+@media (min-width: 780px) {
+  #brief-card .brief-content {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 22px;
+  }
+  #brief-card .brief-notes {
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--border-subtle);
+    padding-block-start: 0;
+    padding-inline-start: 22px;
+  }
+  #brief-overview {
+    min-height: clamp(220px, 30dvh, 380px);
+  }
+}
+@media (forced-colors: active) {
+  #brief-card #brief-add,
+  #view-brief > :is(.brief-card, .ai-assistant, .health-timeline-card) {
+    border-color: ButtonText;
+  }
+}
+
+#brief-card .brief-unlinked {
+  color: var(--muted);
+  font-size: var(--font-size-200);
+}
+#ai-assistant #ai-context {
+  min-inline-size: 0;
+  border-block: 1px solid var(--border-subtle);
+  padding: 4px 0;
+}
+#ai-context summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent-text);
+  font-size: var(--font-size-300);
+  padding: 6px 0;
+  min-block-size: 32px;
+}
+#ai-context-hint {
+  display: block;
+  margin-inline-start: 16px;
+  color: var(--muted);
+  font-size: var(--font-size-200);
+  font-weight: 400;
+}
+#ai-context[open] #ai-context-hint {
+  display: none;
+}
+#ai-assistant #ai-context label {
+  display: flex;
+  gap: 8px;
+  font-size: var(--font-size-300);
+  font-weight: 400;
+  min-block-size: 36px;
+  align-items: center;
+}
+#ai-assistant #ai-context input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  accent-color: var(--brand-stroke);
+}
+#ai-context p {
+  margin: 4px 0 8px;
+}
+
+#brief-card.manual-note #brief-overview {
+  min-height: clamp(160px, 32vh, 320px);
+}
+#open-note,
+#brief-new-note {
+  margin-block: 12px;
+}
+
+/* A standalone note has a single primary writing surface and one save status. */
+#brief-card.manual-note .brief-heading {
+  position: absolute;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#brief-card.manual-note .brief-content {
+  padding-top: 0;
+}
+#brief-card.manual-note #brief-entry-label {
+  color: var(--fg);
+  font: 600 17px/24px var(--font-body);
+}
+
+/* A single, shared writing surface can sit beside a wider transcript. */
+#paired-notes[hidden],
+#show-notes[hidden],
+#brief-alongside[hidden] {
+  display: none;
+}
+@media (min-width: 760px) {
+  #workspace #view-transcript.paired:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.58fr) minmax(286px, 1fr);
+    align-items: start;
+    max-width: 1120px;
+    padding-inline-end: var(--gutter);
+  }
+  #caption-column {
+    min-width: 0;
+  }
+  #paired-notes {
+    --notes-top: calc(var(--pinned-call) + var(--pinned-nav) + 12px);
+    position: sticky;
+    top: var(--notes-top);
+    min-width: 0;
+    max-height: max(230px, calc(100dvh - var(--notes-top) - 16px));
+    overflow: auto;
+    margin-block-end: 24px;
+    padding: 12px 16px 16px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--sheet-radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-2);
+  }
+  #paired-notes :is(.paired-heading, .brief-tools, .brief-save-row) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  #paired-notes .paired-heading {
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  #paired-notes .brief-tools label {
+    font-weight: 600;
+    font-size: 15px;
+  }
+  #paired-notes #brief-overview {
+    width: 100%;
+    line-height: 1.5;
+    min-height: 90px;
+    height: clamp(140px, calc(100dvh - var(--notes-top) - 214px), 480px);
+    resize: vertical;
+  }
+  #paired-notes .brief-save-row {
+    margin-top: 4px;
+  }
+  #paired-notes .legal-note {
+    margin: 0;
+  }
+  #paired-notes #brief-save {
+    min-height: 34px;
+  }
+  #workspace .paired .jump-live {
+    right: 69%;
+  }
+  #brief-alongside {
+    margin-inline-start: auto;
+  }
+  #show-notes {
+    min-height: 32px;
+  }
+}
+@media (min-width: 760px) and (max-height: 515px) {
+  #paired-notes {
+    position: static;
+  }
+}
+
+/* Notes waiting in this window. Keep the list compact alongside search. */
+#pending-notes {
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  margin: 0 0 12px;
+  padding: 8px 12px;
+}
+.draft-shelf-head,
+#pending-list > div,
+#pending-pages,
+.draft-choices {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  flex-wrap: wrap;
+}
+#pending-notes :is(h3, small, span),
+#draft-review p {
+  margin: 0;
+}
+#pending-notes h3 {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--warning);
+}
+#pending-notes :is(small, span),
+#draft-origin {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+}
+#pending-list > div,
+#pending-pages {
+  padding-top: 6px;
+  margin-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+}
+#pending-list > div > div {
+  flex: 1 0 min(110px, 100%);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+}
+#pending-notes .text-button,
+#draft-review .text-button {
+  min-height: 34px;
+  font-size: 13px;
+  padding-inline: 3px;
+}
+#draft-review {
+  width: min(710px, calc(100% - 24px));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.draft-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: clamp(12px, 4vw, 20px);
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+#draft-review .draft-shelf-head {
+  gap: 4px;
+}
+#draft-review h2 {
+  font-size: 18px;
+  line-height: 24px;
+}
+#draft-review .draft-versions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(262px, 100%), 1fr));
+  gap: 10px;
+}
+#draft-review label {
+  min-width: 0;
+  font-weight: 600;
+  font-size: 14px;
+}
+#draft-review textarea {
+  width: 100%;
+  min-height: 84px;
+  height: clamp(84px, 20vh, 235px);
+  resize: vertical;
+  margin-top: 5px;
+  font-size: var(--reading-size, 16px);
+  font-weight: 400;
+  padding: 10px;
+  line-height: 1.45;
+}
+#draft-review #draft-alert {
+  color: var(--warning);
+}
+#draft-alert:empty {
+  display: none;
+}
+.draft-choices {
+  justify-content: flex-start;
+}
+#draft-review .draft-choices .button {
+  font-size: 14px;
+  min-height: 36px;
+  padding-inline: 10px;
+}
+@media (max-width: 410px) {
+  #draft-review .draft-choices > button {
+    flex-grow: 1;
+  }
+}
+
+#save[data-draft] {
+  color: var(--warning);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#save[data-draft]::before {
+  content: "";
+}
+#save[data-note-busy] {
+  color: var(--warning);
+}
+#save[data-note-busy]::before {
+  content: "";
+}
+
+#brief-card #brief-agenda,
+#paired-notes #brief-agenda {
+  margin-inline-start: auto;
+  color: var(--accent-text);
+}
+#brief-card #brief-agenda:not([hidden]) ~ .text-button,
+#paired-notes #brief-agenda:not([hidden]) ~ .text-button {
+  margin-inline-start: 0;
+}
+@media (max-width: 360px) {
+  .brief-tools #brief-agenda::before {
+    display: none;
+  }
+}
+
+#brief-project-options .brief-agenda-pref small {
+  display: block;
+  margin-top: var(--space-xs);
+  color: var(--muted);
+  font: 400 12px/16px var(--font-body);
+}
+#brief-project-options .brief-agenda-pref {
+  border-top: var(--stroke-thin) solid var(--border-subtle);
+  margin-top: var(--space-s);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-s);
+  font-size: 13px;
+  line-height: 18px;
+  padding-block: var(--space-s);
+  min-height: 36px;
+  cursor: pointer;
+}
+#brief-project-agenda {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--brand-stroke);
+}
+#note-composer-agenda,
+#brief-agenda-guide {
+  min-width: 0;
+  margin-bottom: var(--space-s);
+  padding-inline: var(--space-m);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+#note-composer-agenda-title,
+#brief-agenda-title {
+  padding-block: var(--space-s);
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 36px;
+}
+#note-composer-agenda-lines,
+#brief-agenda-lines {
+  border-top: 1px solid var(--border-subtle);
+  font-size: 14px;
+  line-height: 20px;
+  max-height: clamp(66px, 16dvh, 180px);
+  overflow: auto;
+  padding-block: var(--space-xs);
+  margin: 0;
+  white-space: pre-wrap;
+}
+#brief-agenda-hint {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 17px;
+  margin: 0 0 var(--space-s);
+}
+
+/* Disconnected, optional drafting stays below the writing surface. */
+#note-ai-show {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  text-align: start;
+  gap: var(--space-s);
+  margin: var(--space-s) var(--space-l);
+  padding: var(--space-s);
+  max-width: calc(100% - 2 * var(--space-l));
+  min-height: 40px;
+}
+#note-ai-show span {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: var(--font-size-200);
+}
+#note-ai-show::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  border-inline-end: 1.5px solid;
+  border-block-end: 1.5px solid;
+  margin: -3px 4px 0 1px;
+}
+.note-ai-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+#ai-assistant-title {
+  scroll-margin-top: 92px;
+}

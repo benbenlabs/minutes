@@ -1,0 +1,318 @@
+/*!
+Lucide React 0.510.0. Generated locally by scripts/generate-interface-icons.mjs.
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+*/
+[data-icon]:not(.avatar)::before {
+  content: "";
+  display: inline-block;
+  inline-size: var(--icon-size, 16px);
+  block-size: var(--icon-size, 16px);
+  flex: none;
+  background: currentColor;
+  mask: url("interface-icons.svg") var(--icon-slot) center / 9400% 100%
+    no-repeat;
+  vertical-align: -0.16em;
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  [data-icon]:not(.avatar)::before {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+}
+[data-icon="bookmark"] {
+  --icon-slot: 0%;
+}
+[data-icon="bookmark-check"] {
+  --icon-slot: 1.075268817%;
+}
+[data-icon="flag"] {
+  --icon-slot: 2.150537634%;
+}
+[data-icon="camera"] {
+  --icon-slot: 3.225806452%;
+}
+[data-icon="presentation"] {
+  --icon-slot: 4.301075269%;
+}
+[data-icon="pause"] {
+  --icon-slot: 5.376344086%;
+}
+[data-icon="play"] {
+  --icon-slot: 6.451612903%;
+}
+[data-icon="square"] {
+  --icon-slot: 7.52688172%;
+}
+[data-icon="check-check"] {
+  --icon-slot: 8.602150538%;
+}
+[data-icon="cloud-off"] {
+  --icon-slot: 9.677419355%;
+}
+[data-icon="circle-check"] {
+  --icon-slot: 10.752688172%;
+}
+[data-icon="info"] {
+  --icon-slot: 11.827956989%;
+}
+[data-icon="shield-check"] {
+  --icon-slot: 12.903225806%;
+}
+[data-icon="lock-keyhole"] {
+  --icon-slot: 13.978494624%;
+}
+[data-icon="clock3"] {
+  --icon-slot: 15.053763441%;
+}
+[data-icon="activity"] {
+  --icon-slot: 16.129032258%;
+}
+[data-icon="list-checks"] {
+  --icon-slot: 17.204301075%;
+}
+[data-icon="message-square-text"] {
+  --icon-slot: 18.279569892%;
+}
+[data-icon="notebook-pen"] {
+  --icon-slot: 19.35483871%;
+}
+[data-icon="house"] {
+  --icon-slot: 20.430107527%;
+}
+[data-icon="messages-square"] {
+  --icon-slot: 21.505376344%;
+}
+[data-icon="panel-right"] {
+  --icon-slot: 22.580645161%;
+}
+[data-icon="panel-right-close"] {
+  --icon-slot: 23.655913978%;
+}
+[data-icon="folder-open"] {
+  --icon-slot: 24.731182796%;
+}
+[data-icon="calendar-days"] {
+  --icon-slot: 25.806451613%;
+}
+[data-icon="users"] {
+  --icon-slot: 26.88172043%;
+}
+[data-icon="search"] {
+  --icon-slot: 27.956989247%;
+}
+[data-icon="chevrons-up-down"] {
+  --icon-slot: 29.032258065%;
+}
+[data-icon="chevron-right"] {
+  --icon-slot: 30.107526882%;
+}
+[data-icon="chevron-down"] {
+  --icon-slot: 31.182795699%;
+}
+[data-icon="arrow-right"] {
+  --icon-slot: 32.258064516%;
+}
+[data-icon="arrow-up-right"] {
+  --icon-slot: 33.333333333%;
+}
+[data-icon="mic-off"] {
+  --icon-slot: 34.408602151%;
+}
+[data-icon="audio-lines"] {
+  --icon-slot: 35.483870968%;
+}
+[data-icon="file-text"] {
+  --icon-slot: 36.559139785%;
+}
+[data-icon="file-up"] {
+  --icon-slot: 37.634408602%;
+}
+[data-icon="file-down"] {
+  --icon-slot: 38.709677419%;
+}
+[data-icon="copy"] {
+  --icon-slot: 39.784946237%;
+}
+[data-icon="download"] {
+  --icon-slot: 40.860215054%;
+}
+[data-icon="ellipsis"] {
+  --icon-slot: 41.935483871%;
+}
+[data-icon="sliders-horizontal"] {
+  --icon-slot: 43.010752688%;
+}
+[data-icon="rotate-ccw"] {
+  --icon-slot: 44.086021505%;
+}
+[data-icon="book-open"] {
+  --icon-slot: 45.161290323%;
+}
+[data-icon="library"] {
+  --icon-slot: 46.23655914%;
+}
+[data-icon="list-filter"] {
+  --icon-slot: 47.311827957%;
+}
+[data-icon="history"] {
+  --icon-slot: 48.387096774%;
+}
+[data-icon="lightbulb"] {
+  --icon-slot: 49.462365591%;
+}
+[data-icon="user-round"] {
+  --icon-slot: 50.537634409%;
+}
+[data-icon="send"] {
+  --icon-slot: 51.612903226%;
+}
+[data-icon="clipboard-list"] {
+  --icon-slot: 52.688172043%;
+}
+[data-icon="square-pen"] {
+  --icon-slot: 53.76344086%;
+}
+[data-icon="keyboard"] {
+  --icon-slot: 54.838709677%;
+}
+[data-icon="sliders-vertical"] {
+  --icon-slot: 55.913978495%;
+}
+[data-icon="settings2"] {
+  --icon-slot: 56.989247312%;
+}
+[data-icon="zap"] {
+  --icon-slot: 58.064516129%;
+}
+[data-icon="circle-help"] {
+  --icon-slot: 59.139784946%;
+}
+[data-icon="plus"] {
+  --icon-slot: 60.215053763%;
+}
+[data-icon="x"] {
+  --icon-slot: 61.290322581%;
+}
+[data-icon="text-select"] {
+  --icon-slot: 62.365591398%;
+}
+[data-icon="shield"] {
+  --icon-slot: 63.440860215%;
+}
+[data-icon="globe"] {
+  --icon-slot: 64.516129032%;
+}
+[data-icon="video"] {
+  --icon-slot: 65.591397849%;
+}
+[data-icon="align-left"] {
+  --icon-slot: 66.666666667%;
+}
+[data-icon="message-circle-question"] {
+  --icon-slot: 67.741935484%;
+}
+[data-icon="sparkles"] {
+  --icon-slot: 68.817204301%;
+}
+[data-icon="target"] {
+  --icon-slot: 69.892473118%;
+}
+[data-icon="scan-line"] {
+  --icon-slot: 70.967741935%;
+}
+[data-icon="eye"] {
+  --icon-slot: 72.043010753%;
+}
+[data-icon="eye-off"] {
+  --icon-slot: 73.11827957%;
+}
+[data-icon="pen-line"] {
+  --icon-slot: 74.193548387%;
+}
+[data-icon="layout-template"] {
+  --icon-slot: 75.268817204%;
+}
+[data-icon="calendar-check"] {
+  --icon-slot: 76.344086022%;
+}
+[data-icon="list-todo"] {
+  --icon-slot: 77.419354839%;
+}
+[data-icon="layers"] {
+  --icon-slot: 78.494623656%;
+}
+[data-icon="clipboard-check"] {
+  --icon-slot: 79.569892473%;
+}
+[data-icon="corner-down-left"] {
+  --icon-slot: 80.64516129%;
+}
+[data-icon="external-link"] {
+  --icon-slot: 81.720430108%;
+}
+[data-icon="chevron-left"] {
+  --icon-slot: 82.795698925%;
+}
+[data-icon="circle-pause"] {
+  --icon-slot: 83.870967742%;
+}
+[data-icon="badge-check"] {
+  --icon-slot: 84.946236559%;
+}
+[data-icon="arrow-left"] {
+  --icon-slot: 86.021505376%;
+}
+[data-icon="arrow-down"] {
+  --icon-slot: 87.096774194%;
+}
+[data-icon="arrow-up"] {
+  --icon-slot: 88.172043011%;
+}
+[data-icon="notepad-text"] {
+  --icon-slot: 89.247311828%;
+}
+[data-icon="briefcase-business"] {
+  --icon-slot: 90.322580645%;
+}
+[data-icon="graduation-cap"] {
+  --icon-slot: 91.397849462%;
+}
+[data-icon="handshake"] {
+  --icon-slot: 92.47311828%;
+}
+[data-icon="user-round-search"] {
+  --icon-slot: 93.548387097%;
+}
+[data-icon="file-check2"] {
+  --icon-slot: 94.623655914%;
+}
+[data-icon="panel-left"] {
+  --icon-slot: 95.698924731%;
+}
+[data-icon="settings"] {
+  --icon-slot: 96.774193548%;
+}
+[data-icon="list"] {
+  --icon-slot: 97.849462366%;
+}
+[data-icon="check"] {
+  --icon-slot: 98.924731183%;
+}
+[data-icon="link2"] {
+  --icon-slot: 100%;
+}

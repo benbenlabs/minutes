@@ -1,0 +1,29 @@
+name: Documentation correction
+description: Suggest clearer instructions or report a broken guide topic.
+title: "[Docs] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Use fictional examples only. Omit names, meeting links, personal or work data, private screenshots, credentials and recovery files. For a security or privacy concern, stop here and follow the [confidential reporting instructions](https://github.com/benbenlabs/minutes/blob/main/SECURITY.md).
+  - type: input
+    id: topic
+    attributes:
+      label: Topic or file
+      description: Give the article title, topic ID or repository path only.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is unclear?
+      description: Describe the missed step, stale wording or navigation problem.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Suggested change
+      description: Offer wording or a short fictional example if possible.
+    validations:
+      required: false

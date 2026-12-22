@@ -1,0 +1,43 @@
+name: Bug report
+description: Describe a reproducible product problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Use fictional examples only. Omit names, meeting links, personal or work data, private screenshots, credentials and recovery files. For a security or privacy concern, stop here and follow the [confidential reporting instructions](https://github.com/benbenlabs/minutes/blob/main/SECURITY.md).
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Give the Minutes version, browser version, operating system and whether you used the extension or companion.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Use a short fictional example starting from a clean profile.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: Describe the outcome you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Observed result
+      description: Describe the difference and any safe error code. Leave out the original content.
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Workaround
+      description: What helped, if anything?
+    validations:
+      required: false

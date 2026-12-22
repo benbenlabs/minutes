@@ -1,0 +1,218 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@import "./theme.generated.css";
+
+/* Keep the production utility set independent of private tooling and fixtures. */
+@source "./**/*.tsx";
+@source "./**/*.ts";
+@source not "./**/*.test.ts";
+
+/* Tailwind utilities resolve to the Fluent Teams tokens that theme.generated.css
+   carries from the root theme.js (see docs/TEAMS_UI_PARITY.md), so a meeting
+   opened from the extension's side panel keeps the same type ramp, grid, radii,
+   shadows and semantic colors on the website. */
+@theme {
+  --font-display: var(--font-body);
+  --font-sans: var(--font-body);
+
+  /* 4px grid: spacingHorizontalXS is the base of every spacing utility. */
+  --spacing: var(--space-xs);
+
+  /* Fluent type ramp. Sizes outside it are not generated. */
+  --text-*: initial;
+  --text-xs: var(--font-size-200); /* caption1 12/16 */
+  --text-xs--line-height: var(--line-height-200);
+  --text-sm: var(--font-size-300); /* body1 14/20 */
+  --text-sm--line-height: var(--line-height-300);
+  --text-base: var(--font-size-400); /* body2, subtitle2 16/22 */
+  --text-base--line-height: var(--line-height-400);
+  --text-lg: var(--font-size-500); /* subtitle1 20/28 */
+  --text-lg--line-height: var(--line-height-500);
+  --text-xl: var(--font-size-500); /* subtitle1 20/28 */
+  --text-xl--line-height: var(--line-height-500);
+  --text-2xl: var(--font-size-600); /* title3 24/32 */
+  --text-2xl--line-height: var(--line-height-600);
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-pressed: var(--surface-pressed);
+  --color-subtle-hover: var(--subtle-hover);
+  --color-subtle-pressed: var(--subtle-pressed);
+  --color-elevated: var(--elevated);
+  --color-fg: var(--fg);
+  --color-fg-disabled: var(--fg-disabled);
+  --color-bg-disabled: var(--bg-disabled);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-border-disabled: var(--border-disabled);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-pressed: var(--accent-pressed);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-brand-stroke: var(--brand-stroke);
+  --color-focus: var(--focus);
+  --color-focus-inner: var(--focus-inner);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-error: var(--error);
+  --color-live: var(--live);
+  --color-ok: var(--ok);
+  --color-avatar-fg: var(--avatar-fg);
+  --color-backdrop: var(--backdrop);
+
+  --color-spk-0: var(--spk-0);
+  --color-spk-1: var(--spk-1);
+  --color-spk-2: var(--spk-2);
+  --color-spk-3: var(--spk-3);
+  --color-spk-4: var(--spk-4);
+  --color-spk-5: var(--spk-5);
+}
+
+/* These Fluent token names share a namespace with Tailwind's own theme
+   variables (--font-mono, --radius-*, --shadow-*). Inline references keep the
+   utilities pointing at the generated :root tokens without re-declaring them. */
+@theme inline reference {
+  --font-mono: var(--font-mono); /* fontFamilyMonospace */
+
+  --radius-*: initial;
+  --radius-xs: var(--radius-s); /* borderRadiusSmall 2px */
+  --radius-sm: var(--radius-m); /* borderRadiusMedium 4px: controls, cards, menus */
+  --radius-md: var(--radius-m);
+  --radius-lg: var(--radius-xl); /* borderRadiusXLarge 8px: dialogs */
+  --radius-xl: var(--radius-xl);
+
+  --shadow-*: initial;
+  --shadow-4: var(--shadow-4);
+  --shadow-8: var(--shadow-8);
+  --shadow-16: var(--shadow-16);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Clipping keeps sticky controls relative to the viewport. */
+  :is(html, body) {
+    min-block-size: 100%;
+    overflow-x: clip;
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+  }
+
+  #app {
+    min-block-size: 100%;
+    overflow-x: clip;
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+  }
+
+  body {
+    font: var(--font-size-300) / var(--line-height-300) var(--font-sans);
+  }
+
+  :is(h1, h2, h3) {
+    font-weight: 600;
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+  :is(button, [role=button]):not(:disabled) { cursor: pointer; }
+
+  ::selection {
+    color: var(--color-fg);
+    background-color: color-mix(in oklab, var(--color-accent) 35%, transparent);
+  }
+
+  :focus-visible {
+    outline: solid var(--stroke-thick) var(--color-focus);
+    outline-offset: 0;
+  }
+}
+
+.transcript-copy {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* Fluent Toast surface (Background1, Stroke2, shadow16). Keep footer navigation
+   clear and make an obstructing notification dismissible with a 32px target. */
+[data-sonner-toast].sm-notification[data-styled="true"] {
+  min-height: 4rem;
+  padding-inline-end: 4rem;
+  max-height: var(--sm-notification-max-height, calc(100dvh - 7rem));
+  overflow-y: auto;
+  align-items: flex-start;
+  color: var(--color-fg);
+  background: var(--color-surface);
+  border-color: var(--color-border-subtle);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-16);
+  opacity: 1;
+  /* Moving/fading stacked text over other messages obscures both. Keep the
+     measured, expanded positions immediate; only non-layout emphasis animates. */
+  transition: box-shadow 150ms ease-out;
+}
+
+/* Sonner leaves overflow/outgoing items mounted for bookkeeping. Opacity alone
+   still exposes their tab stops and accessibility nodes. Preserve measurement
+   geometry without allowing invisible messages or buttons to receive focus. */
+[data-sonner-toast].sm-notification[data-visible="false"],
+[data-sonner-toast].sm-notification[data-removed="true"],
+[data-sonner-toast].sm-notification[data-mounted="false"],
+[data-sonner-toast].sm-notification[data-expanded="false"][data-front="false"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+[data-sonner-toast].sm-notification[data-styled="true"] [data-description] {
+  color: inherit;
+}
+
+[data-sonner-toast].sm-notification[data-styled="true"] [data-close-button] {
+  inset-inline-start: auto;
+  inset-inline-end: 0.5rem;
+  top: 0.5rem;
+  width: 2rem;
+  height: 2rem;
+  transform: none;
+  color: var(--color-fg);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  border-radius: var(--radius-m);
+}
+
+[data-sonner-toast].sm-notification[data-styled="true"] [data-close-button]:hover {
+  background: var(--color-subtle-hover);
+}
+
+[data-sonner-toast].sm-notification[data-styled="true"] [data-close-button]:focus-visible {
+  outline: var(--stroke-thick) solid var(--color-focus);
+  outline-offset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.00001s !important;
+    animation-iteration-count: 1 !important;
+    animation-duration: 0.00001s !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .speaker-avatar {
+    background-color: Canvas;
+    border: thin solid CanvasText;
+    color: CanvasText;
+  }
+  :is([role="button"], input, button, textarea, select) { forced-color-adjust: auto; }
+}

@@ -1,0 +1,479 @@
+/* Two layers. The file picker and video are temporary and opt-in. */
+dialog.clip-viewer {
+  --clip-pad: clamp(12px, 4vw, 20px);
+  max-width: 100%;
+  width: min(42rem, calc(100% - 20px));
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+dialog.clip-viewer[open] {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+}
+.clip-viewer :is(h2, h3, p) {
+  margin: 0;
+}
+.clip-viewer header {
+  padding: var(--space-m) var(--clip-pad);
+  border-bottom: var(--stroke-thin) solid var(--border-subtle);
+}
+.clip-viewer .clip-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs) var(--space-s);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  min-width: 0;
+}
+#clip-discard,
+#clip-discard-question {
+  width: 100%;
+}
+.clip-viewer .clip-muted,
+#clip-time {
+  font-size: 13px;
+  line-height: var(--line-height-300);
+  color: var(--muted);
+}
+.clip-viewer p:empty {
+  display: none;
+}
+#clip-body,
+#clip-watch {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  grid-auto-rows: max-content;
+  gap: var(--space-s);
+}
+#clip-body {
+  min-height: 0;
+  padding: var(--space-s) var(--clip-pad) var(--clip-pad);
+  overflow: auto;
+  overscroll-behavior: contain;
+  /* A cue update must never scroll the controls under a held pointer. */
+  overflow-anchor: none;
+  scroll-padding: var(--space-m);
+}
+#clip-private {
+  color: var(--ok);
+  font-weight: 600;
+}
+#clip-choose.text-button,
+#subtitle-export-video {
+  font-size: var(--font-size-300);
+  font-weight: 600;
+  padding-inline: var(--space-xs);
+}
+#clip-error,
+#clip-failure,
+#clip-warning:not(:empty) {
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius-m);
+  background: var(--error-bg);
+  color: var(--error);
+}
+#clip-warning:not(:empty) {
+  color: var(--warning);
+  background: var(--warning-bg);
+}
+#clip-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  align-items: center;
+  border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
+  background: #12131c;
+  overflow: hidden;
+}
+#clip-stage video,
+#clip-out video {
+  display: block;
+  width: 100%;
+  max-height: min(39dvh, 24rem);
+  margin-inline: auto;
+  object-fit: contain;
+}
+#clip-words {
+  padding: var(--space-s) var(--space-m);
+  margin-top: calc(-1 * var(--space-s));
+  /* Reserve three readable lines. Overlapping or longer cues scroll in
+     place so the seek and listen controls don't jump during playback. */
+  height: clamp(
+    calc(3 * var(--line-height-400) + 2 * var(--space-s)),
+    12dvh,
+    148px
+  );
+  align-content: safe center;
+  overflow: auto;
+  border-radius: 0 0 var(--sheet-radius) var(--sheet-radius);
+  text-align: center;
+  font-size: var(--font-size-400);
+  line-height: var(--line-height-400);
+  color: var(--fg);
+  background: var(--accent-soft);
+}
+#clip-words p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+#clip-words:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+#clip-watch .text-button {
+  min-height: var(--control-height);
+  padding-inline: var(--space-xs);
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-200);
+  font-weight: 600;
+}
+#clip-watch .text-button:disabled {
+  color: var(--fg-disabled);
+  cursor: default;
+}
+#clip-play {
+  min-width: 5rem;
+}
+#clip-listen {
+  /* Keep the press target steady as its label changes. */
+  width: min(8.5rem, 100%);
+  padding-inline: var(--space-xs);
+  font-size: var(--font-size-200);
+  user-select: none;
+  touch-action: none;
+}
+#clip-listen[data-sound="on"] {
+  color: var(--warning);
+  border-color: currentColor;
+  background: var(--warning-bg);
+}
+#clip-time {
+  margin-inline-start: auto;
+}
+#clip-seek,
+#clip-position {
+  height: 24px;
+  min-height: 24px;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  background: none;
+  box-shadow: none;
+  accent-color: var(--accent);
+}
+#clip-guide,
+#clip-find-field,
+#clip-find-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-xs) var(--space-s);
+}
+#clip-guide {
+  border-top: var(--stroke-thin) solid var(--border-subtle);
+  padding-top: var(--space-s);
+}
+#clip-find {
+  color: var(--accent-text);
+}
+#clip-find-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xs);
+}
+#clip-query {
+  min-width: 0;
+  min-height: var(--control-height);
+  height: var(--control-height-large);
+  max-height: max(var(--control-height-large), 18dvh);
+  padding: var(--space-s-nudge) var(--space-s);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-300);
+}
+#clip-find-field .large-input-message {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+#clip-find-actions {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+#clip-find-count,
+#clip-find-help {
+  text-align: center;
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-200);
+}
+#clip-find-count {
+  font-weight: 600;
+  color: var(--fg);
+}
+#clip-jump {
+  gap: var(--space-xs);
+  justify-content: center;
+}
+#clip-jump label {
+  font-size: var(--font-size-200);
+  color: var(--fg);
+}
+#clip-number {
+  width: 5rem;
+  min-width: 0;
+  padding-inline: var(--space-xs);
+  height: var(--control-height);
+  font-variant-numeric: tabular-nums;
+}
+#clip-info {
+  text-wrap: balance;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+@media (width < 361px) {
+  #clip-info {
+    font-size: var(--font-size-200);
+    line-height: var(--line-height-200);
+  }
+  #clip-guide,
+  #clip-find-actions,
+  #clip-watch .clip-row {
+    column-gap: var(--space-xs);
+  }
+  #clip-time {
+    font-size: var(--font-size-200);
+  }
+  #clip-jump label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #clip-play {
+    min-width: 4.25rem;
+  }
+}
+@media (height < 640px) {
+  .clip-viewer header {
+    padding-block: var(--space-s);
+  }
+  #clip-stage video {
+    max-height: 32dvh;
+  }
+  #clip-watch {
+    gap: var(--space-s-nudge);
+  }
+  #clip-words {
+    margin-top: calc(-1 * var(--space-s-nudge));
+  }
+}
+
+/* Optional time marks stay in the source player, outside the clip editor. */
+#clip-marks-actions,
+#clip-marks-text {
+  margin-block: var(--space-s);
+}
+#clip-marks-text,
+#clip-marks-list input {
+  min-width: 0;
+  width: 100%;
+  padding-inline: var(--space-s);
+}
+#clip-marks-list {
+  max-height: max(9rem, 30dvh);
+  overflow: auto;
+  margin: 0;
+  padding: var(--space-xs);
+  scroll-padding: var(--space-s);
+}
+#clip-marks-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-xs);
+  padding-block: var(--space-xs);
+}
+#clip-marks-list .button {
+  justify-self: start;
+  font-variant-numeric: tabular-nums;
+}
+#clip-marks-list .large-input-message {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+@media (width < 460px) {
+  #clip-marks-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  #clip-marks-list input {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  #clip-marks-list .large-input-message {
+    grid-row: 3;
+  }
+}
+
+/* A private working range, a cancellable render, and the exact output. */
+#clip-stage.clip-solo,
+#clip-out {
+  border-radius: var(--sheet-radius);
+  overflow: hidden;
+}
+#clip-out {
+  min-width: 0;
+  background: #12131c;
+}
+#clip-out video {
+  max-height: min(32dvh, 21rem);
+}
+#clip-cut,
+#clip-ranges,
+#clip-review,
+#clip-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-s);
+  min-width: 0;
+}
+#clip-cut :is(h3, summary) {
+  color: var(--fg);
+  font-size: var(--font-size-400);
+  font-weight: 600;
+}
+#clip-cut summary,
+#clip-marks summary {
+  padding: var(--space-s) 0;
+  color: var(--accent-text);
+  font-size: var(--font-size-300);
+  font-weight: 600;
+  cursor: pointer;
+}
+#clip-marks,
+#clip-sidecar,
+#clip-trim {
+  border-top: var(--stroke-thin) solid var(--border-subtle);
+  min-width: 0;
+}
+#clip-cue-actions,
+#clip-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-m);
+}
+#clip-cue-actions .button {
+  min-width: 0;
+  padding-inline: var(--space-xs);
+  flex-direction: column;
+  gap: 0;
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-200);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#clip-cue-actions .button:not(:disabled) span {
+  color: var(--accent-text);
+}
+#clip-fields > div {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xs);
+}
+#clip-fields label,
+#clip-fields .text-button {
+  font-weight: 600;
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-200);
+}
+#clip-fields input {
+  min-width: 0;
+  width: 100%;
+  padding-inline: var(--space-s);
+  font-variant-numeric: tabular-nums;
+}
+#clip-fields .text-button {
+  justify-self: start;
+  padding-inline: var(--space-xs);
+  min-height: var(--control-height);
+}
+#clip-cut .clip-issue {
+  color: var(--error);
+}
+#clip-selection {
+  position: relative;
+  height: 6px;
+  background: var(--border-subtle);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+#clip-selection span {
+  position: absolute;
+  inset-block: 0;
+  min-width: 2px;
+  background: var(--accent);
+}
+#clip-progress {
+  padding-block: var(--space-m);
+}
+#clip-bar {
+  accent-color: var(--accent);
+  width: 100%;
+}
+#clip-cancel {
+  justify-self: start;
+}
+#clip-cut .check-label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-s);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-300);
+}
+#clip-cut input[type="checkbox"] {
+  flex: none;
+  margin: 2px 0 0;
+}
+#clip-srt,
+#clip-words-copy {
+  min-width: 0;
+  max-height: 30dvh;
+  overflow: auto;
+  background: var(--bg);
+  border: var(--stroke-thin) solid var(--border-subtle);
+  border-radius: var(--radius-m);
+  padding: var(--space-s);
+  margin: var(--space-s) 0;
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-300);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+#clip-srt-download {
+  margin-top: var(--space-s);
+}
+#clip-marks summary:focus-visible,
+#clip-cut :is(summary, #clip-srt, #clip-words-copy):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+#clip-notice:focus,
+#clip-failure:focus {
+  outline: 0;
+}
+@media (width < 361px) {
+  #clip-cue-actions,
+  #clip-fields {
+    gap: var(--space-s);
+  }
+  #clip-counter,
+  #clip-span {
+    font-size: var(--font-size-200);
+  }
+}

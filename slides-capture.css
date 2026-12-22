@@ -1,0 +1,226 @@
+/* Keep a visible escape from preview even on a short or magnified panel. */
+.slide-sheet,
+.slide-stack,
+.slide-capture {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-m);
+  overflow-wrap: anywhere;
+}
+.slide-dialog {
+  width: min(720px, calc(100% - 20px));
+  max-width: calc(100% - 20px);
+  overscroll-behavior: contain;
+  scroll-padding-top: 62px;
+}
+.slide-sheet {
+  padding: 0 var(--space-l) var(--space-l);
+}
+.slide-sheet h2,
+.slide-sheet p,
+.slide-capture p {
+  margin: 0;
+}
+.slide-dialog .slide-sheet h2 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+.slide-hint {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+#slide-risks {
+  padding: var(--space-m);
+  border-radius: var(--radius-xl);
+  background: var(--elevated);
+  border-inline-start: var(--stroke-thick) solid var(--brand-stroke);
+}
+.slide-sheet label:has(#slide-visual-consent) {
+  font-weight: 500;
+}
+.slide-dialog :is(input:not([type="checkbox"]), select) {
+  padding: var(--space-s);
+  min-height: var(--control-height-large);
+  background: var(--surface);
+  color: var(--fg);
+  border: var(--stroke-thin) solid var(--border);
+}
+.slide-dialog :is(select, .button-primary),
+.slide-capture .button-primary {
+  font-size: var(--font-size-300);
+}
+.slide-dialog #slide-origin {
+  width: 100%;
+}
+.slide-capture {
+  gap: var(--space-s);
+}
+.slide-capture .slide-buttons {
+  gap: var(--space-s-nudge);
+}
+.slide-capture .slide-buttons > button {
+  font-size: 13px;
+  padding: 4px var(--space-s);
+}
+.slide-capture #slide-setup.button-primary,
+.slide-capture #slide-save-now {
+  font-size: 14px;
+  padding-inline: var(--space-m);
+}
+.slide-capture .slide-stack {
+  border-top: var(--stroke-thin) solid var(--border-subtle);
+  padding-block-start: var(--space-s);
+  gap: var(--space-s);
+}
+.slide-capture .slide-stack .slide-check {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.slide-capture #slide-monitor-start {
+  justify-self: start;
+}
+#slide-current,
+#slide-area-readout,
+.slide-crop-head strong {
+  font-variant-numeric: tabular-nums;
+}
+#slide-current {
+  font-size: 13px;
+  text-wrap: pretty;
+}
+#slide-area-readout {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.slide-hint:empty {
+  display: none;
+}
+.slide-buttons,
+.slide-crop-head {
+  display: flex;
+  gap: var(--space-s);
+  flex-wrap: wrap;
+  align-items: center;
+}
+.slide-crop-head {
+  justify-content: space-between;
+}
+.slide-sheet > .slide-crop-head > h2 {
+  min-width: 0;
+  flex: 1;
+}
+.slide-sheet > .slide-crop-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface);
+  border-bottom: var(--stroke-thin) solid var(--border);
+  padding: var(--space-m) 0;
+}
+.slide-dialog .slide-crop-head label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s-nudge);
+  white-space: nowrap;
+}
+.slide-dialog .slide-crop-head select {
+  width: auto;
+  flex: none;
+}
+.slide-dialog .slide-check,
+.slide-capture .slide-check {
+  display: flex;
+  color: var(--fg);
+  gap: var(--space-s);
+  align-items: flex-start;
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-300);
+  cursor: pointer;
+}
+.slide-check input[type="checkbox"] {
+  min-height: 20px;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+}
+.slide-dialog input,
+.slide-dialog select {
+  min-width: 0;
+  max-width: 100%;
+}
+.slide-viewport {
+  overflow: auto;
+  max-height: min(45dvh, 380px);
+  scrollbar-gutter: stable;
+  outline: var(--stroke-thin) solid var(--border);
+  border-radius: var(--radius-m);
+}
+.slide-viewport:focus-visible {
+  outline: var(--stroke-thick) solid var(--focus);
+}
+.slide-plane {
+  position: relative;
+  overflow: hidden;
+}
+.slide-plane canvas {
+  width: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+}
+.slide-plane.slide-full canvas {
+  cursor: auto;
+  touch-action: auto;
+}
+.slide-boundary,
+.slide-guide {
+  pointer-events: none;
+  position: absolute;
+  box-sizing: border-box;
+  outline: var(--stroke-thick) solid var(--focus-inner);
+  border: var(--stroke-thick) solid var(--focus);
+}
+.slide-boundary {
+  box-shadow: 0 0 0 3000px var(--backdrop);
+}
+.slide-guide {
+  border-style: dashed;
+}
+#slide-adjust-guide {
+  justify-self: start;
+  font-size: var(--font-size-300);
+}
+.slide-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-s);
+}
+.slide-fields input {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 438px) {
+  .slide-fields {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 430px) {
+  .slide-capture #slide-save-now {
+    flex-basis: 100%;
+  }
+  .slide-capture .slide-buttons > .button-quiet {
+    flex: 1 1 auto;
+  }
+  .slide-sheet {
+    padding-inline: var(--space-m);
+  }
+  .slide-sheet .slide-buttons > .button {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: var(--space-s);
+  }
+}

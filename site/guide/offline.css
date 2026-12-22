@@ -1,0 +1,31 @@
+/* Packaged extension guide. Keep this page independent of the panel. */
+:root {
+  color-scheme:light dark;
+  --link:#4941ac; --rule:#dcddeb; --paper:#fffefa; --ink:#1d2031; --hint:#efefff;
+  font:100%/1.62 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark) {
+  :root { --link:#bfbdff; --rule:#3e4054; --paper:#151622; --ink:#f7f5ef; --hint:#242540 }
+}
+body { margin:0 auto; padding:1.4rem; max-width:50rem; background:var(--paper); color:var(--ink); font:inherit; overflow-wrap:anywhere }
+a { color:var(--link); text-underline-offset:.19em }
+h1,h2 { font:normal clamp(1.7rem,4vw,2.45rem)/1.16 Georgia,serif; letter-spacing:-.025em }
+h3 { font-size:1.3rem; line-height:1.25; margin-top:1.75rem }
+li { margin:.85rem 0 }
+ol { padding-left:1.6rem }
+li::marker { color:var(--link); font-weight:600 }
+header nav { columns:2 19rem; column-gap:2rem; margin:2rem auto }
+header h2 { font:600 1.1rem/1.4 system-ui,sans-serif; margin:0 }
+header li { margin:.36rem 0 }
+header section,aside { break-inside:avoid }
+header section { padding-block:.5rem }
+article { border-top:1px solid var(--rule); padding:1.1rem 0 3rem }
+article:target { border-color:var(--link) }
+aside { background:var(--hint); padding:1rem; border-left:3px solid var(--link) }
+@media print {
+  :root { color-scheme:light; --link:#222; --ink:black; --paper:white; --hint:white }
+  article { break-before:page }
+  li { break-inside:avoid }
+  body:has(article:target) header, body:has(article:target) article:not(:target) { display:none }
+  article:target { break-before:auto }
+}

@@ -1,0 +1,4860 @@
+<!doctype html>
+<html lang="en" data-sm-theme-pending>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minutes</title>
+    <script src="theme.js"></script>
+    <script src="panel-appearance.js"></script>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="panel.css" />
+    <link rel="stylesheet" href="capture-health.css" />
+    <link rel="stylesheet" href="meeting-review.css" />
+    <link rel="stylesheet" href="project-panel.css" />
+    <link rel="stylesheet" href="project-file.css" />
+    <link rel="stylesheet" href="register.css" />
+    <link rel="stylesheet" href="live-panel.css" />
+    <link rel="stylesheet" href="live-projects.css" />
+    <link rel="stylesheet" href="live-assistant.css" />
+    <link rel="stylesheet" href="slides-capture.css" />
+    <link rel="stylesheet" href="slides.css" />
+    <link rel="stylesheet" href="slides-vision.css" />
+    <link rel="stylesheet" href="interface-icons.css" />
+    <link rel="stylesheet" href="experience.css" />
+    <link rel="stylesheet" href="clip-video.css" />
+    <link rel="stylesheet" href="vault-experience.css" />
+    <link rel="stylesheet" href="review-experience.css" />
+    <link rel="stylesheet" href="project-experience.css" />
+    <link rel="stylesheet" href="panel-experience.css" />
+    <link rel="stylesheet" href="practice.css" />
+    <link rel="stylesheet" href="practice-cards.css" />
+    <link rel="stylesheet" href="personal-style.css" />
+    <link rel="stylesheet" href="library-experience.css" />
+    <link rel="stylesheet" href="people-experience.css" />
+    <link rel="stylesheet" href="work-list.css" />
+    <link rel="stylesheet" href="brief-experience.css" />
+    <link rel="stylesheet" href="settings-experience.css" />
+    <link rel="stylesheet" href="note-composer.css" />
+    <link rel="stylesheet" href="transcript-import.css" />
+    <link rel="stylesheet" href="subtitle-export.css" />
+  </head>
+  <body>
+    <section
+      id="vault-loading"
+      class="vault-interruption"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <p class="eyebrow">Minutes · Local vault</p>
+      <h1>Checking your vault…</h1>
+      <p>
+        Waiting for the local vault to respond before showing your meetings.
+      </p>
+    </section>
+    <main
+      id="vault-interruption"
+      class="vault-interruption"
+      hidden
+      aria-labelledby="vault-interruption-title"
+    >
+      <p class="eyebrow">Minutes · Local vault</p>
+      <h1 id="vault-interruption-title" tabindex="-1">
+        Unsaved work is being held
+      </h1>
+      <p id="vault-interruption-description">
+        Your meeting and edits are hidden, not discarded. Unlock the vault if
+        needed, then choose how to return.
+      </p>
+      <p id="vault-interruption-retention">
+        Keep this panel open. Unsaved edits remain only in its memory; closing
+        or refreshing it loses them. Nothing is automatically saved or uploaded.
+      </p>
+      <div class="vault-interruption-actions">
+        <button
+          type="button"
+          class="button button-primary"
+          id="vault-interruption-unlock"
+        >
+          Unlock in a new tab
+        </button>
+        <button
+          type="button"
+          class="button button-quiet"
+          id="vault-interruption-return"
+        >
+          Return to unsaved work
+        </button>
+      </div>
+      <p id="vault-interruption-status" role="status" aria-live="polite">
+        Unlock the vault, then return here to review and save your edits.
+      </p>
+      <section
+        id="vault-interruption-copy-options"
+        hidden
+        aria-labelledby="vault-interruption-copy-heading"
+      >
+        <h2 id="vault-interruption-copy-heading">
+          Original meeting unavailable?
+        </h2>
+        <p>
+          After unlocking, restore the meeting snapshot held by this panel as a
+          separate archive. Existing meetings stay untouched. Newer changes may
+          be missing; unfinished edits still need review and saving.
+        </p>
+        <label class="check-label"
+          ><input type="checkbox" id="vault-interruption-copy-confirm" /> I
+          understand this is an older snapshot, not the latest saved
+          meeting.</label
+        >
+        <button
+          type="button"
+          class="button button-quiet"
+          id="vault-interruption-copy"
+          disabled
+        >
+          Restore held meeting as a copy
+        </button>
+      </section>
+    </main>
+    <div id="workspace" hidden>
+      <p class="onboarding" id="vault-copy-warning" hidden>
+        <span id="vault-copy-warning-text"
+          >Unencrypted setup copies remain.</span
+        >
+        <a href="vault.html">Review vault protection</a>
+      </p>
+      <header class="app-header">
+        <div class="header-top">
+          <button
+            id="minutes-home"
+            type="button"
+            class="wordmark"
+            aria-label="Minutes home"
+          >
+            <img src="icons/icon48.png" width="24" height="24" alt="" /><span
+              id="brand"
+              >Minutes</span
+            >
+          </button>
+          <div class="live-shortcuts">
+            <button
+              id="project-open"
+              data-icon="folder-open"
+              type="button"
+              aria-label="Open projects"
+            >
+              Projects
+            </button>
+            <button
+              type="button"
+              id="live-open"
+              data-icon="audio-lines"
+              aria-haspopup="dialog"
+            >
+              Live audio
+            </button>
+          </div>
+          <button
+            type="button"
+            class="icon-button"
+            id="go-open"
+            aria-label="Find tools and settings"
+            aria-keyshortcuts="Control+k Meta+k"
+            aria-haspopup="dialog"
+            title="Find tools and settings (Ctrl+K)"
+            data-icon="search"
+          ></button>
+          <button
+            type="button"
+            class="icon-button"
+            id="open-settings"
+            data-view="settings"
+            aria-label="Settings"
+            title="Settings"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="title-row">
+          <div class="title-block">
+            <div class="call-title">
+              <h1 id="title" dir="auto">Teams meeting</h1>
+              <button
+                type="button"
+                id="focus-call"
+                class="text-button"
+                data-icon="target"
+                aria-describedby="focus-call-hint"
+                hidden
+              >
+                Focus
+              </button>
+              <span class="sr-only" id="focus-call-hint">
+                Hide navigation in this transcript. Press Escape to bring it
+                back. Find tools with Control K or Command K.
+              </span>
+            </div>
+            <p class="meeting-meta">
+              <span class="capture-state" id="status" data-status="waiting"
+                >Waiting</span
+              >
+              <span
+                class="clock"
+                id="clock"
+                title="Capture session time includes waiting and pauses; it is not the Teams call duration."
+                >Session 00:00</span
+              >
+              <button
+                type="button"
+                class="save-state save-retry"
+                id="save"
+                data-save="saved"
+                disabled
+              >
+                Saved locally
+              </button>
+              <button
+                id="capture-health-open"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label="Capture health and diagnostics"
+                hidden
+              >
+                Health
+              </button>
+            </p>
+            <p id="capture-health-alert" role="status" hidden></p>
+            <p class="health-meta" id="health-meta">
+              <span id="last-caption">No caption observed</span>
+              <span id="last-save">No durable save yet</span>
+            </p>
+          </div>
+          <div class="capture-actions">
+            <button
+              type="button"
+              class="button button-quiet"
+              id="quick-bookmark"
+              data-icon="bookmark"
+              title="Save this moment to revisit a quote or idea"
+              hidden
+            >
+              Bookmark
+            </button>
+            <button
+              type="button"
+              id="quick-action"
+              data-icon="flag"
+              aria-label="Flag action"
+              title="Mark a possible task for review. It stays a bookmark until you confirm it."
+              class="button button-quiet"
+              hidden
+            >
+              Flag<span class="pj-short-hide"> action</span>
+            </button>
+            <button
+              type="button"
+              class="button button-quiet"
+              id="save-slide"
+              data-icon="camera"
+              hidden
+            >
+              Save slide
+            </button>
+            <button
+              type="button"
+              class="button button-primary"
+              id="pause"
+              data-icon="pause"
+            >
+              Pause all
+            </button>
+            <button
+              type="button"
+              class="button button-quiet"
+              id="end"
+              data-icon="square"
+              aria-label="End &amp; archive"
+              title="End &amp; archive"
+            >
+              End<span class="pj-short-hide"> &amp; archive</span>
+            </button>
+          </div>
+        </div>
+        <button type="button" id="project-return" class="text-button" hidden>
+          Return to review or project
+        </button>
+        <div id="bookmark-feedback" class="moment-actions" hidden>
+          <span id="bookmark-label" role="status"></span>
+          <button
+            type="button"
+            id="bookmark-edit"
+            class="text-button"
+            aria-label="Edit bookmark in Brief"
+          >
+            Edit
+          </button>
+          <button type="button" id="bookmark-undo" class="text-button">
+            Undo
+          </button>
+          <button type="button" id="bookmark-dismiss" class="text-button">
+            Dismiss
+          </button>
+          <button
+            type="button"
+            id="bookmark-choice"
+            class="text-button"
+            aria-controls="bookmark-options"
+            aria-expanded="false"
+            hidden
+          >
+            Previous remark?
+          </button>
+          <div id="bookmark-options" hidden>
+            <div id="bookmark-linked">
+              <strong>Linked</strong> <span id="bookmark-current"></span>
+            </div>
+            <div id="bookmark-alternative">
+              <strong id="bookmark-direction">Previous</strong>
+              <span id="bookmark-candidate"></span>
+            </div>
+            <button
+              type="button"
+              id="bookmark-apply"
+              class="text-button"
+              aria-describedby="bookmark-alternative"
+            >
+              Use previous
+            </button>
+          </div>
+          <div id="bookmark-note">
+            <input
+              type="text"
+              id="bookmark-comment"
+              dir="auto"
+              autocomplete="off"
+              aria-label="Note about this moment"
+              placeholder="Add a note to this moment"
+              enterkeyhint="done"
+            />
+            <button type="button" id="bookmark-save" class="button" disabled>
+              Save note
+            </button>
+          </div>
+          <span id="bookmark-alert" role="alert" hidden></span>
+        </div>
+        <section id="live-strip" hidden aria-label="Live transcription">
+          <div class="live-actions">
+            <button
+              type="button"
+              class="text-button"
+              id="live-status"
+              aria-haspopup="dialog"
+            >
+              Audio off
+            </button>
+            <button
+              type="button"
+              class="button button-quiet"
+              id="live-stop"
+              title="Stop sending tab audio. Local captions and slides can continue."
+            >
+              Stop AI audio
+            </button>
+            <button type="button" class="text-button" id="live-dismiss" hidden>
+              Dismiss
+            </button>
+          </div>
+          <p id="live-words" dir="auto"></p>
+        </section>
+        <div id="slide-status" class="moment-actions">
+          <span id="slide-message" role="status"></span>
+          <button
+            type="button"
+            class="button button-quiet"
+            id="stop-slides"
+            hidden
+          >
+            Stop sharing
+          </button>
+        </div>
+        <div id="call-elsewhere" hidden>
+          <span id="call-target"></span>
+          <button
+            type="button"
+            class="button button-quiet"
+            id="audio-current"
+            hidden
+          >
+            Stop AI audio
+          </button>
+          <button
+            type="button"
+            class="button button-primary"
+            id="pause-current"
+          >
+            Pause all
+          </button>
+          <button type="button" class="button button-quiet" id="end-current">
+            End &amp; archive
+          </button>
+        </div>
+        <p class="connection-notice" id="connection-notice" hidden>
+          Capture connection is not confirmed. Keep Teams open. If you reloaded
+          Minutes, save any pending JSON offered in Teams before refreshing it;
+          refreshing may interrupt your call.
+        </p>
+        <div class="connection-notice" id="delivery-notice" hidden>
+          <p id="delivery-message"></p>
+          <button
+            type="button"
+            class="button button-quiet"
+            id="delivery-recovery"
+          >
+            Show recovery in Teams
+          </button>
+          <p id="delivery-feedback" role="status" aria-live="polite" hidden></p>
+        </div>
+        <div class="archive-banner" id="archive-banner" hidden>
+          <span id="archive-banner-copy"
+            >You’re viewing an archived meeting.</span
+          >
+          <button type="button" class="text-button" id="return-live">
+            Return to live
+          </button>
+        </div>
+      </header>
+
+      <section
+        class="recovery-banner"
+        id="action-error"
+        aria-labelledby="action-error-title"
+        hidden
+      >
+        <h2 id="action-error-title">Action could not be confirmed</h2>
+        <p id="action-error-message"></p>
+        <button
+          type="button"
+          class="button button-quiet"
+          id="action-error-dismiss"
+        >
+          Dismiss message
+        </button>
+      </section>
+
+      <section
+        class="recovery-banner"
+        id="recovery-banner"
+        aria-labelledby="recovery-title"
+        hidden
+      >
+        <h2 id="recovery-title">Local storage needs attention</h2>
+        <p id="recovery-message"></p>
+        <p id="recovery-export-help" hidden>
+          Legacy recovery JSON contains private caption text. Keep it offline;
+          it preserves the original records for review, not a file for Restore
+          backup. Exporting does not repair storage or resume capture.
+        </p>
+        <div class="recovery-actions">
+          <button
+            type="button"
+            class="button button-primary"
+            id="recovery-retry"
+          >
+            Retry reading
+          </button>
+          <button
+            type="button"
+            class="button button-quiet"
+            id="recovery-restore"
+          >
+            Restore a backup
+          </button>
+          <button
+            type="button"
+            class="button button-quiet"
+            id="recovery-export"
+            aria-describedby="recovery-export-help"
+            hidden
+          >
+            Export legacy recovery JSON
+          </button>
+        </div>
+      </section>
+
+      <section
+        class="onboarding"
+        id="onboarding"
+        aria-labelledby="onboarding-title"
+      >
+        <div>
+          <p id="setup-target" data-icon="shield-check">Vault unlocked</p>
+          <h2 id="onboarding-title">Set up this meeting</h2>
+          <p id="onboarding-copy">
+            Standard reads local captions. It never records audio, adds a bot,
+            sends messages or uploads your transcript. Standard does not detect
+            or translate speech. Teams controls caption language. Optional cloud
+            transcription sends approved audio and terms to OpenAI or Google
+            with separate consent. Text goes to OpenRouter only when you
+            explicitly send an AI preview.
+          </p>
+        </div>
+        <div class="setup-grid">
+          <label class="backup-field"
+            >Transcription
+            <select id="setup-mode">
+              <option value="standard">Teams captions</option>
+              <option value="enhanced">Captions + AI</option>
+              <option value="primary">AI tab audio</option>
+            </select>
+          </label>
+          <label class="backup-field" id="setup-style-label"
+            >Meeting style<select
+              id="setup-style"
+              aria-describedby="setup-style-help"
+            ></select
+          ></label>
+          <label class="backup-field" id="setup-speech" hidden
+            >Speech provider
+            <select id="setup-provider">
+              <option value="openai">OpenAI</option>
+              <option value="gemini">Google Gemini</option>
+            </select>
+          </label>
+        </div>
+        <div class="setup-more">
+          <button
+            type="button"
+            class="text-button"
+            id="setup-project"
+            aria-haspopup="dialog"
+          >
+            Choose vocabulary
+          </button>
+          <details id="setup-data">
+            <summary>Where data goes</summary>
+            <p>
+              Teams processes captions when enabled and controls their language.
+              Minutes saves text in this Chrome profile’s encrypted vault. It
+              doesn’t collect conversations for AI training.
+            </p>
+            <p id="setup-routing" aria-live="polite"></p>
+            <p class="guide-links">
+              <a
+                class="guide-link"
+                href="guide.html#t07"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Teams setup</a
+              >
+              <a
+                class="guide-link"
+                href="guide.html#t16"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Slide permissions</a
+              >
+              <a
+                class="guide-link"
+                href="guide.html#t44"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Privacy</a
+              >
+            </p>
+            <p>
+              AI analysis needs separate approval to send text or slides to
+              OpenRouter and the selected model provider. Minutes requests no
+              data collection and zero retention. Neither is guaranteed.
+            </p>
+          </details>
+        </div>
+        <p id="setup-style-help" class="sr-only">
+          Suggests a format for the agenda and follow-up. This choice does not
+          change capture or sharing.
+        </p>
+        <p id="setup-language" class="legal-note" hidden>
+          Check the spoken language in Teams (<bdi
+            dir="auto"
+            id="setup-spoken"
+          ></bdi
+          >). Minutes can't change it.
+        </p>
+        <p id="setup-cost" class="legal-note"></p>
+        <p class="legal-note" id="setup-summary">Slides and microphone off</p>
+        <div id="caption-preference" class="capture-mode">
+          <label>
+            <input
+              type="checkbox"
+              id="auto-enable-captions"
+              aria-describedby="setup-caption-help"
+              checked
+            />
+            Turn on Teams captions for this call
+          </label>
+          <p class="legal-note" id="setup-caption-help" hidden>
+            Minutes still saves captions shown in Teams.
+          </p>
+        </div>
+        <p class="legal-note" id="setup-auto-warning" role="status" hidden>
+          Minutes will capture future Teams calls without asking while your
+          vault is unlocked.
+          <span id="setup-manual-captions">Turn on captions in Teams.</span>
+          Sharing audio still needs approval.
+        </p>
+        <p class="legal-note" id="setup-preferences-help" hidden>
+          Start also saves the future-call settings below.
+        </p>
+        <p class="legal-note" id="consent-reminder">
+          <strong>Start saves earlier captions still shown in Teams</strong>
+          along with new captions and speaker names. Minutes may save the
+          meeting title locally before you start. Get permission from
+          participants before starting.
+        </p>
+        <button
+          type="button"
+          class="button button-primary"
+          id="start-capture"
+          data-icon="play"
+        >
+          Start this capture
+        </button>
+        <fieldset
+          class="capture-mode"
+          id="first-preferences"
+          aria-describedby="setup-preferences-help"
+        >
+          <legend>For future Teams calls</legend>
+          <label>
+            <input type="radio" name="capture-mode" value="ask" checked />
+            Ask before each capture
+          </label>
+          <label>
+            <input type="radio" name="capture-mode" value="auto" />
+            Capture automatically
+          </label>
+          <label>
+            <input type="checkbox" id="future-auto-captions" />
+            Turn on Teams captions for future captures
+          </label>
+        </fieldset>
+      </section>
+
+      <nav class="view-tabs" aria-label="Minutes views">
+        <div class="segmented">
+          <button
+            type="button"
+            class="view-tab"
+            id="transcript-tab"
+            data-view="transcript"
+            data-icon="message-square-text"
+            title="Transcript"
+            aria-current="page"
+          >
+            Transcript
+          </button>
+          <button
+            type="button"
+            id="live-assist"
+            data-icon="sparkles"
+            class="view-tab"
+            aria-haspopup="dialog"
+          >
+            Assistant
+          </button>
+          <button
+            type="button"
+            class="view-tab"
+            data-view="slides"
+            data-icon="presentation"
+            title="Slides"
+            hidden
+          >
+            Slides
+          </button>
+        </div>
+        <div class="secondary-views">
+          <button
+            type="button"
+            class="view-tab"
+            data-view="people"
+            data-icon="users"
+            title="People"
+          >
+            People
+          </button>
+          <button
+            type="button"
+            class="view-tab"
+            data-view="meetings"
+            data-icon="library"
+            title="Library"
+          >
+            Library
+          </button>
+          <button
+            type="button"
+            class="view-tab"
+            id="brief-tab"
+            data-view="brief"
+            data-icon="notebook-pen"
+            title="Brief"
+          >
+            Brief
+          </button>
+        </div>
+      </nav>
+
+      <main>
+        <section
+          class="view"
+          id="view-slides"
+          data-view-panel="slides"
+          hidden
+        ></section>
+        <section
+          class="view"
+          id="view-review"
+          data-view-panel="review"
+          tabindex="-1"
+          hidden
+          aria-label="Meeting review"
+        >
+          <div id="meeting-review" hidden></div>
+        </section>
+        <section
+          class="view"
+          id="project-workspace"
+          data-view-panel="projects"
+          aria-label="Project workspace"
+          hidden
+        >
+          <div class="pj-top">
+            <div class="pj-row">
+              <h2>Projects</h2>
+              <button id="project-wide" class="text-button" type="button">
+                Open wider
+              </button>
+              <button
+                id="project-exit"
+                class="button button-quiet"
+                type="button"
+              >
+                Back to meeting
+              </button>
+            </div>
+            <div class="pj-scope" role="group" aria-label="Project scope">
+              <button
+                type="button"
+                class="text-button"
+                id="project-local"
+                aria-pressed="true"
+                data-icon="folder-open"
+              >
+                One project
+              </button>
+              <button
+                type="button"
+                class="text-button"
+                id="project-work"
+                aria-pressed="false"
+                data-project-tab="work"
+                data-icon="list-checks"
+              >
+                All actions
+              </button>
+            </div>
+            <label>Browse projects<select id="project-choose"></select></label>
+            <p id="project-summary"></p>
+            <nav class="pj-row" aria-label="Project tools">
+              <button
+                type="button"
+                class="button button-quiet"
+                data-project-tab="home"
+              >
+                Overview
+              </button>
+              <button
+                type="button"
+                class="button button-quiet"
+                data-project-tab="prepare"
+                id="project-prepare"
+                disabled
+              >
+                Prepare
+              </button>
+              <button
+                type="button"
+                class="button button-quiet"
+                data-project-tab="actions"
+                id="project-actions"
+                disabled
+              >
+                Actions
+              </button>
+              <button
+                type="button"
+                class="button button-quiet"
+                data-project-tab="decisions"
+                id="project-decisions"
+                disabled
+              >
+                Decisions
+              </button>
+              <button
+                type="button"
+                class="button button-quiet"
+                data-project-tab="search"
+                id="project-search"
+                disabled
+              >
+                Search
+              </button>
+              <button
+                type="button"
+                class="button button-quiet"
+                data-project-tab="members"
+                id="project-members"
+              >
+                Membership
+              </button>
+            </nav>
+            <p id="project-message" role="status"></p>
+          </div>
+          <div id="project-body"></div>
+          <section
+            class="pj-card"
+            id="project-files"
+            aria-labelledby="project-files-heading"
+          >
+            <h3 id="project-files-heading" data-icon="shield-check">
+              Project backup and restore
+            </h3>
+            <p id="project-fresh"></p>
+            <div id="project-file"></div>
+          </section>
+          <p id="project-identity">
+            Project membership is separate from vocabulary and audio consent.
+            Review or change it under Membership.
+          </p>
+          <div id="project-register" hidden></div>
+        </section>
+        <section class="view" id="view-transcript" data-view-panel="transcript">
+          <section id="home" aria-labelledby="home-heading" hidden>
+            <div class="home-welcome">
+              <div>
+                <h2 id="home-heading" tabindex="-1">Your notes</h2>
+                <p id="home-intro">
+                  Write a note or import a Google Meet or Zoom transcript.
+                  <button
+                    type="button"
+                    class="text-button"
+                    id="home-live"
+                    aria-haspopup="dialog"
+                  >
+                    Set up live notes in Teams
+                  </button>
+                </p>
+              </div>
+              <svg
+                width="80"
+                height="84"
+                viewBox="0 0 80 84"
+                class="home-art"
+                aria-hidden="true"
+                fill="none"
+              >
+                <path
+                  d="M10 31c-9 7-11 28 1 39s39 14 53 2c12-10 14-31 1-40C52 23 36 13 10 31Z"
+                  fill="var(--accent-soft)"
+                />
+                <g transform="rotate(9 42 38)">
+                  <rect
+                    x="21"
+                    y="10"
+                    width="47"
+                    height="59"
+                    rx="9"
+                    fill="var(--accent)"
+                    stroke="var(--accent-text)"
+                    stroke-width="1.5"
+                  />
+                </g>
+                <g
+                  transform="rotate(-7 37 42)"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect
+                    x="11"
+                    y="13"
+                    width="48"
+                    height="59"
+                    rx="9"
+                    fill="var(--surface)"
+                    stroke="var(--accent-text)"
+                  />
+                  <path d="M22 27h24M22 35h16M22 58h8" stroke="var(--subtle)" />
+                  <path
+                    d="M22 46h6l2-4 4 11 4-17 3 11 2-4 2 3h4"
+                    stroke="var(--accent-text)"
+                  />
+                </g>
+                <circle
+                  cx="58"
+                  cy="62"
+                  r="12"
+                  fill="var(--ok)"
+                  stroke="var(--surface)"
+                  stroke-width="2"
+                />
+                <path
+                  d="m53 62 3.5 3.5 6.75-7"
+                  stroke="var(--surface)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div class="home-start">
+              <button
+                type="button"
+                class="button button-primary"
+                id="home-note"
+                aria-describedby="home-starting"
+                data-icon="square-pen"
+                aria-haspopup="dialog"
+              >
+                New note
+              </button>
+              <button
+                type="button"
+                class="button button-quiet"
+                id="home-import"
+                aria-describedby="home-formats-hint"
+                title="Import an authorized Meet or Zoom transcript, or paste text"
+                data-icon="file-up"
+                aria-haspopup="dialog"
+              >
+                Import transcript
+              </button>
+            </div>
+            <div class="home-formats">
+              <span id="home-formats-hint" class="sr-only"
+                >Paste text or use VTT, SRT or TXT.</span
+              >
+              <button
+                type="button"
+                id="home-quick"
+                class="text-button"
+                data-icon="layout-template"
+                aria-expanded="false"
+                aria-controls="home-starters"
+              >
+                Start from an outline
+              </button>
+              <button
+                type="button"
+                id="home-sample"
+                class="text-button"
+                aria-haspopup="dialog"
+              >
+                Try a sample
+              </button>
+            </div>
+            <section
+              id="home-starters"
+              aria-labelledby="home-starters-title"
+              hidden
+            >
+              <p id="home-starters-title">
+                Pick an outline for this note only.
+              </p>
+              <div id="home-own-row" hidden>
+                <label for="home-own">My outlines</label>
+                <select id="home-own" dir="auto"></select>
+                <button
+                  id="home-use-outline"
+                  type="button"
+                  class="button button-quiet"
+                  aria-label="Use selected outline"
+                  aria-haspopup="dialog"
+                >
+                  Use
+                </button>
+              </div>
+              <div id="home-starter-list"></div>
+            </section>
+            <section
+              class="home-recent"
+              id="home-recent"
+              aria-labelledby="home-recent-title"
+              hidden
+            >
+              <h3 id="home-recent-title">Pick up where you left off</h3>
+              <div id="home-recent-items" class="home-links"></div>
+            </section>
+            <div class="home-links">
+              <button type="button" id="home-meetings" data-icon="library">
+                <span
+                  >Browse library<small
+                    >Notes, transcripts and meeting reviews</small
+                  ></span
+                >
+              </button>
+              <button type="button" id="home-work" data-icon="list-checks">
+                <span
+                  >All actions<small
+                    >See what’s due across your projects</small
+                  ></span
+                >
+              </button>
+              <button type="button" id="home-projects" data-icon="folder-open">
+                <span
+                  >Open projects<small
+                    >Prepare an agenda or revisit decisions</small
+                  ></span
+                >
+              </button>
+              <div class="home-custom">
+                <button
+                  type="button"
+                  id="home-style"
+                  data-icon="layout-template"
+                >
+                  <span
+                    >Customize notes<small id="home-starting"
+                      >New note · <bdi id="home-outline"></bdi></small
+                    ><small>Meeting · <bdi id="home-format"></bdi></small
+                  ></span>
+                </button>
+                <button
+                  type="button"
+                  class="text-button"
+                  id="home-personal"
+                  aria-haspopup="dialog"
+                >
+                  My styles
+                </button>
+              </div>
+            </div>
+            <p id="home-private" data-icon="lock-keyhole">
+              Notes stay in your local vault. Nothing is being captured in this
+              tab.
+            </p>
+          </section>
+          <div id="caption-column">
+            <div class="transcript-tools" id="transcript-tools">
+              <label class="search-wrap">
+                <span class="sr-only">Search transcript</span>
+                <input
+                  id="search"
+                  dir="auto"
+                  type="search"
+                  placeholder="Search transcript"
+                  autocomplete="off"
+                />
+              </label>
+              <button
+                type="button"
+                id="show-notes"
+                class="text-button"
+                aria-controls="paired-notes"
+                aria-expanded="false"
+                data-icon="panel-right"
+                hidden
+              >
+                Write alongside
+              </button>
+              <button
+                type="button"
+                id="toggle-selection"
+                class="text-button"
+                aria-pressed="false"
+              >
+                Select
+              </button>
+              <div
+                id="speaker-filter"
+                class="speaker-filter"
+                role="group"
+                aria-label="Speaker filter"
+                hidden
+              >
+                <span id="speaker-filter-name"></span>
+                <button
+                  type="button"
+                  class="text-button"
+                  id="clear-speaker-filter"
+                >
+                  Clear speaker filter
+                </button>
+              </div>
+              <p class="search-result" id="search-result"></p>
+              <div id="no-results" class="search-empty" hidden>
+                <p>
+                  No matching turns. Try another phrase or clear the filters.
+                </p>
+                <button type="button" class="text-button" id="clear-search">
+                  Clear search &amp; filters
+                </button>
+              </div>
+              <details id="export-tools">
+                <summary>Export</summary>
+                <p class="legal-note">
+                  Text formats exclude images. Use Slides for exhibits and
+                  encrypted slide backups.
+                </p>
+                <div
+                  class="export-actions"
+                  role="group"
+                  aria-label="Transcript actions"
+                >
+                  <button type="button" class="button button-quiet" id="copy">
+                    Copy
+                  </button>
+                  <button type="button" class="button button-quiet" id="md">
+                    Markdown
+                  </button>
+                  <button type="button" class="button button-quiet" id="json">
+                    JSON
+                  </button>
+                  <button
+                    type="button"
+                    class="button button-quiet"
+                    id="subtitle-export"
+                    aria-haspopup="dialog"
+                    hidden
+                  >
+                    Export subtitles
+                  </button>
+                  <button
+                    type="button"
+                    class="button button-quiet"
+                    id="illustrated"
+                    hidden
+                  >
+                    With slides
+                  </button>
+                </div>
+                <p class="legal-note">
+                  Copied text and exported files are unencrypted. Keep them
+                  private.
+                  <a
+                    class="guide-link"
+                    href="guide.html#t36"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    >Choose an export format</a
+                  >
+                </p>
+              </details>
+            </div>
+
+            <section
+              class="receipt"
+              id="receipt"
+              aria-labelledby="receipt-title"
+              hidden
+            >
+              <div class="receipt-heading">
+                <h2 id="receipt-title">Meeting archived</h2>
+                <span class="assurance-pill" id="receipt-assurance"></span>
+              </div>
+              <p class="receipt-delivery" id="receipt-delivery" hidden></p>
+              <p id="review-coverage"></p>
+              <a
+                class="guide-link"
+                href="guide.html#t25"
+                rel="noopener noreferrer"
+                target="_blank"
+                >How to review a meeting</a
+              >
+              <div class="receipt-notices">
+                <p id="review-issues"></p>
+                <button type="button" class="text-button" id="review-text">
+                  Review issues
+                </button>
+              </div>
+              <div class="review-actions">
+                <button
+                  type="button"
+                  id="review-recap"
+                  data-icon="clipboard-check"
+                  class="button button-primary"
+                  title="Scan locally and choose which suggestions to approve"
+                >
+                  Quick recap
+                </button>
+                <button
+                  type="button"
+                  id="review-meeting"
+                  class="button button-quiet"
+                >
+                  Full review
+                </button>
+                <button
+                  type="button"
+                  class="button button-quiet"
+                  id="review-export"
+                  data-icon="file-down"
+                >
+                  Export
+                </button>
+              </div>
+              <details class="receipt-more">
+                <summary>More review tools</summary>
+                <div class="review-actions">
+                  <button type="button" class="text-button" id="review-sources">
+                    Compare sources
+                  </button>
+                  <button type="button" class="text-button" id="review-draft">
+                    Draft minutes
+                  </button>
+                  <button type="button" class="text-button" id="review-actions">
+                    Assign actions
+                  </button>
+                  <button
+                    type="button"
+                    class="text-button"
+                    id="review-slides"
+                    hidden
+                  >
+                    Slides · <span id="slide-count">0</span>
+                  </button>
+                </div>
+              </details>
+              <details class="receipt-details" id="receipt-details">
+                <summary>Capture receipt &amp; backup</summary>
+                <dl class="receipt-grid" id="receipt-grid"></dl>
+                <p class="legal-note" id="receipt-audio" hidden></p>
+                <p class="legal-note" id="receipt-explanation">
+                  Session time includes waiting and pauses. It does not measure
+                  how much speech was captured.
+                </p>
+                <div class="form-actions">
+                  <button
+                    type="button"
+                    class="button button-primary"
+                    id="receipt-open"
+                  >
+                    View in Library
+                  </button>
+                  <button
+                    type="button"
+                    class="button button-quiet"
+                    id="receipt-export"
+                  >
+                    Export backup
+                  </button>
+                </div>
+              </details>
+            </section>
+
+            <details
+              class="health-timeline-card"
+              id="health-timeline-card"
+              hidden
+            >
+              <summary>
+                <span><strong>Capture timeline</strong></span>
+                <span class="timeline-count" id="health-timeline-count"></span>
+              </summary>
+              <p class="health-timeline-note">
+                When captions were arriving, off, or not saved — never meeting
+                speech.
+              </p>
+              <ol
+                class="health-timeline-list"
+                id="health-timeline-list"
+                aria-label="Capture health events"
+              ></ol>
+            </details>
+
+            <div class="selection-bar" id="selection-bar" hidden>
+              <strong id="selection-count">0 turns selected</strong>
+              <button
+                type="button"
+                class="text-button"
+                id="copy-selected"
+                aria-haspopup="dialog"
+              >
+                Copy excerpt
+              </button>
+              <button type="button" class="text-button" id="add-selected">
+                Add to brief
+              </button>
+              <button type="button" class="text-button" id="correct-selected">
+                Correct text
+              </button>
+              <button type="button" class="text-button" id="assign-selected">
+                Assign speaker
+              </button>
+              <button type="button" class="text-button" id="ask-ai-selected">
+                Ask AI about these
+              </button>
+              <button type="button" class="text-button" id="clear-selection">
+                Clear
+              </button>
+            </div>
+
+            <div class="transcript-window" id="transcript-window" hidden>
+              <span id="transcript-window-status"></span>
+              <button
+                type="button"
+                class="text-button"
+                id="turn-go"
+                aria-controls="turn-locator"
+                aria-expanded="false"
+                data-icon="clock3"
+              >
+                Go to
+              </button>
+              <form id="turn-locator" hidden>
+                <label for="turn-target">Turn number or elapsed time</label>
+                <input
+                  type="text"
+                  id="turn-target"
+                  maxlength="14"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="850 or 1:25:00"
+                  aria-describedby="turn-locator-help turn-locator-status"
+                />
+                <button type="submit" class="button button-primary">
+                  Jump
+                </button>
+                <p id="turn-locator-help">
+                  Use the original turn number or enter minutes and seconds.
+                  Jumping clears search and speaker filters.
+                </p>
+                <p role="status" id="turn-locator-status"></p>
+              </form>
+              <div
+                class="turn-paging"
+                role="group"
+                aria-label="Transcript pages"
+              >
+                <button
+                  type="button"
+                  class="text-button"
+                  id="first-turns"
+                  hidden
+                >
+                  First
+                </button>
+                <button
+                  type="button"
+                  class="text-button"
+                  id="earlier-turns"
+                  hidden
+                >
+                  Earlier
+                </button>
+                <button type="button" class="text-button" id="load-more-turns">
+                  Show more turns
+                </button>
+                <button
+                  type="button"
+                  class="text-button"
+                  id="later-turns"
+                  hidden
+                >
+                  Later
+                </button>
+                <button
+                  type="button"
+                  class="text-button"
+                  id="last-turns"
+                  hidden
+                >
+                  Last
+                </button>
+              </div>
+            </div>
+
+            <div class="transcript-scroll" id="transcript-scroll">
+              <ol
+                id="transcript"
+                class="transcript-list"
+                aria-label="Meeting transcript"
+              ></ol>
+              <div id="empty" class="empty-state">
+                <h2 id="empty-title">Waiting for a voice</h2>
+                <button
+                  type="button"
+                  class="button button-primary"
+                  data-icon="square-pen"
+                  id="open-note"
+                  hidden
+                >
+                  Open note
+                </button>
+                <p id="empty-copy">
+                  Turn on captions in Teams. In English, choose More, Language
+                  and speech, then Turn on live captions. Check for a saved line
+                  here.
+                </p>
+                <button
+                  type="button"
+                  class="button button-quiet empty-action"
+                  id="empty-diagnostics"
+                  hidden
+                >
+                  Open privacy-safe diagnostics
+                </button>
+              </div>
+              <button
+                type="button"
+                class="button button-quiet"
+                id="turns-continue"
+                data-icon="arrow-down"
+                hidden
+              >
+                Continue reading
+              </button>
+              <button
+                type="button"
+                class="text-button"
+                id="turns-top"
+                data-icon="arrow-up"
+                hidden
+              >
+                Back to search and pages
+              </button>
+              <div id="transcript-end" aria-hidden="true"></div>
+            </div>
+            <button type="button" class="jump-live" id="jump-live" hidden>
+              Jump to live
+            </button>
+          </div>
+          <section id="paired-notes" aria-labelledby="brief-entry-label" hidden>
+            <div class="paired-heading">
+              <button
+                id="go-brief"
+                class="text-button"
+                type="button"
+                data-icon="notebook-pen"
+              >
+                Open Brief
+              </button>
+              <button
+                id="close-notes"
+                class="icon-button"
+                type="button"
+                data-icon="panel-right-close"
+                aria-label="Close side notes"
+                title="Close side notes"
+              ></button>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="view-brief" data-view-panel="brief" hidden>
+          <div class="empty-state compact" id="brief-empty">
+            <h2>Your notes</h2>
+            <p>Start with a blank page or choose an outline.</p>
+            <div class="note-start">
+              <button
+                type="button"
+                class="button button-primary"
+                id="brief-new-note"
+                data-icon="square-pen"
+                aria-haspopup="dialog"
+              >
+                New note
+              </button>
+              <button
+                type="button"
+                class="button button-quiet"
+                id="brief-browse"
+                data-icon="notebook-pen"
+              >
+                Browse written notes
+              </button>
+            </div>
+          </div>
+
+          <section
+            class="brief-card"
+            id="brief-card"
+            aria-labelledby="brief-title"
+          >
+            <div class="brief-heading">
+              <h2 id="brief-title">Meeting Brief</h2>
+              <button
+                id="brief-alongside"
+                type="button"
+                class="text-button"
+                data-icon="panel-right"
+                hidden
+              >
+                Write alongside
+              </button>
+              <button
+                type="button"
+                class="text-button"
+                id="brief-read-transcript"
+                data-icon="message-square-text"
+              >
+                Read transcript
+              </button>
+            </div>
+            <div id="brief-format" hidden>
+              <label for="brief-style">
+                Style
+                <span id="brief-style-scope">This meeting only</span>
+              </label>
+              <select
+                id="brief-style"
+                aria-describedby="brief-style-help"
+              ></select>
+              <span class="sr-only" id="brief-style-help"></span>
+              <div id="brief-style-actions">
+                <button
+                  type="button"
+                  class="text-button"
+                  id="brief-project-choose"
+                  aria-expanded="false"
+                  aria-controls="brief-project-options"
+                  hidden
+                >
+                  Project style
+                </button>
+                <button
+                  type="button"
+                  class="text-button"
+                  id="brief-style-recap"
+                  data-icon="clipboard-check"
+                  aria-controls="view-review"
+                  hidden
+                >
+                  Quick recap
+                </button>
+                <button
+                  type="button"
+                  class="text-button"
+                  id="brief-style-inspect"
+                  data-icon="eye"
+                  aria-controls="brief-instruction-preview"
+                  hidden
+                >
+                  View instruction
+                </button>
+              </div>
+              <section
+                id="brief-project-options"
+                aria-labelledby="brief-project-title"
+                hidden
+              >
+                <h3 id="brief-project-title" dir="auto"></h3>
+                <p id="brief-project-current"></p>
+                <dl id="brief-project-preview" hidden>
+                  <dt>Optional note outline</dt>
+                  <dd id="brief-project-outline" dir="auto"></dd>
+                  <dt>New recap sections, if present</dt>
+                  <dd id="brief-project-headings" dir="auto"></dd>
+                </dl>
+                <details id="brief-project-example" hidden>
+                  <summary id="brief-project-example-title">
+                    Preview email and minutes
+                  </summary>
+                  <div class="my-style-preview-bar">
+                    <strong
+                      >Fictional workshop ·
+                      <bdi id="brief-project-example-style"></bdi
+                    ></strong>
+                    <fieldset
+                      class="my-style-tabs"
+                      id="brief-project-example-format"
+                    >
+                      <legend class="sr-only">Preview format</legend>
+                      <label
+                        ><input
+                          type="radio"
+                          id="brief-project-example-email"
+                          name="brief-project-example-format"
+                          value="email"
+                          aria-controls="brief-project-example-text"
+                          checked
+                        />Email</label
+                      >
+                      <label
+                        ><input
+                          type="radio"
+                          id="brief-project-example-minutes"
+                          name="brief-project-example-format"
+                          value="minutes"
+                          aria-controls="brief-project-example-text"
+                        />Minutes</label
+                      >
+                    </fieldset>
+                  </div>
+                  <pre
+                    id="brief-project-example-text"
+                    dir="auto"
+                    tabindex="0"
+                    role="region"
+                    aria-labelledby="brief-project-example-title brief-project-example-style"
+                  ></pre>
+                  <p>To preview approved findings, open My styles in Review.</p>
+                </details>
+                <p id="brief-project-explain">
+                  Existing notes, drafts and agendas stay as written. Styles and
+                  defaults stay in this vault, outside backups.
+                  <a
+                    class="guide-link"
+                    href="guide.html#t33"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    >Project styles and defaults</a
+                  >
+                </p>
+                <div>
+                  <button
+                    type="button"
+                    class="button button-primary"
+                    id="brief-project-save"
+                    aria-describedby="brief-project-current brief-project-preview brief-project-explain"
+                  >
+                    Make project default
+                  </button>
+                  <button
+                    type="button"
+                    class="button button-quiet"
+                    id="brief-project-clear"
+                    hidden
+                  >
+                    Clear project default
+                  </button>
+                  <button
+                    type="button"
+                    class="button button-quiet"
+                    id="brief-project-inherit"
+                    hidden
+                  >
+                    Use default here
+                  </button>
+                </div>
+                <label class="brief-agenda-pref">
+                  <input id="brief-project-agenda" type="checkbox" />
+                  <span
+                    >Show the agenda above linked notes<small
+                      >Includes future matches. Your notes stay as
+                      written.</small
+                    ></span
+                  >
+                </label>
+                <details id="brief-agenda-scope" hidden>
+                  <summary id="brief-agenda-scope-title">
+                    Limit by title
+                  </summary>
+                  <div id="brief-agenda-series" hidden></div>
+                  <p
+                    id="brief-agenda-match"
+                    role="status"
+                    aria-atomic="true"
+                  ></p>
+                  <ul
+                    id="brief-agenda-titles"
+                    aria-label="Other matching titles"
+                    hidden
+                  ></ul>
+                  <div id="brief-agenda-picker" hidden>
+                    <label for="brief-agenda-start">
+                      Start from linked titles
+                    </label>
+                    <select
+                      id="brief-agenda-start"
+                      autocomplete="off"
+                      aria-describedby="brief-agenda-start-help"
+                    ></select>
+                    <button
+                      type="button"
+                      class="button button-quiet"
+                      id="brief-agenda-use"
+                      aria-controls="brief-agenda-prefix"
+                    >
+                      Use<span class="sr-only"> selected beginning</span>
+                    </button>
+                    <span id="brief-agenda-start-help" class="sr-only">
+                      Press Use to replace the text in Title starts with. You
+                      can edit it before saving.
+                    </span>
+                  </div>
+                  <label for="brief-agenda-prefix">Title starts with</label>
+                  <input
+                    id="brief-agenda-prefix"
+                    type="text"
+                    dir="auto"
+                    maxlength="120"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="e.g. Weekly check-in"
+                    aria-describedby="brief-agenda-prefix-help brief-agenda-match"
+                  />
+                  <p id="brief-agenda-prefix-help">
+                    Blank matches all linked notes. Capitalization and extra
+                    spaces don’t matter.
+                  </p>
+                  <div>
+                    <button
+                      id="brief-agenda-apply"
+                      type="button"
+                      class="button button-quiet"
+                    >
+                      Save filter
+                    </button>
+                    <button
+                      id="brief-agenda-cancel"
+                      type="button"
+                      class="text-button"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </details>
+                <section
+                  id="brief-series-format"
+                  hidden
+                  role="group"
+                  aria-labelledby="brief-series-name"
+                >
+                  <strong id="brief-series-name"></strong>
+                  <p id="brief-series-status"></p>
+                  <div>
+                    <button
+                      id="brief-series-save"
+                      type="button"
+                      class="button button-quiet"
+                      aria-describedby="brief-series-name brief-series-status"
+                    ></button>
+                    <button
+                      id="brief-series-clear"
+                      type="button"
+                      class="text-button"
+                      aria-describedby="brief-series-name brief-series-status"
+                    >
+                      Clear series format
+                    </button>
+                  </div>
+                </section>
+                <button
+                  type="button"
+                  class="text-button"
+                  id="brief-project-dismiss"
+                >
+                  Close
+                </button>
+              </section>
+              <span id="brief-project-status" role="status"></span>
+            </div>
+            <div class="brief-content">
+              <div class="brief-editor">
+                <details id="brief-agenda-guide" hidden>
+                  <summary id="brief-agenda-title">Project agenda</summary>
+                  <p id="brief-agenda-lines" dir="auto" tabindex="0"></p>
+                  <p id="brief-agenda-hint"></p>
+                </details>
+                <div class="brief-tools">
+                  <label id="brief-entry-label" for="brief-overview"
+                    >Your notes</label
+                  >
+                  <button
+                    type="button"
+                    class="text-button"
+                    id="brief-agenda"
+                    data-icon="calendar-days"
+                    aria-controls="brief-overview project-register"
+                    title="Add this project’s saved agenda to your draft"
+                    hidden
+                  >
+                    Add agenda
+                  </button>
+                  <button
+                    type="button"
+                    class="text-button"
+                    data-icon="layout-template"
+                    id="brief-outline"
+                  >
+                    Use outline
+                  </button>
+                  <button
+                    type="button"
+                    class="text-button"
+                    id="brief-outline-undo"
+                    hidden
+                  >
+                    Undo outline
+                  </button>
+                </div>
+                <div id="brief-outline-picker" hidden></div>
+                <textarea
+                  id="brief-overview"
+                  dir="auto"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-describedby="brief-draft-status"
+                  rows="5"
+                  placeholder="What do you want to remember?"
+                ></textarea>
+                <div class="brief-save-row">
+                  <p class="legal-note" id="brief-draft-status"></p>
+                  <button
+                    type="button"
+                    class="button button-quiet"
+                    id="brief-track"
+                    data-icon="list-checks"
+                    title="Review the selected words as a project action"
+                    hidden
+                  >
+                    Track action
+                  </button>
+                  <button
+                    type="button"
+                    class="button button-primary"
+                    id="brief-save"
+                    aria-keyshortcuts="Control+Enter Meta+Enter"
+                    title="Save your notes with Ctrl+Enter or ⌘+Enter"
+                  >
+                    Save overview
+                  </button>
+                  <button
+                    type="button"
+                    class="text-button"
+                    id="brief-reuse"
+                    aria-haspopup="dialog"
+                    aria-controls="my-style-dialog"
+                    title="Start a new outline in My styles with the selected lines"
+                    hidden
+                  >
+                    Reuse as headings
+                  </button>
+                </div>
+              </div>
+              <div class="brief-notes">
+                <div class="brief-tools">
+                  <h3 id="brief-items-title">Highlights</h3>
+                  <select
+                    id="brief-filter"
+                    aria-label="Show Brief items by type"
+                    hidden
+                  ></select>
+                  <button
+                    type="button"
+                    class="button button-quiet"
+                    data-icon="plus"
+                    id="brief-add"
+                  >
+                    Add to brief
+                  </button>
+                </div>
+                <p class="legal-note" id="brief-help">
+                  Select words in your notes to track an action across meetings
+                  or save a highlight here.
+                </p>
+                <div class="brief-sections" id="brief-sections"></div>
+              </div>
+            </div>
+            <p class="brief-stats" id="brief-stats"></p>
+          </section>
+
+          <button
+            id="note-ai-show"
+            type="button"
+            class="text-button"
+            hidden
+            data-icon="sparkles"
+            aria-expanded="false"
+            aria-controls="ai-assistant"
+          >
+            AI draft <span>Copy a prompt or connect</span>
+          </button>
+          <section
+            class="ai-assistant"
+            id="ai-assistant"
+            aria-labelledby="ai-assistant-title"
+            hidden
+          >
+            <div class="note-ai-head">
+              <h2 id="ai-assistant-title" tabindex="-1">
+                AI draft <span class="ai-optional">· optional</span>
+              </h2>
+              <button
+                type="button"
+                id="note-ai-hide"
+                aria-controls="ai-assistant"
+                aria-expanded="true"
+                class="text-button"
+                hidden
+              >
+                Hide tools
+              </button>
+            </div>
+            <p class="ai-status-line" id="ai-status-line">
+              <span id="ai-status-text">Checking connection…</span>
+              <button
+                type="button"
+                class="text-button"
+                id="ai-status-connect"
+                hidden
+              >
+                Connect
+              </button>
+            </p>
+            <div class="ai-model-block" id="ai-model-block" hidden>
+              <div class="ai-model-row">
+                <label for="ai-model">Model</label>
+                <select id="ai-model">
+                  <option value="">Loading models…</option>
+                </select>
+                <button
+                  type="button"
+                  class="button button-quiet"
+                  id="ai-load-models"
+                >
+                  Refresh models
+                </button>
+              </div>
+              <p id="ai-model-pricing" class="legal-note">
+                No model selected. API usage is billed separately.
+              </p>
+              <p class="legal-note">
+                The list loads on its own and your last choice is kept. Listing
+                models contacts OpenRouter with your saved key, but sends no
+                meeting text.
+              </p>
+            </div>
+            <fieldset class="chip-group" id="ai-templates">
+              <legend class="sr-only">Draft type</legend>
+              <label class="chip"
+                ><input
+                  type="radio"
+                  name="ai-template"
+                  value="summary"
+                  checked
+                />Summary</label
+              >
+              <label class="chip"
+                ><input
+                  type="radio"
+                  name="ai-template"
+                  value="decisions-actions"
+                />Decisions &amp; actions</label
+              >
+              <label class="chip"
+                ><input
+                  type="radio"
+                  name="ai-template"
+                  value="process"
+                />Process document</label
+              >
+              <label class="chip"
+                ><input
+                  type="radio"
+                  name="ai-template"
+                  value="custom"
+                />Custom</label
+              >
+            </fieldset>
+            <div
+              id="brief-instruction-preview"
+              dir="auto"
+              tabindex="0"
+              role="region"
+              aria-label="Saved instruction"
+              hidden
+            ></div>
+            <button
+              type="button"
+              id="use-style-instruction"
+              class="text-button"
+              data-icon="layout-template"
+              hidden
+            >
+              Load style instruction
+            </button>
+            <label id="ai-custom-wrap" hidden>
+              Custom instruction
+              <textarea
+                id="ai-custom"
+                dir="auto"
+                rows="3"
+                maxlength="1000"
+              ></textarea>
+            </label>
+            <p class="legal-note" id="ai-held" hidden>
+              <span id="ai-held-count"></span>
+              Reopen the meeting to continue or
+              <button type="button" id="ai-held-discard" class="text-button">
+                Discard held instructions
+              </button>
+            </p>
+            <p class="ai-scope" id="ai-scope" hidden>
+              <span id="ai-scope-text"></span>
+              <button type="button" class="text-button" id="ai-scope-clear">
+                Use whole meeting
+              </button>
+            </p>
+            <details id="ai-context">
+              <summary>
+                What to include <span id="ai-context-hint"></span>
+              </summary>
+              <label
+                ><input type="checkbox" id="ai-context-names" checked /> Speaker
+                labels</label
+              >
+              <label
+                ><input type="checkbox" id="ai-context-details" checked />
+                <span id="ai-details-label"
+                  >Meeting title and start time</span
+                ></label
+              >
+              <label
+                ><input type="checkbox" id="ai-context-brief" checked />
+                <span id="ai-brief-label">Saved Brief overview</span></label
+              >
+              <p class="legal-note" id="ai-context-help">
+                Uncheck speaker labels to number the speakers. Names inside
+                remarks or other text stay visible. Read the preview before
+                sharing.
+              </p>
+            </details>
+            <button type="button" class="button button-primary" id="ai-preview">
+              Write a draft with AI
+            </button>
+            <p class="legal-note">
+              Nothing is sent until you review the exact text below and press
+              Send. Capture, review and exports work without AI.
+            </p>
+
+            <section
+              id="ai-workspace"
+              class="ai-workspace"
+              hidden
+              aria-labelledby="ai-preview-title"
+            >
+              <div class="ai-review-line">
+                <h3 id="ai-preview-title">Review the exact text</h3>
+                <button type="button" class="text-button" id="ai-close">
+                  Hide preview
+                </button>
+              </div>
+              <p id="ai-preview-context" class="legal-note"></p>
+              <p id="ai-unsaved" class="legal-note" hidden>
+                Unsaved overview edits are excluded. Save your edits and open a
+                new preview to include them.
+              </p>
+              <p class="legal-note">
+                Opening or copying this preview sends nothing. Remove anything
+                private. Copy edits before closing or reloading this panel.
+              </p>
+              <div class="ai-review-line">
+                <label for="ai-output" id="ai-request-scope">Exact text</label>
+                <button type="button" class="text-button" id="ai-copy">
+                  Copy text
+                </button>
+              </div>
+              <textarea
+                id="ai-output"
+                dir="auto"
+                rows="8"
+                aria-describedby="ai-input-size"
+                spellcheck="false"
+              ></textarea>
+              <div class="ai-review-line">
+                <p id="ai-input-size" class="legal-note"></p>
+                <button
+                  type="button"
+                  class="text-button"
+                  id="ai-text-jump"
+                  aria-controls="ai-output"
+                  hidden
+                >
+                  Read from start
+                </button>
+              </div>
+              <div class="ai-send-block">
+                <p class="legal-note" id="ai-send-privacy">
+                  Destination: OpenRouter and its model provider
+                </p>
+                <div class="ai-review-line">
+                  <bdi id="ai-request-model"></bdi>
+                  <button
+                    type="button"
+                    class="text-button"
+                    id="ai-model-jump"
+                    aria-controls="ai-model"
+                  >
+                    Change model
+                  </button>
+                </div>
+                <div id="ai-request-price"></div>
+                <details id="ai-send-terms">
+                  <summary>Privacy, charges and cancellation</summary>
+                  <p class="legal-note">
+                    The exact text leaves this device. OpenRouter and its model
+                    provider can read it under their policies. Local encryption
+                    cannot hide it from them. Minutes requests no data
+                    collection and zero retention with no fallback. A qualifying
+                    provider may be unavailable. Check input and output logging
+                    and product improvement settings under OpenRouter Privacy
+                    before sending.
+                  </p>
+                  <p class="legal-note">
+                    The estimate includes up to 1,024 output tokens and a 25%
+                    margin. Actual charges may differ. Meeting and monthly
+                    limits also apply. Failed or cancelled requests can count
+                    against these limits and incur charges.
+                  </p>
+                  <p class="legal-note">
+                    Cancelling cannot recall a sent request. Minutes never
+                    retries an unconfirmed request automatically.
+                  </p>
+                </details>
+                <label class="ai-confirm"
+                  ><input type="checkbox" id="ai-send-consent" /> I reviewed
+                  this exact text and model. I agree to external processing and
+                  possible API charges.</label
+                >
+                <div class="form-actions">
+                  <button
+                    type="button"
+                    class="button button-primary"
+                    id="ai-send"
+                  >
+                    Send reviewed text
+                  </button>
+                  <button
+                    type="button"
+                    class="button button-quiet"
+                    id="ai-send-cancel"
+                    hidden
+                  >
+                    Cancel request
+                  </button>
+                </div>
+              </div>
+              <p
+                id="ai-generation-feedback"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+              ></p>
+              <section
+                id="ai-suggestion-section"
+                hidden
+                aria-labelledby="ai-suggestion-title"
+              >
+                <h3 id="ai-suggestion-title">AI suggestion · not saved</h3>
+                <p class="legal-note">
+                  Check facts and speakers. Before closing or reloading the
+                  panel, copy your edits or add them to the Brief draft and
+                  save.
+                </p>
+                <div class="ai-review-line">
+                  <label for="ai-suggestion">Edit suggestion</label>
+                  <button
+                    type="button"
+                    id="ai-find-selection"
+                    class="text-button"
+                    aria-controls="ai-sent-lookup"
+                    hidden
+                  >
+                    Find selected words
+                  </button>
+                </div>
+                <textarea id="ai-suggestion" dir="auto" rows="7"></textarea>
+                <div class="form-actions">
+                  <button
+                    type="button"
+                    class="button button-quiet"
+                    id="ai-suggestion-copy"
+                  >
+                    Copy suggestion
+                  </button>
+                  <button
+                    type="button"
+                    class="button button-primary"
+                    id="ai-suggestion-append"
+                  >
+                    Add to Brief draft
+                  </button>
+                </div>
+              </section>
+              <button type="button" class="button button-quiet" id="ai-discard">
+                Discard this AI preview and suggestion
+              </button>
+            </section>
+          </section>
+        </section>
+
+        <section class="view" id="view-people" data-view-panel="people" hidden>
+          <div class="section-intro people-heading">
+            <div>
+              <h2>People</h2>
+              <p id="people-count"></p>
+            </div>
+            <button
+              type="button"
+              id="people-unknown"
+              class="text-button"
+              data-icon="list-filter"
+              title="Filter by unknown speaker source"
+              aria-pressed="false"
+              aria-controls="people-list"
+              hidden
+            ></button>
+          </div>
+          <form class="assign-card" id="assignment-form" hidden>
+            <label>
+              Assign <strong id="assignment-count">0 selected turns</strong> to
+              <select id="assignment-speaker"></select>
+            </label>
+            <label>
+              Or create a person
+              <input
+                id="assignment-new-name"
+                type="text"
+                placeholder="Full name"
+              />
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="button button-primary">
+                Apply assignment
+              </button>
+              <button
+                type="button"
+                class="button button-quiet"
+                id="assignment-cancel"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+          <div id="people-tools" hidden>
+            <label data-icon="search" class="people-search">
+              <span class="sr-only">Search speakers and original labels</span>
+              <input
+                type="search"
+                id="people-search"
+                dir="auto"
+                autocomplete="off"
+                placeholder="Search names or original labels"
+                aria-controls="people-list"
+              />
+            </label>
+            <p id="people-results" role="status"></p>
+          </div>
+          <p id="people-unassigned" hidden></p>
+          <div id="people-list" class="people-list"></div>
+          <p id="people-note" hidden>
+            Word share counts only speakers marked Person. Edits apply to this
+            meeting and keep the original labels.
+          </p>
+          <section class="glossary-card" aria-labelledby="glossary-title">
+            <div>
+              <h2 id="glossary-title">Meeting glossary</h2>
+              <p>
+                Replace recurring terms in this meeting. The original text stays
+                intact.
+              </p>
+            </div>
+            <form id="glossary-form" class="glossary-form">
+              <label>
+                Original term
+                <input id="glossary-term" maxlength="240" required />
+              </label>
+              <label>
+                Show as
+                <input id="glossary-replacement" maxlength="1000" required />
+              </label>
+              <button type="submit" class="button button-quiet">
+                Add replacement
+              </button>
+            </form>
+            <div id="glossary-list" class="glossary-list"></div>
+          </section>
+        </section>
+
+        <section
+          class="view"
+          id="view-meetings"
+          data-view-panel="meetings"
+          hidden
+        >
+          <div class="section-intro meetings-heading">
+            <div>
+              <h2 id="library-heading">Notes &amp; meetings</h2>
+            </div>
+            <button
+              type="button"
+              class="button button-quiet"
+              id="meetings-note"
+              data-icon="square-pen"
+              aria-haspopup="dialog"
+              title="New note"
+            >
+              New note
+            </button>
+            <button
+              type="button"
+              class="button button-quiet"
+              data-icon="file-up"
+              id="meetings-import"
+              aria-label="Import transcript"
+              title="Import transcript"
+              aria-haspopup="dialog"
+            >
+              Import<span class="library-wide-label"> transcript</span>
+            </button>
+            <button
+              type="button"
+              class="button button-primary"
+              id="new-meeting"
+              aria-haspopup="dialog"
+            >
+              Live setup
+            </button>
+          </div>
+          <section hidden id="pending-notes" aria-labelledby="pending-title">
+            <div class="draft-shelf-head">
+              <h3 id="pending-title">Unsaved notes</h3>
+              <span>Only in this window</span>
+            </div>
+            <div id="pending-list"></div>
+            <div id="pending-pages" hidden>
+              <button class="text-button" id="pending-previous" type="button">
+                Previous drafts
+              </button>
+              <span id="pending-position"></span>
+              <button class="text-button" id="pending-next" type="button">
+                Next drafts
+              </button>
+            </div>
+          </section>
+          <div class="archive-tools">
+            <div class="archive-query">
+              <label class="search-wrap archive-search" data-icon="search">
+                <span class="sr-only">Search notes and meetings</span>
+                <input
+                  id="archive-search"
+                  dir="auto"
+                  type="search"
+                  maxlength="240"
+                  placeholder="Title, name or text"
+                  title="Search titles, speakers, notes, actions, vocabulary and transcripts"
+                  autocomplete="off"
+                />
+              </label>
+              <details
+                class="archive-filter-details"
+                id="archive-filter-details"
+              >
+                <summary>
+                  Filters<span class="library-wide-label"> &amp; sorting</span>
+                  <span id="archive-filter-count"></span>
+                  <span id="archive-sort-label"></span>
+                </summary>
+                <div class="archive-filters">
+                  <label>
+                    <span class="sr-only">Sort notes and meetings</span>
+                    <select id="archive-sort">
+                      <option value="newest">Newest first</option>
+                      <option value="oldest">Oldest first</option>
+                      <option value="title">Title A–Z</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span class="sr-only">Filter by status</span>
+                    <select id="archive-status">
+                      <option value="all">All statuses</option>
+                      <option value="ended">Archived</option>
+                      <option value="active">Active</option>
+                      <option value="attention">
+                        Capture gaps or not saved
+                      </option>
+                    </select>
+                  </label>
+                  <label>
+                    <span class="sr-only">Filter by speaker</span>
+                    <select id="archive-speaker">
+                      <option value="">Every speaker</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span class="sr-only">Filter by date</span>
+                    <input id="archive-date" type="date" />
+                  </label>
+                  <label>
+                    <span class="sr-only">Filter by content</span>
+                    <select id="archive-content">
+                      <option value="all">All content</option>
+                      <option value="transcript">With transcript</option>
+                      <option value="brief">With Brief or notes</option>
+                      <option value="notes">Written notes only</option>
+                      <option value="combined">Combined meetings</option>
+                      <option value="empty">Empty captures</option>
+                    </select>
+                  </label>
+                </div>
+                <button
+                  type="button"
+                  class="text-button"
+                  id="archive-reset-filters"
+                >
+                  Reset filters
+                </button>
+              </details>
+              <button
+                type="button"
+                class="text-button"
+                id="archive-clear-content"
+                data-icon="x"
+                hidden
+              ></button>
+              <div
+                id="archive-shortcuts"
+                role="group"
+                aria-label="Quick filters"
+              >
+                <button type="button" data-filter="all" aria-pressed="true">
+                  All
+                </button>
+                <button type="button" data-filter="active" aria-pressed="false">
+                  Active
+                </button>
+                <button type="button" data-filter="ended" aria-pressed="false">
+                  Archived
+                </button>
+                <button
+                  type="button"
+                  data-filter="attention"
+                  aria-pressed="false"
+                  title="Show capture gaps or failed saves"
+                >
+                  Gaps &amp; errors
+                </button>
+              </div>
+            </div>
+            <div class="archive-stats">
+              <p class="search-result" id="archive-result" role="status"></p>
+              <button
+                type="button"
+                class="button button-quiet"
+                id="archive-retry"
+                hidden
+              >
+                Retry search
+              </button>
+              <p class="storage-usage" id="storage-usage">
+                Calculating local storage…
+              </p>
+            </div>
+            <div
+              class="archive-selection-bar"
+              id="archive-selection-bar"
+              aria-live="polite"
+              hidden
+            >
+              <div>
+                <strong id="archive-selection-count">0 selected</strong>
+                <span>Originals stay untouched; turns sort by timestamp.</span>
+              </div>
+              <div class="form-actions">
+                <button
+                  type="button"
+                  class="button button-primary"
+                  id="combine-meetings"
+                  disabled
+                >
+                  Combine meetings
+                </button>
+                <button
+                  type="button"
+                  class="button button-quiet"
+                  id="clear-meeting-selection"
+                >
+                  Clear
+                </button>
+              </div>
+            </div>
+            <details class="library-tools" id="library-tools">
+              <summary>Backup &amp; recovery</summary>
+              <p class="guide-links">
+                <a
+                  class="guide-link"
+                  href="guide.html#t37"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Project files</a
+                >
+                <a
+                  class="guide-link"
+                  href="guide.html#t38"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Library files</a
+                >
+                <a
+                  class="guide-link"
+                  href="guide.html#t39"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Restore safely</a
+                >
+              </p>
+              <section
+                class="backup-route"
+                aria-labelledby="project-copy-label"
+              >
+                <h3 id="project-copy-label">One project, including slides</h3>
+                <p class="legal-note">
+                  Keep notes, reviews, saved recaps, slides and task history in
+                  a single .mnproject file. Link the notes to the project first.
+                  Keep its separate backup passphrase. Your vault key can’t
+                  replace it.
+                </p>
+                <div class="form-actions">
+                  <button
+                    type="button"
+                    class="button button-quiet"
+                    id="library-project-files"
+                    data-icon="shield-check"
+                  >
+                    Project backups
+                  </button>
+                  <button
+                    type="button"
+                    class="button button-quiet"
+                    id="library-project-restore"
+                    data-icon="folder-open"
+                    aria-haspopup="dialog"
+                  >
+                    Restore a project
+                  </button>
+                </div>
+              </section>
+              <h3 id="library-copy-label">All notes and meetings</h3>
+              <p class="legal-note">
+                Save written notes, transcripts and Briefs across your whole
+                meeting library. Selecting meetings only affects Combine.
+              </p>
+              <p class="legal-note" id="library-copy-exclusions">
+                Saved reviews, Quick recaps, emails, slides and task history
+                need a project backup. Personal styles and private assistance
+                stay in this vault.
+              </p>
+              <p class="legal-note">
+                For an encrypted copy, use the vault passphrase or recovery key
+                from the time of backup.
+              </p>
+              <div class="form-actions">
+                <button
+                  type="button"
+                  class="button button-primary"
+                  id="encrypted-backup"
+                  aria-describedby="library-copy-label library-copy-exclusions"
+                >
+                  Encrypted backup
+                </button>
+                <button
+                  type="button"
+                  class="button button-quiet"
+                  id="restore-backup"
+                  aria-describedby="restore-error"
+                >
+                  Restore backup
+                </button>
+                <button
+                  type="button"
+                  class="button button-quiet"
+                  id="export-all"
+                >
+                  Export JSON (unencrypted)
+                </button>
+                <input
+                  id="restore-file"
+                  hidden
+                  type="file"
+                  aria-label="Choose a Minutes backup file"
+                  accept="application/json,application/octet-stream,.json,.mnlibrary,.smlibrary"
+                />
+                <button
+                  type="button"
+                  class="button button-quiet"
+                  id="retained-originals"
+                >
+                  Retained originals
+                </button>
+              </div>
+              <p class="legal-note">
+                Native library files (.mnlibrary, and older .smlibrary) require
+                compatible vault-enabled builds. Use Slides for individual
+                images and the review site for website-specific drafts. Older
+                builds refuse newer files. Archives stay until you delete them.
+              </p>
+            </details>
+            <p id="restore-error" class="legal-note" hidden></p>
+            <p id="backup-job-status" class="legal-note" role="status"></p>
+            <button
+              id="cancel-backup-job"
+              type="button"
+              class="button button-quiet"
+              hidden
+            >
+              Cancel backup
+            </button>
+          </div>
+          <div id="meetings-list" class="meetings-list"></div>
+          <p class="legal-note archive-tip" data-icon="lock-keyhole">
+            Individual JSON, Markdown, and copied text are unencrypted. Keep
+            them private.
+          </p>
+        </section>
+
+        <section
+          class="view"
+          id="view-settings"
+          data-view-panel="settings"
+          hidden
+        >
+          <div class="settings-bar">
+            <button
+              type="button"
+              class="text-button"
+              id="settings-back"
+              data-icon="arrow-left"
+            >
+              Back
+            </button>
+            <h2 id="settings-title" tabindex="-1">Settings</h2>
+            <details id="settings-jump">
+              <summary>
+                Jump to
+                <span data-icon="chevron-down" aria-hidden="true"></span>
+              </summary>
+              <nav aria-label="Settings sections">
+                <button type="button" data-settings-target="style-heading">
+                  Meeting style
+                </button>
+                <button type="button" data-settings-target="reading-heading">
+                  Reading
+                </button>
+                <button type="button" data-settings-target="appearance-title">
+                  Appearance
+                </button>
+                <button type="button" data-settings-target="live-heading">
+                  Transcription
+                </button>
+                <button type="button" data-settings-target="settings-vault">
+                  Local vault
+                </button>
+                <button
+                  type="button"
+                  data-settings-target="capture-preferences"
+                >
+                  Capture preferences
+                </button>
+                <button
+                  type="button"
+                  data-settings-target="ai-connection-title"
+                >
+                  AI connection
+                </button>
+                <button
+                  type="button"
+                  data-settings-target="settings-help-title"
+                >
+                  Keyboard shortcuts
+                </button>
+                <button type="button" data-settings-target="settings-glossary">
+                  Status labels
+                </button>
+                <button type="button" data-settings-target="diagnostics">
+                  Diagnostics
+                </button>
+              </nav>
+            </details>
+          </div>
+          <div class="settings-defaults">
+            <section class="settings-help" aria-labelledby="style-heading">
+              <div class="settings-heading">
+                <h3
+                  id="style-heading"
+                  tabindex="-1"
+                  data-icon="layout-template"
+                >
+                  Meeting style
+                </h3>
+                <button
+                  id="styles-open"
+                  type="button"
+                  class="text-button"
+                  data-icon="pen-line"
+                  aria-haspopup="dialog"
+                >
+                  My styles
+                </button>
+              </div>
+              <label for="meeting-style">Default format</label>
+              <select
+                id="meeting-style"
+                aria-describedby="style-description"
+              ></select>
+              <p id="style-description"></p>
+              <label for="new-note-outline">Start new notes with</label>
+              <select
+                id="new-note-outline"
+                aria-describedby="new-note-hint"
+              ></select>
+              <p id="new-note-hint">
+                Choose a blank page or a saved outline. Add your own headings in
+                My styles.
+              </p>
+              <div id="agenda-pending" hidden>
+                <p id="agenda-pending-help">
+                  You have unsaved agenda filters in this panel. Return to a
+                  linked note to finish editing. If a project is gone, you can
+                  discard the filter edits here.
+                </p>
+                <button
+                  id="agenda-pending-clear"
+                  type="button"
+                  class="text-button"
+                  aria-describedby="agenda-pending-help"
+                >
+                  Discard unsaved filters
+                </button>
+              </div>
+              <p id="style-status" role="status"></p>
+            </section>
+            <section class="settings-help" aria-labelledby="reading-heading">
+              <div class="settings-heading">
+                <h3 id="reading-heading" tabindex="-1" data-icon="align-left">
+                  Reading &amp; shortcuts
+                </h3>
+                <button
+                  type="button"
+                  class="text-button"
+                  data-settings-target="settings-help-title"
+                  data-icon="keyboard"
+                >
+                  Shortcuts
+                </button>
+              </div>
+              <div class="settings-row">
+                <label for="reading-size">Transcript size</label>
+                <select id="reading-size">
+                  <option value="15">15 px</option>
+                  <option value="16" selected>16 px</option>
+                  <option value="17">17 px</option>
+                </select>
+              </div>
+              <label class="settings-row check-label">
+                Compact spacing
+                <input type="checkbox" id="compact-density" />
+              </label>
+            </section>
+            <section class="settings-help" aria-labelledby="appearance-title">
+              <h3
+                id="appearance-title"
+                tabindex="-1"
+                data-icon="sliders-horizontal"
+              >
+                Appearance
+              </h3>
+              <div class="settings-row">
+                <label for="appearance">Color theme</label>
+                <select
+                  id="appearance"
+                  aria-describedby="appearance-help appearance-status"
+                >
+                  <option value="system">System</option>
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </div>
+              <p class="legal-note" id="appearance-help">
+                System follows your device. The theme also applies to the status
+                chip.
+              </p>
+              <p
+                class="legal-note"
+                id="appearance-status"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </section>
+          </div>
+          <section
+            class="ai-invite"
+            id="ai-invite"
+            aria-labelledby="ai-invite-title"
+            hidden
+          >
+            <h3 id="ai-invite-title" data-icon="sparkles">Want AI drafts?</h3>
+            <p>
+              Connect your own OpenRouter account to write Brief drafts from a
+              reviewed preview. Capture and exports work without it.
+            </p>
+            <div class="ai-invite-actions">
+              <button
+                type="button"
+                class="button button-quiet"
+                id="ai-invite-connect"
+              >
+                Connect OpenRouter
+              </button>
+              <button type="button" class="text-button" id="ai-invite-dismiss">
+                Not now
+              </button>
+            </div>
+          </section>
+          <div class="settings-services">
+            <section class="settings-help" aria-labelledby="live-heading">
+              <h3 id="live-heading" tabindex="-1" data-icon="audio-lines">
+                Transcription
+              </h3>
+              <p>
+                Standard uses local Teams captions. You can add project terms,
+                compare transcripts or choose a cloud speech service for this
+                meeting.
+              </p>
+              <button
+                type="button"
+                id="live-settings"
+                class="text-button"
+                aria-haspopup="dialog"
+              >
+                Transcription settings &amp; accounts
+                <span data-icon="chevron-right" aria-hidden="true"></span>
+              </button>
+              <a
+                class="guide-link"
+                href="guide.html#t23"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Compare transcription modes</a
+              >
+            </section>
+            <a
+              class="settings-link"
+              id="settings-vault"
+              data-icon="lock-keyhole"
+              href="vault.html"
+            >
+              <span>
+                Local vault
+                <small>Lock, recover and review protection</small>
+              </span>
+              <span data-icon="chevron-right" aria-hidden="true"></span>
+            </a>
+          </div>
+          <details
+            class="diagnostics capture-preferences"
+            id="capture-preferences"
+            open
+          >
+            <summary data-icon="settings2">
+              Capture preferences
+              <span data-icon="chevron-down" aria-hidden="true"></span>
+            </summary>
+            <form class="preference-form" id="preferences-form">
+              <p class="guide-links">
+                <a
+                  class="guide-link"
+                  href="guide.html#t12"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Start, pause and end</a
+                >
+                <a
+                  class="guide-link"
+                  href="guide.html#t13"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Check capture health</a
+                >
+              </p>
+              <fieldset class="capture-mode">
+                <legend>Future meetings</legend>
+                <label>
+                  <input
+                    type="radio"
+                    name="preferences-capture-mode"
+                    value="ask"
+                  />
+                  Ask me before each capture
+                </label>
+                <label>
+                  <input
+                    type="radio"
+                    name="preferences-capture-mode"
+                    value="auto"
+                  />
+                  Start every eligible meeting automatically
+                </label>
+                <p class="legal-note">
+                  Automatic capture includes earlier captions still shown in
+                  Teams, new captions and speaker names. Minutes may save the
+                  meeting title locally even while waiting for you to start.
+                </p>
+                <label>
+                  <input
+                    type="checkbox"
+                    id="preferences-auto-captions"
+                    aria-describedby="settings-captions-help"
+                  />
+                  Turn on Teams live captions when capture starts
+                </label>
+              </fieldset>
+              <p class="legal-note" id="settings-captions-help">
+                This also applies to active captures unless you chose a
+                different caption setting for that call. Minutes tries the Teams
+                shortcut (Alt+Shift+C), then the More → Language and speech
+                menu, up to three times per meeting. It checks for visible
+                captions and falls back to Alt+Shift+C if they don’t appear.
+                Menu names vary by language. You may need to turn on captions in
+                Teams yourself.
+              </p>
+              <p class="legal-note">
+                To let Teams handle this, leave the box unchecked and turn on
+                Always show captions in Teams under More → Settings →
+                Accessibility. Minutes will only watch for captions.
+              </p>
+              <div class="settings-save">
+                <button
+                  type="submit"
+                  class="button button-quiet"
+                  id="preferences-save"
+                >
+                  Save preferences
+                </button>
+                <p
+                  class="legal-note"
+                  id="preferences-draft-status"
+                  role="status"
+                ></p>
+              </div>
+            </form>
+          </details>
+          <section
+            class="settings-help ai-connection"
+            aria-labelledby="ai-connection-title"
+          >
+            <h3 id="ai-connection-title" tabindex="-1" data-icon="sparkles">
+              AI connection · optional
+            </h3>
+            <p id="ai-connection-state">Connection not checked.</p>
+            <p>
+              Capture, review and exports work without AI. Connect your own
+              OpenRouter account, or keep using AI-ready copy with your
+              preferred app.
+            </p>
+            <p class="legal-note" id="ai-connection-help">
+              Connecting checks and encrypts your API credential in this vault.
+              It sends no meeting text. OpenRouter API usage is billed
+              separately from ChatGPT or Claude subscriptions. Choose a small
+              spending limit in OpenRouter. Disconnect in Minutes to remove the
+              local connection, then revoke the key at OpenRouter.
+              <a
+                class="guide-link"
+                href="guide.html#t21"
+                rel="noopener noreferrer"
+                target="_blank"
+                >OpenRouter setup</a
+              >
+            </p>
+            <div class="form-actions">
+              <button
+                type="button"
+                class="button button-primary"
+                id="ai-connect-oauth"
+              >
+                Connect OpenRouter
+              </button>
+              <button
+                type="button"
+                class="button button-quiet"
+                id="ai-connection-refresh"
+              >
+                Check connection status
+              </button>
+            </div>
+            <details class="ai-key-entry">
+              <summary>
+                Use an OpenRouter API key instead
+                <span data-icon="chevron-down" aria-hidden="true"></span>
+              </summary>
+              <form class="preference-form" id="ai-key-form">
+                <label for="ai-key-input">OpenRouter API key</label>
+                <input
+                  id="ai-key-input"
+                  type="password"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  maxlength="265"
+                  aria-describedby="ai-key-help"
+                />
+                <p class="legal-note" id="ai-key-help">
+                  Your entry stays only in this panel until saved. A saved
+                  credential is encrypted and excluded from meeting exports and
+                  backups. Do not use a management key.
+                </p>
+                <div class="form-actions">
+                  <button
+                    type="submit"
+                    class="button button-quiet"
+                    id="ai-connect-key"
+                  >
+                    Save connection
+                  </button>
+                  <button
+                    type="button"
+                    class="button button-quiet"
+                    id="ai-key-clear"
+                  >
+                    Clear entry
+                  </button>
+                </div>
+              </form>
+            </details>
+            <div class="form-actions">
+              <button
+                type="button"
+                class="button button-quiet"
+                id="ai-disconnect"
+              >
+                Disconnect
+              </button>
+              <button
+                type="button"
+                class="button button-quiet"
+                id="ai-connect-cancel"
+                hidden
+              >
+                Cancel connection attempt
+              </button>
+            </div>
+            <p class="legal-note">
+              Disconnect removes the saved credential from Minutes. To revoke
+              it, use your OpenRouter account.
+              <a
+                href="https://openrouter.ai/settings/keys"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Revoke keys or set limits in OpenRouter</a
+              >.
+            </p>
+            <p
+              id="ai-connection-feedback"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            ></p>
+          </section>
+          <section class="settings-help" aria-labelledby="settings-help-title">
+            <h3 id="settings-help-title" tabindex="-1" data-icon="keyboard">
+              A few useful shortcuts
+            </h3>
+            <dl class="shortcut-list">
+              <div>
+                <dt>Find in this view</dt>
+                <dd><kbd>Ctrl</kbd> + <kbd>F</kbd></dd>
+              </div>
+              <div>
+                <dt>Select a range of turns</dt>
+                <dd><kbd>Shift</kbd> + click</dd>
+              </div>
+              <div>
+                <dt>Bookmark an idea</dt>
+                <dd id="shortcut-bookmark">Set in Chrome</dd>
+              </div>
+              <div>
+                <dt>Flag a possible action</dt>
+                <dd id="shortcut-action">Set in Chrome</dd>
+              </div>
+              <div>
+                <dt>Save a slide</dt>
+                <dd id="shortcut-slide">Set in Chrome</dd>
+              </div>
+              <div>
+                <dt>Teams captions</dt>
+                <dd><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd></dd>
+              </div>
+            </dl>
+            <p>
+              Use the captions shortcut in Teams. In Minutes, select a turn to
+              correct text, assign a person, or add a decision to your Brief.
+            </p>
+            <p>
+              Bookmark a quote to find it later. Flag a promise like “I’ll send
+              the slides” to review as a possible action. Both save a bookmark.
+              Neither assigns a task.
+            </p>
+            <p>
+              Set your shortcuts under Extensions → Keyboard shortcuts
+              (<code>chrome://extensions/shortcuts</code>). Keep Minutes open on
+              the active call. Slide capture needs separate approval.
+            </p>
+          </section>
+          <details class="settings-help" id="settings-glossary">
+            <summary id="status-glossary-title" data-icon="info">
+              What the status labels mean
+              <span data-icon="chevron-down" aria-hidden="true"></span>
+            </summary>
+            <dl class="status-glossary">
+              <div>
+                <dt>Waiting for captions</dt>
+                <dd>
+                  Minutes is connected to the Teams meeting, but no caption rows
+                  have arrived yet.
+                </dd>
+              </div>
+              <div>
+                <dt>Capturing</dt>
+                <dd>
+                  Caption rows are arriving and being saved in this browser.
+                </dd>
+              </div>
+              <div>
+                <dt>Paused</dt>
+                <dd>
+                  You paused capture. Captions shown while paused are not saved.
+                </dd>
+              </div>
+              <div>
+                <dt>Captured</dt>
+                <dd>
+                  The newest turn is saved in this browser. It marks one turn at
+                  a time. Nothing is uploaded.
+                </dd>
+              </div>
+              <div>
+                <dt>Archived</dt>
+                <dd>The meeting ended. Its transcript is in the Library.</dd>
+              </div>
+              <div>
+                <dt>Captions off</dt>
+                <dd>
+                  Teams live captions were off, so there was nothing to save.
+                </dd>
+              </div>
+              <div>
+                <dt>Captions not found</dt>
+                <dd>
+                  Teams reported captions on, but Minutes could not find caption
+                  text. Copy a diagnostic report below.
+                </dd>
+              </div>
+              <div>
+                <dt>Meeting unavailable</dt>
+                <dd>
+                  The Teams meeting controls disappeared, usually while Teams
+                  reconnects.
+                </dd>
+              </div>
+              <div>
+                <dt>Not hearing from Teams</dt>
+                <dd>
+                  The panel has not heard from the Teams page for a few seconds,
+                  often after a reload. It clears on its own when Teams
+                  responds.
+                </dd>
+              </div>
+              <div>
+                <dt>Captions awaiting save</dt>
+                <dd>
+                  Captions were seen but not yet confirmed saved. Keep Teams
+                  open and check any pending recovery copy.
+                </dd>
+              </div>
+              <div>
+                <dt>Capture gap</dt>
+                <dd>
+                  Minutes could not save captions because they were off or
+                  missing, the meeting was unavailable, or a save failed.
+                  Meeting cards count gaps. The capture timeline shows when.
+                </dd>
+              </div>
+              <div>
+                <dt>Saved locally · Saving… · Not saved — retry</dt>
+                <dd>
+                  Whether the latest version of this meeting is written to this
+                  browser. Nothing is uploaded.
+                </dd>
+              </div>
+              <div>
+                <dt>Needs recovery</dt>
+                <dd>
+                  A saved meeting could not be read. Use the recovery options.
+                  Nothing is overwritten.
+                </dd>
+              </div>
+            </dl>
+          </details>
+          <details class="diagnostics" id="diagnostics">
+            <summary data-icon="activity">
+              Selector diagnostics
+              <span data-icon="chevron-down" aria-hidden="true"></span>
+            </summary>
+            <div class="diagnostic-actions">
+              <p>
+                The report includes no caption text, participant names, meeting
+                title, link, or session ID.
+              </p>
+              <button
+                type="button"
+                class="button button-quiet"
+                id="copy-diagnostics"
+              >
+                Copy diagnostic report
+              </button>
+            </div>
+            <pre
+              id="diagnostics-output"
+              tabindex="0"
+              role="region"
+              aria-label="Diagnostic details"
+            >
+No diagnostics yet.</pre>
+          </details>
+          <p class="settings-footnote">
+            These preferences stay on this device. Standard captures captions
+            locally. Optional cloud transcription sends approved tab audio to
+            your selected provider.
+          </p>
+          <p class="settings-footnote">
+            <strong>Minutes by Benben Labs</strong><br />
+            For help, start with the illustrated guide. Contact
+            minutes@benbenlabs.com for product support. Leave out meeting
+            content and credentials.
+          </p>
+          <button
+            type="button"
+            data-settings-target="settings-title"
+            class="text-button"
+            data-icon="arrow-up"
+          >
+            Back to top
+          </button>
+        </section>
+      </main>
+
+      <dialog
+        id="my-style-dialog"
+        class="editor-dialog"
+        aria-labelledby="my-style-title"
+        aria-describedby="my-style-privacy"
+      >
+        <form id="my-style-form" autocomplete="off">
+          <div class="my-style-bar">
+            <h2 id="my-style-title" data-icon="layout-template">My styles</h2>
+            <button
+              id="my-style-close"
+              type="button"
+              class="text-button"
+              aria-label="Close styles"
+              data-icon="x"
+            >
+              Close
+            </button>
+          </div>
+          <div id="my-style-body">
+            <section class="my-style-edit" aria-label="Style editor">
+              <div id="my-style-list-row" hidden>
+                <select
+                  id="my-style-list"
+                  aria-label="Your saved styles"
+                ></select>
+                <button
+                  id="my-style-new"
+                  type="button"
+                  class="button button-quiet"
+                  data-icon="plus"
+                >
+                  New
+                </button>
+              </div>
+              <fieldset id="my-style-fields">
+                <legend class="sr-only">Writing preferences</legend>
+                <div
+                  id="my-style-starters"
+                  role="group"
+                  aria-labelledby="my-style-starter-title"
+                  aria-describedby="my-style-starter-help"
+                >
+                  <div class="my-style-starter-head">
+                    <strong id="my-style-starter-title"
+                      >Start with an example</strong
+                    >
+                    <button
+                      type="button"
+                      class="text-button"
+                      id="my-style-change"
+                      aria-expanded="false"
+                      aria-controls="my-style-picks"
+                      hidden
+                    >
+                      Change
+                    </button>
+                    <button
+                      type="button"
+                      class="text-button"
+                      id="my-style-reset"
+                      hidden
+                    >
+                      Reset
+                    </button>
+                  </div>
+                  <div id="my-style-outcome" hidden>
+                    <p id="my-style-outcome-source"></p>
+                    <strong id="my-style-outcome-heading" dir="auto"></strong>
+                    <p id="my-style-outcome-quote"></p>
+                  </div>
+                  <div class="my-style-picks" id="my-style-picks">
+                    <button type="button" id="my-style-pick-recap">
+                      General notes
+                    </button>
+                    <button type="button" id="my-style-pick-team">
+                      Team update
+                    </button>
+                    <button type="button" id="my-style-pick-client">
+                      Client follow-up
+                    </button>
+                    <button type="button" id="my-style-pick-one-on-one">
+                      One-on-one
+                    </button>
+                    <button type="button" id="my-style-pick-interview">
+                      Interview notes
+                    </button>
+                    <button type="button" id="my-style-pick-study">
+                      Study notes
+                    </button>
+                    <button type="button" id="my-style-pick-personal">
+                      Personal plan
+                    </button>
+                    <button type="button" id="my-style-pick-freelance">
+                      Freelance brief
+                    </button>
+                    <button type="button" id="my-style-pick-podcast">
+                      Podcast notes
+                    </button>
+                  </div>
+                  <p id="my-style-starter-help">
+                    Edit the headings and wording. Styles never infer facts.
+                  </p>
+                  <p id="my-style-starter-hint" role="status"></p>
+                </div>
+                <button
+                  type="button"
+                  class="button button-quiet"
+                  id="my-style-try-meeting"
+                  data-icon="eye"
+                  aria-controls="my-style-sample"
+                  hidden
+                >
+                  Preview approved findings
+                </button>
+                <p id="my-style-selection" hidden>
+                  These exact words can appear in future notes. Remove personal
+                  details before saving.
+                </p>
+                <label
+                  >Style name<input
+                    id="my-style-name"
+                    required
+                    type="text"
+                    dir="auto"
+                    placeholder="Weekly check-in"
+                /></label>
+                <div class="my-style-row">
+                  <label
+                    >Meeting type<select id="my-style-base"></select
+                  ></label>
+                  <label
+                    >Show first if present<select id="my-style-lead"></select
+                  ></label>
+                </div>
+                <p id="my-style-order-hint" role="status">
+                  Only approved findings appear in minutes and email.
+                </p>
+                <div class="my-style-scope">
+                  <label class="check-label"
+                    ><input
+                      id="my-style-default"
+                      type="checkbox"
+                      aria-describedby="my-style-effect"
+                    />Use by default for new meetings</label
+                  >
+                  <p id="my-style-effect" role="status"></p>
+                </div>
+                <details id="my-style-more">
+                  <summary>
+                    <span class="my-style-heading"
+                      >Note outline<span>New note · Brief · Agenda</span></span
+                    >
+                  </summary>
+                  <div>
+                    <p id="my-style-outline-help">
+                      Insert these headings in New note, a Brief or a project
+                      agenda. You choose when to add them. No AI needed.
+                    </p>
+                    <label
+                      >Reusable headings<textarea
+                        id="my-style-outline"
+                        dir="auto"
+                        rows="4"
+                        aria-describedby="my-style-outline-help"
+                      ></textarea>
+                    </label>
+                    <button
+                      id="my-style-insert"
+                      type="button"
+                      class="text-button"
+                      data-icon="plus"
+                      aria-controls="my-style-outline"
+                    >
+                      Use suggested headings
+                    </button>
+                  </div>
+                </details>
+                <details id="my-style-sections">
+                  <summary>
+                    <span class="my-style-heading"
+                      >Recap sections<span id="my-style-section-note"
+                        >Names &amp; order</span
+                      ></span
+                    >
+                  </summary>
+                  <div>
+                    <p>
+                      Give each section a name and choose its position. Blank
+                      names use the preset. Only sections with selected points
+                      appear in minutes and email.
+                    </p>
+                    <div id="my-style-section-list">
+                      <div class="my-style-section" id="my-style-row-decision">
+                        <label for="my-style-title-decision">Decisions</label>
+                        <select
+                          id="my-style-position-decision"
+                          aria-label="Position of decisions"
+                        ></select>
+                        <input
+                          id="my-style-title-decision"
+                          type="text"
+                          dir="auto"
+                          autocomplete="off"
+                        />
+                      </div>
+                      <div class="my-style-section" id="my-style-row-action">
+                        <label for="my-style-title-action">Commitments</label>
+                        <select
+                          id="my-style-position-action"
+                          aria-label="Position of commitments"
+                        ></select>
+                        <input
+                          id="my-style-title-action"
+                          type="text"
+                          dir="auto"
+                          autocomplete="off"
+                        />
+                      </div>
+                      <div class="my-style-section" id="my-style-row-question">
+                        <label for="my-style-title-question">Questions</label>
+                        <select
+                          id="my-style-position-question"
+                          aria-label="Position of questions"
+                        ></select>
+                        <input
+                          id="my-style-title-question"
+                          type="text"
+                          dir="auto"
+                          autocomplete="off"
+                        />
+                      </div>
+                      <div
+                        class="my-style-section"
+                        id="my-style-row-discussion"
+                      >
+                        <label for="my-style-title-discussion"
+                          >Discussion</label
+                        >
+                        <select
+                          id="my-style-position-discussion"
+                          aria-label="Position of discussion"
+                        ></select>
+                        <input
+                          id="my-style-title-discussion"
+                          type="text"
+                          dir="auto"
+                          autocomplete="off"
+                        />
+                      </div>
+                      <div class="my-style-section" id="my-style-row-proposal">
+                        <label for="my-style-title-proposal">Proposals</label>
+                        <select
+                          id="my-style-position-proposal"
+                          aria-label="Position of proposals"
+                        ></select>
+                        <input
+                          id="my-style-title-proposal"
+                          type="text"
+                          dir="auto"
+                          autocomplete="off"
+                        />
+                      </div>
+                      <div class="my-style-section" id="my-style-row-completed">
+                        <label for="my-style-title-completed"
+                          >Completed work</label
+                        >
+                        <select
+                          id="my-style-position-completed"
+                          aria-label="Position of completed work"
+                        ></select>
+                        <input
+                          id="my-style-title-completed"
+                          type="text"
+                          dir="auto"
+                          autocomplete="off"
+                        />
+                      </div>
+                      <div class="my-style-section" id="my-style-row-negated">
+                        <label for="my-style-title-negated">Exceptions</label>
+                        <select
+                          id="my-style-position-negated"
+                          aria-label="Position of exceptions"
+                        ></select>
+                        <input
+                          id="my-style-title-negated"
+                          type="text"
+                          dir="auto"
+                          autocomplete="off"
+                        />
+                      </div>
+                      <div class="my-style-section" id="my-style-row-register">
+                        <label for="my-style-title-register"
+                          >Project tasks</label
+                        >
+                        <select
+                          id="my-style-position-register"
+                          aria-label="Position of project tasks"
+                        ></select>
+                        <input
+                          id="my-style-title-register"
+                          type="text"
+                          dir="auto"
+                          autocomplete="off"
+                        />
+                      </div>
+                    </div>
+                    <p role="status" id="my-style-position-status"></p>
+                    <div id="my-style-order-tools">
+                      <button
+                        type="button"
+                        class="text-button"
+                        id="my-style-reset-order"
+                      >
+                        Use preset order
+                      </button>
+                      <button
+                        type="button"
+                        class="text-button"
+                        id="my-style-reset-names"
+                      >
+                        Use preset names
+                      </button>
+                    </div>
+                  </div>
+                </details>
+                <details id="my-style-email">
+                  <summary>
+                    <span class="my-style-heading"
+                      >Email wording<span>Local draft</span></span
+                    >
+                  </summary>
+                  <div>
+                    <p>
+                      Leave blank to use the preset. The subject always ends
+                      with the meeting title and date.
+                    </p>
+                    <label
+                      >Subject prefix<input
+                        id="my-style-subject"
+                        type="text"
+                        dir="auto"
+                        placeholder="Use the preset subject"
+                    /></label>
+                    <label
+                      >Greeting<input
+                        id="my-style-greeting"
+                        type="text"
+                        dir="auto"
+                    /></label>
+                    <label
+                      >Opening<input
+                        id="my-style-opening"
+                        type="text"
+                        dir="auto"
+                    /></label>
+                    <label
+                      >Closing<input
+                        id="my-style-closing"
+                        type="text"
+                        dir="auto"
+                    /></label>
+                  </div>
+                </details>
+                <details id="my-style-ai">
+                  <summary>
+                    <span class="my-style-heading"
+                      >AI instructions<span>Optional</span></span
+                    >
+                  </summary>
+                  <div>
+                    <div
+                      id="my-style-builder"
+                      role="group"
+                      aria-labelledby="my-style-builder-title"
+                    >
+                      <strong id="my-style-builder-title"
+                        >Recap languages</strong
+                      >
+                      <div class="my-style-languages">
+                        <label
+                          >Spoken language<input
+                            type="text"
+                            id="my-style-spoken"
+                            dir="auto"
+                            autocomplete="off"
+                            placeholder="e.g. Español"
+                            aria-describedby="my-style-builder-help"
+                        /></label>
+                        <label
+                          >Written language<input
+                            type="text"
+                            id="my-style-language"
+                            dir="auto"
+                            autocomplete="off"
+                            placeholder="e.g. English"
+                            aria-describedby="my-style-builder-help"
+                        /></label>
+                      </div>
+                      <label class="check-label"
+                        ><input id="my-style-headings" type="checkbox" />Use the
+                        headings from Note outline</label
+                      >
+                      <p id="my-style-builder-help">
+                        Draft an instruction from these choices or write your
+                        own below. Teams controls caption language. Nothing is
+                        sent here.
+                      </p>
+                      <div class="my-style-builder-actions">
+                        <button
+                          type="button"
+                          id="my-style-draft"
+                          class="button button-quiet"
+                          aria-controls="my-style-instruction"
+                        >
+                          Draft instruction
+                        </button>
+                        <button
+                          type="button"
+                          id="my-style-undo"
+                          class="text-button"
+                          aria-controls="my-style-instruction"
+                          hidden
+                        >
+                          Undo
+                        </button>
+                      </div>
+                      <p
+                        id="my-style-builder-status"
+                        role="status"
+                        tabindex="-1"
+                      ></p>
+                    </div>
+                    <label
+                      >Instruction for Brief<textarea
+                        id="my-style-instruction"
+                        dir="auto"
+                        rows="5"
+                        aria-describedby="my-style-instruction-help"
+                        placeholder="For example, open with the two main decisions."
+                      ></textarea>
+                    </label>
+                    <p id="my-style-instruction-help">
+                      Load the instruction in Brief and approve each AI request.
+                      Charges may apply. Local drafts skip this instruction.
+                    </p>
+                  </div>
+                </details>
+              </fieldset>
+              <p id="my-style-privacy" data-icon="lock-keyhole">
+                Styles stay in this vault, outside meeting and project backups.
+              </p>
+              <div class="my-style-actions">
+                <button
+                  id="my-style-copy"
+                  type="button"
+                  class="text-button"
+                  data-icon="copy"
+                  hidden
+                >
+                  Duplicate
+                </button>
+                <button
+                  id="my-style-remove"
+                  type="button"
+                  class="text-button"
+                  hidden
+                >
+                  Remove style
+                </button>
+              </div>
+            </section>
+            <section
+              class="my-style-example"
+              aria-labelledby="my-style-example-heading"
+            >
+              <div class="my-style-preview-bar">
+                <h3 id="my-style-example-heading" tabindex="-1" data-icon="eye">
+                  Local preview
+                </h3>
+                <fieldset id="my-style-output" class="my-style-tabs">
+                  <legend class="sr-only">Preview format</legend>
+                  <label>
+                    <input
+                      type="radio"
+                      name="my-style-output"
+                      id="my-style-show-email"
+                      value="email"
+                      checked
+                    />
+                    Email
+                  </label>
+                  <label>
+                    <input
+                      type="radio"
+                      name="my-style-output"
+                      id="my-style-show-minutes"
+                      value="minutes"
+                    />
+                    Minutes
+                  </label>
+                </fieldset>
+              </div>
+              <label id="my-style-variant-label"
+                >Compare with<select
+                  id="my-style-variant"
+                  aria-controls="my-style-sample my-style-note-sample"
+                ></select
+              ></label>
+              <fieldset id="my-style-compare" class="my-style-tabs" hidden>
+                <legend class="sr-only">Compare formatting</legend>
+                <label id="my-style-original">
+                  <input
+                    type="radio"
+                    name="my-style-compare"
+                    id="my-style-before"
+                    value="before"
+                    aria-controls="my-style-sample"
+                  />
+                  <span id="my-style-before-title">Original format</span>
+                </label>
+                <label>
+                  <input
+                    type="radio"
+                    name="my-style-compare"
+                    id="my-style-after"
+                    value="after"
+                    aria-controls="my-style-sample"
+                    checked
+                  />
+                  <span id="my-style-after-title">My edits</span>
+                </label>
+                <label id="my-style-alternative" hidden
+                  ><input
+                    type="radio"
+                    name="my-style-compare"
+                    id="my-style-other"
+                    value="other"
+                    aria-controls="my-style-sample my-style-note-sample"
+                  />Other style</label
+                >
+              </fieldset>
+              <label id="my-style-meeting-choice" class="check-label" hidden>
+                <input
+                  type="checkbox"
+                  id="my-style-use-meeting"
+                  aria-controls="my-style-sample"
+                  aria-describedby="my-style-preview-status"
+                />
+                Preview selected, approved findings
+              </label>
+              <p id="my-style-preview-status" role="status"></p>
+              <pre id="my-style-sample" dir="auto"></pre>
+              <h3 id="my-style-outline-caption">Note outline</h3>
+              <pre id="my-style-note-sample" dir="auto"></pre>
+            </section>
+          </div>
+          <div class="my-style-feedback">
+            <p id="my-style-notice" role="status"></p>
+            <p id="my-style-error" role="alert" tabindex="-1"></p>
+          </div>
+          <div class="my-style-bar my-style-footer">
+            <button
+              type="button"
+              class="text-button"
+              id="my-style-see"
+              aria-controls="my-style-body"
+              data-icon="eye"
+            >
+              Preview
+            </button>
+            <button
+              type="button"
+              class="button button-quiet"
+              id="my-style-reload"
+              hidden
+            >
+              Reload
+            </button>
+            <button
+              type="button"
+              id="my-style-set-default"
+              class="button button-quiet"
+              hidden
+            >
+              Set default
+            </button>
+            <button
+              type="button"
+              id="my-style-use"
+              class="button button-primary"
+              hidden
+            >
+              Use for review
+            </button>
+            <button
+              type="submit"
+              class="button button-primary"
+              id="my-style-save"
+            >
+              Save style
+            </button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog
+        class="editor-dialog"
+        id="draft-review"
+        aria-labelledby="draft-title"
+        aria-describedby="draft-message"
+      >
+        <div class="draft-wrap">
+          <div class="draft-shelf-head">
+            <h2 id="draft-title">Review changes</h2>
+            <button type="button" class="text-button" id="draft-back">
+              Back
+            </button>
+          </div>
+          <p id="draft-origin" dir="auto"></p>
+          <p id="draft-message"></p>
+          <div class="draft-versions">
+            <label id="draft-saved-wrap"
+              >Latest saved text
+              <textarea
+                id="draft-saved"
+                dir="auto"
+                readonly
+                spellcheck="false"
+                placeholder="No saved text"
+              ></textarea>
+            </label>
+            <label
+              >Your unsaved draft
+              <textarea
+                id="draft-mine"
+                dir="auto"
+                readonly
+                spellcheck="false"
+                placeholder="Empty draft"
+              ></textarea>
+            </label>
+          </div>
+          <p role="status" id="draft-alert"></p>
+          <div class="draft-choices">
+            <button
+              class="button button-primary"
+              id="draft-combine"
+              type="button"
+            >
+              Combine in editor
+            </button>
+            <button class="button" id="draft-keep" type="button">
+              Keep my draft
+            </button>
+            <button
+              class="button"
+              id="draft-copy"
+              type="button"
+              aria-haspopup="dialog"
+            >
+              Save as new note…
+            </button>
+            <button class="text-button danger" id="draft-discard" type="button">
+              Discard draft
+            </button>
+          </div>
+        </div>
+      </dialog>
+      <dialog
+        id="live-guide"
+        class="editor-dialog"
+        aria-labelledby="guide-heading"
+      >
+        <div class="guide-content">
+          <h2 id="guide-heading">Live notes in Teams</h2>
+          <ol>
+            <li>
+              <strong>Join in Chrome.</strong> Open your Teams meeting in a
+              browser tab and select Minutes in that tab.
+            </li>
+            <li>
+              <strong>Check permission.</strong> Make sure everyone agrees to
+              capture. Turn on live captions in Teams.
+            </li>
+            <li>
+              <strong>Choose Teams captions.</strong> Select Start this capture.
+              Check the first line and look for Saved locally. This is the
+              Standard mode in Speech. You don’t need an API key.
+            </li>
+          </ol>
+          <p>
+            If you start automatically, check the status when you join. If
+            Minutes can’t find the controls in your language, turn on captions
+            in Teams yourself. Optional AI speech needs separate approval to
+            share audio.
+          </p>
+          <p>
+            Using another app? Start a note or import a transcript from Home or
+            Library.
+          </p>
+          <div class="guide-done">
+            <button
+              type="button"
+              class="button button-primary"
+              data-close-dialog
+            >
+              Got it
+            </button>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog id="go-dialog" class="editor-dialog" aria-labelledby="go-title">
+        <div class="go-bar">
+          <h2 id="go-title">Find a tool</h2>
+          <button type="button" id="go-close" class="text-button">Close</button>
+        </div>
+        <label class="go-search"
+          ><span class="sr-only">Find tools and settings</span
+          ><input
+            id="go-query"
+            dir="auto"
+            type="search"
+            placeholder="Try “agenda” or “slides”"
+            maxlength="100"
+            spellcheck="false"
+            autocomplete="off"
+            aria-describedby="go-summary"
+        /></label>
+        <div id="go-choices"></div>
+        <p role="status" id="go-summary"></p>
+      </dialog>
+      <dialog
+        id="live-dialog"
+        class="editor-dialog live-dialog"
+        aria-labelledby="live-title"
+      >
+        <div class="live-top">
+          <h2 id="live-title">Transcription</h2>
+          <button class="button button-quiet" id="live-close" type="button">
+            Close
+          </button>
+        </div>
+        <div class="live-body">
+          <div class="live-note" id="live-active" role="status"></div>
+          <div class="live-actions" id="live-controls" hidden>
+            <p>
+              Ending AI audio leaves local captions and any slide sharing on.
+            </p>
+            <button
+              type="button"
+              id="live-stop-dialog"
+              class="button button-primary"
+            >
+              Stop AI audio
+            </button>
+            <details id="live-approved" hidden>
+              <summary id="live-approved-label">Approved vocabulary</summary>
+              <p id="live-approved-terms" dir="auto" tabindex="0"></p>
+            </details>
+          </div>
+          <div id="live-feedback" role="status"></div>
+          <fieldset id="live-config">
+            <legend>For this meeting</legend>
+            <label class="backup-field"
+              >Transcription mode<select
+                id="live-mode"
+                aria-describedby="live-mode-help"
+              >
+                <option value="standard">Standard · Teams captions</option>
+                <option value="enhanced">Enhanced · Teams + AI</option>
+                <option value="primary">AI Primary · tab audio</option>
+              </select></label
+            >
+            <p id="live-mode-help"></p>
+            <label class="backup-field"
+              >Speech provider<select id="live-provider">
+                <option value="openai">OpenAI · GPT-Live-Transcribe</option>
+                <option value="gemini">Google · Gemini Transcribe Live</option>
+              </select></label
+            >
+            <details id="live-project-area">
+              <summary>Vocabulary <span id="live-vocabulary"></span></summary>
+              <a
+                class="guide-link"
+                href="guide.html#t31"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Choose project vocabulary</a
+              >
+              <div id="live-projects"></div>
+            </details>
+            <p id="live-membership"></p>
+            <details id="live-account">
+              <summary>Cloud account &amp; spending</summary>
+              <div class="live-stack">
+                <details id="live-connection">
+                  <summary id="live-connected">Connect a provider</summary>
+                  <div class="live-stack">
+                    <p>
+                      Use your own speech API account. Checking a key contacts
+                      the provider without audio or meeting text. A valid key
+                      may still need credit. The vault encrypts keys. Disconnect
+                      removes the local copy. Revoke the key with the provider.
+                    </p>
+                    <p class="guide-links">
+                      <a
+                        class="guide-link"
+                        href="guide.html#t19"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        >OpenAI setup</a
+                      >
+                      <a
+                        class="guide-link"
+                        href="guide.html#t20"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        >Gemini setup</a
+                      >
+                    </p>
+                    <label class="backup-field"
+                      >Provider API key<input
+                        id="live-key"
+                        type="password"
+                        maxlength="512"
+                        autocomplete="off"
+                        spellcheck="false"
+                    /></label>
+                    <div class="live-actions">
+                      <button
+                        type="button"
+                        id="live-connect"
+                        class="button button-primary"
+                      >
+                        Connect
+                      </button>
+                      <button
+                        type="button"
+                        id="live-test"
+                        class="button button-quiet"
+                      >
+                        Test
+                      </button>
+                      <button
+                        type="button"
+                        id="live-disconnect"
+                        class="text-button"
+                      >
+                        Disconnect
+                      </button>
+                    </div>
+                  </div>
+                </details>
+
+                <details id="live-budget">
+                  <summary>Spending and usage</summary>
+                  <div class="live-stack">
+                    <p id="live-totals"></p>
+                    <a
+                      class="guide-link"
+                      href="guide.html#t22"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Understand charges and limits</a
+                    >
+                    <label class="backup-field"
+                      >Per meeting (USD)<input
+                        type="number"
+                        min="0"
+                        step=".01"
+                        max="100000"
+                        id="live-meeting-limit"
+                    /></label>
+                    <label class="backup-field"
+                      >Per UTC month (USD)<input
+                        type="number"
+                        min="0"
+                        step=".01"
+                        max="100000"
+                        id="live-month-limit"
+                    /></label>
+                    <button
+                      type="button"
+                      id="live-limits"
+                      class="button button-quiet"
+                    >
+                      Save limits
+                    </button>
+                    <p>
+                      Minutes reserves 30 seconds at a time, including setup,
+                      with a margin for variable costs. Brief, Assistant and
+                      visual requests reserve separately against these limits.
+                      Unused reservations count toward the limits. Check your
+                      provider account for actual charges and activity outside
+                      Minutes.
+                    </p>
+                    <ol
+                      id="live-history"
+                      tabindex="0"
+                      aria-label="Recent usage"
+                    ></ol>
+                  </div>
+                </details>
+              </div>
+            </details>
+            <div id="live-approval" hidden>
+              <p id="live-target"></p>
+              <p id="live-issue" role="status"></p>
+              <p id="live-price"></p>
+              <p>
+                All sounds from this tab can reach the provider, even while
+                you’re muted in Teams. Minutes leaves your microphone off
+                because it can’t verify mute status. Your voice may be missing.
+              </p>
+              <p id="live-terms" dir="auto"></p>
+              <p>
+                Audio leaves this device. Minutes stores text in your vault and
+                keeps no audio recording. The provider may retain data. Pauses,
+                renewals and connection failures can leave gaps.
+              </p>
+              <p id="live-data-use"></p>
+              <label class="check-label" id="live-paid-row"
+                ><input id="live-paid" type="checkbox" />I am using the paid
+                Gemini API.</label
+              >
+              <label class="check-label"
+                ><input
+                  id="live-consent"
+                  type="checkbox"
+                  aria-describedby="live-target live-membership live-data-use"
+                />I have the required consent and organizational permission to
+                stream this tab’s audio and the terms above to this provider for
+                this meeting.</label
+              >
+              <button
+                type="button"
+                id="live-start"
+                aria-describedby="live-issue"
+                class="button button-primary"
+              >
+                Start cloud transcription
+              </button>
+            </div>
+          </fieldset>
+          <div class="live-actions" id="live-review-actions">
+            <button
+              type="button"
+              id="live-compare"
+              class="button button-quiet"
+              aria-haspopup="dialog"
+            >
+              Compare sources
+            </button>
+            <button type="button" id="live-analysis" class="text-button">
+              Meeting assistance
+            </button>
+          </div>
+        </div>
+      </dialog>
+      <dialog
+        id="live-review-dialog"
+        class="editor-dialog live-dialog"
+        aria-labelledby="live-review-title"
+      >
+        <div class="live-top">
+          <h2 id="live-review-title">Compare sources</h2>
+          <button
+            class="button button-quiet"
+            id="live-review-close"
+            type="button"
+          >
+            Close
+          </button>
+        </div>
+        <div class="live-body">
+          <p>
+            Teams text stays intact. Check every proposed change, especially
+            measurements, names and technical terms. Overlapping or ambiguous
+            speech needs manual review.
+          </p>
+          <div id="live-review-notice" role="status"></div>
+          <div class="live-actions">
+            <button type="button" class="button button-quiet" id="live-older">
+              Earlier
+            </button>
+            <span id="live-page"></span>
+            <button type="button" class="button button-quiet" id="live-newer">
+              Later
+            </button>
+          </div>
+          <div class="live-actions">
+            <button type="button" class="text-button" id="live-original">
+              Export original sources</button
+            ><button type="button" class="text-button" id="live-reviewed">
+              Export reviewed text
+            </button>
+          </div>
+          <p>
+            These exports are readable JSON. Source comparisons and assistant
+            drafts are private to this vault and excluded from ordinary backups.
+          </p>
+          <div id="live-rows"></div>
+        </div>
+      </dialog>
+      <dialog
+        id="live-assistant-dialog"
+        class="editor-dialog live-dialog"
+        aria-labelledby="live-assistant-title"
+      >
+        <div class="live-top">
+          <h2 id="live-assistant-title">Ask Minutes</h2>
+          <button
+            class="button button-quiet"
+            id="live-assistant-close"
+            type="button"
+          >
+            Close
+          </button>
+        </div>
+        <div class="review-actions assistant-links">
+          <button type="button" id="assistant-draft" class="text-button">
+            Draft minutes
+          </button>
+          <button type="button" id="assistant-sources" class="text-button">
+            Compare sources
+          </button>
+          <button
+            type="button"
+            id="assistant-slides"
+            class="text-button"
+            hidden
+          >
+            Ask about slides
+          </button>
+        </div>
+        <div id="live-assistant-host" class="live-body"></div>
+      </dialog>
+      <dialog
+        id="track-dialog"
+        class="editor-dialog"
+        aria-labelledby="track-title"
+        aria-describedby="track-hint"
+      >
+        <form id="track-form">
+          <h2 id="track-title">Where should this action go?</h2>
+          <p id="track-hint" class="legal-note">
+            Only the selected words go into the draft. Your note stays where it
+            is. Review the action before saving.
+          </p>
+          <label
+            >Project
+            <select id="track-project" required></select>
+          </label>
+          <label id="track-new" hidden
+            >New project name
+            <input
+              id="track-name"
+              maxlength="64"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+          <p id="track-warning" class="legal-note" role="status"></p>
+          <div class="form-actions">
+            <button type="submit" class="button button-primary" id="track-go">
+              Review action
+            </button>
+            <button type="button" class="button button-quiet" id="track-cancel">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </dialog>
+      <dialog
+        id="excerpt-dialog"
+        class="editor-dialog"
+        aria-labelledby="excerpt-title"
+        aria-describedby="excerpt-help excerpt-count"
+      >
+        <div class="excerpt-body">
+          <h2 id="excerpt-title">Copy excerpt</h2>
+          <p id="excerpt-help" class="legal-note">
+            This preview keeps the wording shown when you opened it, including
+            corrections and glossary changes. Minutes sends nothing. A vault
+            lock request clears this preview and your edits, even if canceled.
+          </p>
+          <div
+            id="excerpt-options"
+            role="group"
+            aria-label="Include in excerpt"
+          >
+            <label class="check-label">
+              <input type="checkbox" id="excerpt-names" />
+              <span
+                >Speaker names<span id="excerpt-no-names" hidden>
+                  unavailable</span
+                ></span
+              >
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="excerpt-times" />
+              <span
+                >Elapsed times<span id="excerpt-no-times" hidden>
+                  unavailable</span
+                ></span
+              >
+            </label>
+          </div>
+          <label>
+            <span id="excerpt-count"></span>
+            <textarea
+              id="excerpt-text"
+              rows="6"
+              dir="auto"
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              writingsuggestions="false"
+              maxlength="64000"
+              aria-describedby="excerpt-status"
+            ></textarea>
+          </label>
+          <p id="excerpt-status" class="legal-note" role="status"></p>
+          <div class="form-actions">
+            <button
+              type="button"
+              id="excerpt-copy"
+              class="button button-primary"
+            >
+              Copy text
+            </button>
+            <button
+              type="button"
+              id="excerpt-save"
+              class="button button-quiet"
+              aria-describedby="excerpt-file-help"
+            >
+              Save TXT
+            </button>
+            <button type="button" id="excerpt-close" class="text-button">
+              Close
+            </button>
+          </div>
+          <p id="excerpt-file-help" class="legal-note">
+            TXT files are unencrypted. Transfer them to other devices manually.
+          </p>
+        </div>
+      </dialog>
+      <dialog
+        id="annotation-dialog"
+        class="editor-dialog"
+        aria-labelledby="annotation-dialog-title"
+      >
+        <form method="dialog" id="annotation-form">
+          <h2 id="annotation-dialog-title">Add to Meeting Brief</h2>
+          <input type="hidden" id="annotation-id" />
+          <label>
+            Type
+            <select id="annotation-kind">
+              <option value="highlight">Highlight</option>
+              <option value="bookmark">Bookmark</option>
+              <option value="decision">Decision</option>
+              <option value="question">Open question</option>
+              <option value="action">Action item</option>
+            </select>
+          </label>
+          <label>
+            Text
+            <textarea
+              id="annotation-text"
+              dir="auto"
+              rows="5"
+              required
+            ></textarea>
+          </label>
+          <div id="action-assignment" hidden>
+            <div class="setup-grid">
+              <label
+                >Owner
+                <input
+                  id="action-owner"
+                  type="text"
+                  list="action-people"
+                  maxlength="120"
+                  autocomplete="off"
+                />
+                <datalist id="action-people"></datalist>
+              </label>
+              <label
+                >Due date
+                <input
+                  id="action-due"
+                  type="text"
+                  placeholder="e.g. Monday"
+                  maxlength="80"
+                  autocomplete="off"
+                />
+              </label>
+            </div>
+            <p class="legal-note">
+              Owner and due date appear at the end of the saved text. Clear a
+              field to remove it.
+            </p>
+          </div>
+          <p class="legal-note" id="annotation-feedback" role="status"></p>
+          <div class="form-actions">
+            <button
+              type="submit"
+              class="button button-primary"
+              id="annotation-save"
+              value="save"
+            >
+              Save
+            </button>
+            <button type="button" class="button button-quiet" data-close-dialog>
+              Cancel
+            </button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="correction-dialog" class="editor-dialog">
+        <form method="dialog" id="correction-form">
+          <h2>Correct resolved text</h2>
+          <p class="legal-note">
+            The original caption is always retained in exports.
+          </p>
+          <p class="original-caption" id="correction-original" dir="auto"></p>
+          <label>
+            Resolved text
+            <textarea
+              id="correction-text"
+              dir="auto"
+              rows="6"
+              required
+            ></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="button button-primary" value="save">
+              Save correction
+            </button>
+            <button
+              type="button"
+              class="button button-quiet"
+              id="correction-reset"
+            >
+              Use original
+            </button>
+            <button type="button" class="button button-quiet" data-close-dialog>
+              Cancel
+            </button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="rename-dialog" class="editor-dialog">
+        <form method="dialog" id="rename-form">
+          <h2 id="rename-heading">Rename meeting</h2>
+          <label>
+            <span id="rename-label">Meeting title</span>
+            <input id="rename-title" dir="auto" required />
+          </label>
+          <p class="legal-note" id="rename-raw-title"></p>
+          <div class="form-actions">
+            <button type="submit" class="button button-primary" value="save">
+              Save title
+            </button>
+            <button type="button" class="button button-quiet" data-close-dialog>
+              Cancel
+            </button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog
+        id="backup-unlock-dialog"
+        class="editor-dialog"
+        aria-labelledby="backup-unlock-heading"
+      >
+        <form id="backup-unlock-form">
+          <h2 id="backup-unlock-heading">Unlock backup</h2>
+          <p id="backup-unlock-help" class="legal-note">
+            Use the passphrase from when this file was made, or that vault's
+            recovery key. Changing your vault passphrase does not change older
+            backups. Verify locally, then review the contents before importing.
+          </p>
+          <div id="backup-credentials">
+            <fieldset id="backup-method">
+              <legend>Unlock with</legend>
+              <div>
+                <label
+                  ><input
+                    type="radio"
+                    name="backup-method"
+                    value="passphrase"
+                    id="backup-use-passphrase"
+                    checked
+                  /><span>Passphrase</span></label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="backup-method"
+                    value="recovery"
+                    id="backup-use-key"
+                  /><span>Recovery key</span></label
+                >
+              </div>
+            </fieldset>
+            <label
+              ><span id="backup-credential-label">Backup passphrase</span>
+              <input
+                id="backup-credential"
+                type="password"
+                autocomplete="off"
+                spellcheck="false"
+                maxlength="1024"
+                required
+                aria-describedby="backup-unlock-help"
+              />
+            </label>
+            <div id="backup-key-tools" hidden>
+              <button
+                type="button"
+                class="text-button"
+                data-icon="folder-open"
+                id="backup-key-choose"
+              >
+                Choose key file
+              </button>
+              <button
+                type="button"
+                class="text-button"
+                id="backup-key-empty"
+                hidden
+              >
+                Clear key
+              </button>
+              <p role="status" id="backup-key-note" class="legal-note"></p>
+            </div>
+            <label class="check-label"
+              ><input id="backup-show" type="checkbox" /> Show credential</label
+            >
+          </div>
+          <p id="backup-error" role="alert" class="legal-note"></p>
+          <p id="backup-progress" role="status" class="legal-note"></p>
+          <div class="form-actions">
+            <button
+              type="submit"
+              class="button button-primary"
+              id="backup-unlock"
+            >
+              Verify backup
+            </button>
+            <button type="button" class="button button-quiet" data-close-dialog>
+              Cancel
+            </button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog
+        id="import-dialog"
+        class="editor-dialog"
+        aria-labelledby="import-heading"
+      >
+        <form method="dialog">
+          <h2 id="import-heading">Restore backup</h2>
+          <div id="import-preview"></div>
+          <p
+            id="import-recovery-status"
+            class="legal-note"
+            role="status"
+            hidden
+          ></p>
+          <div class="form-actions">
+            <button
+              type="button"
+              class="button button-primary"
+              id="import-recovery"
+              hidden
+            >
+              Download encrypted original
+            </button>
+            <button
+              type="button"
+              class="button button-primary"
+              id="import-confirm"
+            >
+              Import copies
+            </button>
+            <button type="button" class="button button-quiet" data-close-dialog>
+              Cancel
+            </button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog
+        class="editor-dialog"
+        id="originals-dialog"
+        aria-labelledby="originals-heading"
+      >
+        <form method="dialog">
+          <h2 id="originals-heading">Retained originals</h2>
+          <p class="legal-note">
+            Verified transcript files and library backups, kept encrypted and
+            unchanged. Unfinished uploads stay in Encrypted backup; they are not
+            listed as recoverable originals.
+          </p>
+          <label for="originals-source">Original backup</label>
+          <select id="originals-source" disabled></select>
+          <p id="originals-status" class="legal-note" role="status"></p>
+          <p id="originals-download-scope" class="legal-note"></p>
+          <div id="originals-preview" hidden>
+            <p id="originals-description" class="legal-note"></p>
+            <label for="originals-meeting">Meeting to restore</label>
+            <select id="originals-meeting"></select>
+            <p id="originals-meeting-info" class="legal-note"></p>
+            <div class="form-actions">
+              <button
+                type="button"
+                class="button button-quiet"
+                id="originals-previous"
+                disabled
+              >
+                Earlier meetings
+              </button>
+              <button
+                type="button"
+                class="button button-quiet"
+                id="originals-next"
+                disabled
+              >
+                More meetings
+              </button>
+            </div>
+          </div>
+          <p class="legal-note">
+            Download uses your current vault passphrase or recovery key. Restore
+            creates an inactive meeting copy; it never applies unfinished edits
+            or removes the original.
+          </p>
+          <div class="form-actions">
+            <button
+              type="button"
+              class="button button-primary"
+              id="originals-restore"
+              disabled
+            >
+              Preview meeting copy
+            </button>
+            <button
+              type="button"
+              class="button button-quiet"
+              id="originals-export"
+              disabled
+            >
+              Download encrypted original
+            </button>
+            <button
+              type="button"
+              class="button button-quiet"
+              id="originals-refresh"
+            >
+              Refresh originals
+            </button>
+            <button
+              type="button"
+              class="button button-quiet"
+              data-close-dialog
+              autofocus
+            >
+              Close
+            </button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog
+        class="editor-dialog"
+        id="capture-health-details"
+        aria-labelledby="capture-health-title"
+      >
+        <h2 id="capture-health-title">Capture health</h2>
+        <p id="capture-health-state"></p>
+        <p id="capture-health-receipt"></p>
+        <p id="capture-health-action"></p>
+        <p id="capture-health-pressure" hidden></p>
+        <p id="capture-health-source"></p>
+        <h3>Local diagnostics</h3>
+        <p>
+          See counts, coarse timings and up to 32 recent changes since the
+          monitor started. The preview excludes meeting details and text.
+          Nothing is sent.
+        </p>
+        <pre
+          id="capture-health-data"
+          aria-label="Diagnostic preview"
+          tabindex="0"
+          hidden
+        ></pre>
+        <div class="button-row">
+          <button type="button" class="button" id="capture-health-preview">
+            Preview diagnostics
+          </button>
+          <button
+            type="button"
+            class="button"
+            id="capture-health-download"
+            hidden
+          >
+            Save preview as JSON
+          </button>
+          <button
+            type="button"
+            class="button button-quiet"
+            id="capture-health-close"
+          >
+            Close
+          </button>
+        </div>
+      </dialog>
+      <div class="toast" id="toast"></div>
+      <div
+        class="sr-only"
+        id="action-announcer"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+      <div
+        class="sr-only"
+        id="capture-announcer"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+    </div>
+    <script src="session.js"></script>
+    <script src="vault-core.js"></script>
+    <script src="vault-backup.js"></script>
+    <script src="vault-backup-set.js"></script>
+    <script src="review-evidence.js"></script>
+    <script src="panel-state.js"></script>
+    <script src="capture-health.js"></script>
+    <script src="panel-channel.js"></script>
+    <script src="request-channel.js"></script>
+    <script src="speaker-icons.js"></script>
+    <script src="backup-client.js"></script>
+    <script src="live-core.js"></script>
+    <script src="decision-phrases.js"></script>
+    <script src="live-analysis.js"></script>
+    <script src="ai-panel.js"></script>
+    <script src="ai-generation.js"></script>
+    <script src="live-projects.js"></script>
+    <script src="live-assistant.js"></script>
+    <script src="live-panel.js"></script>
+    <script src="slides-detector.js"></script>
+    <script src="slides-raster.js"></script>
+    <script src="slides-capture.js"></script>
+    <script src="slides-vision-core.js"></script>
+    <script src="slides-vision.js"></script>
+    <script src="slides-report.js"></script>
+    <script src="slides-search.js"></script>
+    <script src="slides-files.js"></script>
+    <script src="slides.js"></script>
+    <script src="continuity.js"></script>
+    <script src="meeting-review.js"></script>
+    <script src="meeting-review-ui.js"></script>
+    <script src="agenda-rules.js"></script>
+    <script src="register-ui.js"></script>
+    <script src="project-file-ui.js"></script>
+    <script src="work-list.js"></script>
+    <script src="project-panel.js"></script>
+    <script src="personal-style.js"></script>
+    <script src="personal-style-ui.js"></script>
+    <script src="practice.js"></script>
+    <script src="practice-cards.js"></script>
+    <script src="experience.js"></script>
+    <script src="transcript-import.js"></script>
+    <script src="settings-experience.js"></script>
+    <script src="note-composer.js"></script>
+    <script src="large-input.js"></script>
+    <script src="recovery-copy.js"></script>
+    <script src="clip-webm.js"></script>
+    <script src="clip-ink.js"></script>
+    <script src="clip-encoder.js"></script>
+    <script src="clip-editor.js"></script>
+    <script src="clip-video.js"></script>
+    <script src="subtitle-export.js"></script>
+    <script src="panel.js"></script>
+  </body>
+</html>

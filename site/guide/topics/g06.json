@@ -1,0 +1,449 @@
+[
+  {
+    "id": "t29",
+    "title": "Project organization",
+    "task": "Link a meeting and set project defaults",
+    "keywords": "project membership defaults assign style attach link archive detach",
+    "related": [
+      "t28",
+      "t31",
+      "t37"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Link notes to a project",
+        "intro": "Use a project for work that comes up more than once. A course, client, volunteer group or home renovation could each have a project.",
+        "steps": [
+          [
+            "Start small",
+            "Choose *Projects*. Under *One project*, give it a short name you will recognize and choose *New project*. Choose *Open wider* for more space."
+          ],
+          [
+            "Connect existing records",
+            "Choose the project and open *Membership*. Select the notes or meetings you want. Read the assignment preview before you choose *Confirm membership*. Check the title and date, especially for repeat calls."
+          ],
+          [
+            "Write the next note",
+            "In Overview, choose *New project note*. The new note belongs with this work. You can choose a different recap style for this project and keep a list of useful names and words."
+          ],
+          [
+            "Put a finished project away",
+            "Use *Archive* when the work is done. Read the prompt. Its history stays available, and you can unarchive it to work on it again."
+          ],
+          [
+            "Change the defaults",
+            "Choose a style in a linked record and *Make project default*. A one-time choice overrides a matching series style, then the project style and finally your usual style. Choose *Follow* to resume the default. *Clear project default* removes the project preference."
+          ],
+          [
+            "Change a link",
+            "Use Membership to review individual originals, time zones, moves or detaching a record. Check affected links before confirming. Choosing a vocabulary list alone never assigns a meeting."
+          ]
+        ],
+        "tip": [
+          "Check before moving a meeting",
+          "Changing membership can affect the evidence behind a task or decision. Read the impact shown in the preview. A combined copy may require linking the original meetings instead."
+        ],
+        "figure": {
+          "file": "t29-steps.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            183,
+            467
+          ],
+          "pointer": 484,
+          "caption": "Start a project here. If you have a project file, use the backup controls below the form."
+        }
+      }
+    ],
+    "context": "notes"
+  },
+  {
+    "id": "t30",
+    "title": "Project history",
+    "task": "Review a change or hand off tasks",
+    "keywords": "project history reschedule deadlines undo task CSV handoff linear dates",
+    "related": [
+      "t28",
+      "t32",
+      "t34"
+    ],
+    "sections": [
+      {
+        "id": "history",
+        "title": "Track changes and hand off",
+        "intro": "Choose a new date with the reason in view. Share only what the next person needs to get the work done.",
+        "steps": [
+          [
+            "Compare before saving",
+            "In *All actions* choose *Reschedule* or *Set date*. Check the new date and time zone, add a reason and choose *Confirm date*. The description stays the same. Use *Edit* if it mentions an old date."
+          ],
+          [
+            "Look back",
+            "Use *History* to inspect earlier dates, owners and reasons. Restoring an earlier version records a new change so you can still see what happened."
+          ],
+          [
+            "Send a short list yourself",
+            "In the project’s Actions view choose *Hand off tasks*. Select the work. Read the checklist or task CSV preview. Copy or download, then share from your own app. Full action exports include private notes."
+          ],
+          [
+            "If you use Linear",
+            "Check for an existing issue first. *Draft for Linear* can copy a link to fill in the issue. Open it only if sharing the text is allowed. Confirm there, then paste the issue key back to keep the reference."
+          ],
+          [
+            "Review a full export",
+            "Filter by owner, text, status, meeting or date. *Prepare export* can select matching rows across pages. Review every row and private note in the preview before *Save CSV*. The file is readable outside the vault."
+          ]
+        ],
+        "tip": [
+          "A link can carry private text",
+          "The draft link can expose the title and description to your browser history and to Linear when opened. There is no background task sync. Changes in one place need to be updated in the other."
+        ],
+        "figure": {
+          "file": "t30-history.png",
+          "width": 400,
+          "height": 850,
+          "crop": [
+            451,
+            390
+          ],
+          "pointer": 741,
+          "caption": "A workshop moves from Sunday to Wednesday. The reason and comparison are visible before saving."
+        }
+      },
+      {
+        "id": "dates",
+        "title": "Compare topics and dates",
+        "intro": "Use the project’s Search view when a plan changes over several meetings. Pick words people are likely to have used, such as “opening” or “exhibit”.",
+        "steps": [
+          [
+            "Find the conversation",
+            "Enter a topic. Narrow by speaker or date if the result is too broad. Load more matches when available. Check that the meetings you expect belong to this project."
+          ],
+          [
+            "Compare the words",
+            "Choose *Compare last mentions*. Use *First*, *Previous* and *Latest* when available. Check the time of each remark and read the surrounding lines. You can compare two moments from one meeting."
+          ],
+          [
+            "Explain the change",
+            "In *Draft date history*, read each quote beside its date. Choose *Suggested*, *Declined*, *Unclear* or *Agreed* if the words support it. A quote can mention several dates."
+          ],
+          [
+            "Keep the useful part",
+            "Choose *Preview copy*. Read the exact text, then choose *Copy date history* to use it elsewhere. Changing the search or leaving the draft clears your labels."
+          ]
+        ],
+        "tip": [
+          "Read what came after the date",
+          "The list only covers dates recognized in the loaded matches. Look for missing results and corrections. Your labels are an interpretation. June 19 was discussed here, but the booking was for June 26."
+        ],
+        "figure": {
+          "file": "t30-dates.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            8,
+            813
+          ],
+          "pointer": 803,
+          "caption": "One speaker rules out June 19. A later quote confirms June 26."
+        }
+      }
+    ],
+    "context": "notes"
+  },
+  {
+    "id": "t31",
+    "title": "Project vocabulary",
+    "task": "Build a dictionary for a project",
+    "keywords": "terms hints speech vocabulary dictionary specialist profiles pronunciation",
+    "related": [
+      "t14",
+      "t23",
+      "t29"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Teach Minutes your words",
+        "intro": "Build a private list for a client, study group, team or hobby. The spelling of a person’s name can be just as useful as a technical acronym.",
+        "steps": [
+          [
+            "Choose a list",
+            "In *Speech*, expand *Vocabulary*. Choose a project or use *Create a project*. Leave its name blank for *My vocabulary*. This choice is separate from assigning a meeting to a project."
+          ],
+          [
+            "Add your terms",
+            "Enter one name, abbreviation or phrase per line. Optionally choose a starter list. Select *Review words*, check the additions and use *Add selected words*. Turn off suggestions you don’t need."
+          ],
+          [
+            "Keep it relevant",
+            "Turn on *Use my words as recognition hints* for your own list. *Specialist profiles* contains optional industry terms. Leave these off unless they fit this project."
+          ],
+          [
+            "Import a list",
+            "Select *Open TXT list* for a file with one term per line, in any script. Check the terms you want before saving. Use *Edit or import a dictionary* for variants, pronunciation or suggestions from a document."
+          ],
+          [
+            "Check before sharing",
+            "Cloud speech can use up to 100 unique spellings. Personal terms come first. Move priority words forward. Review the actual list before approval, especially when switching clients."
+          ],
+          [
+            "Use fewer terms",
+            "Edit the list and review suggested changes before saving. Switch off recognition hints, specialist lists and suggestions when you no longer need them. Confirm the actual terms again before each paid stream."
+          ]
+        ],
+        "tip": [
+          "What changes in Teams?",
+          "Saving a word sends nothing and does not retrain Teams. Use the meeting glossary to correct existing text. Only approved cloud speech receives the selected hints."
+        ]
+      }
+    ],
+    "context": "notes"
+  },
+  {
+    "id": "t32",
+    "title": "Preparing for the next meeting",
+    "task": "Prepare a recurring agenda",
+    "keywords": "prepare series agenda defaults automatic title rule",
+    "related": [
+      "t28",
+      "t29",
+      "t33"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Prepare a recurring agenda",
+        "intro": "Keep a reusable plan for a weekly lesson, client check-in or volunteer meeting. Your agenda and your notes have different jobs.",
+        "steps": [
+          [
+            "Choose the next topics",
+            "In your project, open *Prepare*. Start with an outline or write your own. Review the latest changes, unresolved questions and open tasks. Choose *Add to agenda* for the items worth discussing."
+          ],
+          [
+            "Decide what repeats",
+            "Preview and copy a one-time draft, or choose *Save agenda* to make it the project default. Look at the previous versions before bringing back an older plan."
+          ],
+          [
+            "Set the rule",
+            "Open *Automatic agenda settings*. Use all linked notes or limit the rule to titles that start the same way. Check matches and exclusions. Choose a different recap style for this series if needed."
+          ],
+          [
+            "Write in a separate space",
+            "In Overview, choose *New project note*. Use the suggested dated title or type a matching one. The agenda appears above your writing. Choose *Add agenda* only if you want an editable copy."
+          ],
+          [
+            "Recheck a saved plan",
+            "Choose *Changes since* and review overdue or blocked items. Under *Unresolved questions*, select a meeting. *Check agenda references* can trace unchanged register lines. Edited text needs a fresh review. Disable automatic display for notes that no longer need the agenda."
+          ]
+        ],
+        "tip": [
+          "If the agenda is missing",
+          "Check the project and the start of the title. Revisit Prepare to review changes to linked tasks. A changed deadline can make part of the saved plan out of date."
+        ],
+        "figure": {
+          "file": "t32-steps.png",
+          "width": 360,
+          "height": 784,
+          "crop": [
+            3,
+            641
+          ],
+          "pointer": 299,
+          "caption": "One garden meeting uses its own style. The agenda sits above the writer’s notes."
+        }
+      }
+    ],
+    "context": "notes"
+  },
+  {
+    "id": "t33",
+    "title": "Custom styles and templates",
+    "task": "Choose a style, outline or language",
+    "keywords": "styles templates headings recap language instructions default format outlines",
+    "related": [
+      "t10",
+      "t29",
+      "t32"
+    ],
+    "sections": [
+      {
+        "id": "style",
+        "title": "Make a style you can reuse",
+        "intro": "A style is a set of writing choices. A tutor could put questions first. A team lead could put decisions and assignments at the top.",
+        "steps": [
+          [
+            "Pick an example",
+            "Open *My styles* from Home. Pick one of the examples or start with General notes. Name it for the job, such as “Weekly lesson”. You can save up to 24 styles."
+          ],
+          [
+            "Choose the structure",
+            "Set *Meeting type* and *Show first if present*. Open *Recap sections* to rename or move sections. Empty sections stay out of the result."
+          ],
+          [
+            "Try the result",
+            "Add a subject, greeting, opening or closing in *Email wording*. Choose *Preview* to try a sample. When offered, preview approved findings from your meeting."
+          ],
+          [
+            "Decide when to use it",
+            "Choose *Save style*. Set a usual style or a project default. Choose another style for just one note or call. Select *Follow* in the same menu to use the default again."
+          ],
+          [
+            "Revise without losing your work",
+            "Use *Duplicate* before trying a different format. Compare previews. Return to preset names or order, or choose *Remove style* for an unused style after checking defaults. Saved notes keep their wording."
+          ]
+        ],
+        "tip": [
+          "Keep the text reusable",
+          "The style lives in this vault. Meeting exports and project backups leave it out. Keep a separate private copy of important wording. Use generic prompts to avoid carrying personal details into another note."
+        ],
+        "figure": {
+          "file": "t33-style.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            0,
+            840
+          ],
+          "pointer": 389,
+          "caption": "Try Team update for next steps. The sample shows how your choices affect the order."
+        }
+      },
+      {
+        "id": "outline",
+        "title": "Use headings or another language",
+        "intro": "You can change the page you write on, the order of the minutes and the request you send to an AI service. Those choices work independently.",
+        "steps": [
+          [
+            "Lay out a blank page",
+            "In *My styles*, open *Note outline*. In *Reusable headings*, write lines such as “What I tried”, “What worked” and “Next attempt”. You can use up to 2,400 characters or choose *Use suggested headings*."
+          ],
+          [
+            "Reuse a good structure",
+            "In Notes, select two or more lines that you want to reuse. Choose *Reuse as headings*. Check the exact text, remove any personal details, give the new style a name and save it."
+          ],
+          [
+            "Choose where it appears",
+            "Choose an outline on Home for one note. To start every note with it, change *Start new notes with* in Settings. You can also insert an outline in a Brief or a project agenda."
+          ],
+          [
+            "Set the languages",
+            "For a Spanish call and English recap, open *AI instructions*. Set *Spoken language* to Spanish and *Written language* to English. You may ask for your outline headings too."
+          ],
+          [
+            "Read the instruction",
+            "Choose *Draft instruction*. Edit its wording or use *Undo*. Save the style. In Brief, load the instruction and review the AI request before approving it."
+          ]
+        ],
+        "tip": [
+          "Which language changes?",
+          "These instructions guide a separately approved AI request. They do not change the controls, Teams captions or local draft language. Check names, quotes and commitments against the original before sharing."
+        ]
+      }
+    ],
+    "context": "notes"
+  },
+  {
+    "id": "t34",
+    "title": "Search and retrieval",
+    "task": "Find a quote across meetings",
+    "keywords": "search retrieval evidence speaker project filter find library",
+    "related": [
+      "t14",
+      "t30",
+      "t35"
+    ],
+    "sections": [
+      {
+        "id": "find",
+        "title": "Search the right place",
+        "intro": "Try “opening” in the project for a gallery event. Search the word “June” separately if you need to reconstruct a date.",
+        "steps": [
+          [
+            "Find a tool",
+            "Use the magnifier or *Ctrl+K* for commands such as backups. To search content instead, open a transcript, the Library or a project."
+          ],
+          [
+            "Search one record",
+            "Use *Search transcript* for words in the meeting. Select a person under *People* → *Show turns* to narrow it. *Go to* takes a turn number or elapsed time and clears the filters."
+          ],
+          [
+            "Find a saved meeting",
+            "Search Library by title, words or person. Remove filters if the result is missing. Check the correct profile, date and whether the record has been saved."
+          ],
+          [
+            "Compare related meetings",
+            "Choose a project, then *Search*. Filter by evidence type, speaker or meeting. Use *Open evidence* to check the quote. *Return to review or project* takes you back. Compare mentions if a date changed."
+          ],
+          [
+            "Control a long search",
+            "Choose *Cancel search* or *Continue search* where offered. A project search can pause while captions catch up. Repeat once a live meeting has been saved."
+          ]
+        ],
+        "tip": [
+          "Read the surrounding words",
+          "A local match has no provider cost. A result can miss a correction or a gap. Clear the query after use and keep any copied words private."
+        ]
+      }
+    ],
+    "context": "notes"
+  },
+  {
+    "id": "t35",
+    "title": "Library management",
+    "task": "Find, combine or remove meetings",
+    "keywords": "library search archive filters combine delete rename storage",
+    "related": [
+      "t34",
+      "t36",
+      "t38"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Find a record in the Library",
+        "intro": "Use the Library to return to an item, check a gap or combine parts of a conversation. A project groups related work. The Library covers everything in this vault.",
+        "steps": [
+          [
+            "Search by a detail",
+            "Choose *Library*. Search a few words from the title or the conversation, or a person’s name. Select *Open* to inspect a result. During a meeting, use *Back to call* to return."
+          ],
+          [
+            "Narrow a long list",
+            "Use *Active*, *Archived* or *Gaps & errors*. Open *Filters* for speaker, sort order and content type. For a standalone note, try *Written notes only*. Clear filters if a record seems to be missing."
+          ],
+          [
+            "Check the record",
+            "Read the title, date and speaker list. The other actions menu on a row gives you more options. Confirm which item you are working on before exporting or deleting."
+          ],
+          [
+            "Join separate parts",
+            "For a split conversation, select the relevant meetings and choose *Combine meetings*. Inspect the order and any overlap. The originals remain separate, with their own times and links."
+          ],
+          [
+            "Clean up carefully",
+            "Use the row menu to rename a record when available. Review storage usage and make a verified backup before deleting. Inspect linked work and read the confirmation. A mistaken deletion can require a restore."
+          ]
+        ],
+        "tip": [
+          "Protect the originals",
+          "Deleting a saved record can affect links and evidence. Keep a verified backup before cleaning up. Selections for combining meetings do not limit a whole-library backup."
+        ],
+        "figure": {
+          "file": "t35-steps.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            1,
+            618
+          ],
+          "pointer": 331,
+          "caption": "The header shows capture is still running while the Library is open."
+        }
+      }
+    ],
+    "context": "notes"
+  }
+]

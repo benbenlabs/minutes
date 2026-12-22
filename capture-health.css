@@ -1,0 +1,63 @@
+#capture-health-open {
+  padding: 0 var(--space-xs);
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--fg);
+  cursor: pointer;
+  font: inherit;
+  min-height: max(28px, var(--control-height));
+}
+#capture-health-open:hover {
+  background: var(--surface-hover);
+}
+#capture-health-open[data-warning="true"] {
+  color: var(--error);
+}
+#capture-health-details {
+  padding: var(--space-l);
+  overflow: auto;
+  max-height: 90vh;
+  color: var(--fg);
+}
+#capture-health-details p,
+#capture-health-details h3,
+#capture-health-details .button-row {
+  margin-top: var(--space-m);
+  overflow-wrap: anywhere;
+}
+#capture-health-details .button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+#capture-health-state {
+  font-weight: 600;
+}
+#capture-health-alert,
+#capture-health-pressure {
+  border-left: var(--space-xs) solid var(--error);
+  padding: var(--space-xs) var(--space-s);
+  margin-top: var(--space-xs);
+  color: var(--fg);
+  background: var(--elevated);
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-200);
+  overflow-wrap: anywhere;
+}
+#capture-health-receipt,
+#capture-health-source {
+  color: var(--muted);
+}
+#capture-health-data {
+  margin-top: var(--space-m);
+  padding: var(--space-s);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-m);
+  max-height: 28vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

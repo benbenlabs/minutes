@@ -1,0 +1,240 @@
+/* Keep the file disclosure and download action in view while reviewing cues. */
+dialog.subtitle-export {
+  --sx-pad: clamp(12px, 4vw, 20px);
+  width: min(34rem, calc(100% - 20px));
+  max-width: 100%;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+dialog.subtitle-export[open] {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+}
+.subtitle-export > header {
+  padding: var(--sx-pad) var(--sx-pad) var(--space-s);
+  border-bottom: var(--stroke-thin) solid var(--border-subtle);
+}
+.subtitle-export :is(p, h2, h3, pre) {
+  margin: 0;
+}
+.subtitle-export h3 {
+  color: var(--fg);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-300);
+}
+.sx-body,
+.sx-edits,
+#subtitle-export-compare,
+#subtitle-export-proof,
+.subtitle-export > footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-s);
+  min-width: 0;
+  min-height: 0;
+}
+.sx-body {
+  padding: var(--space-m) var(--sx-pad);
+  gap: var(--space-m);
+  grid-auto-rows: max-content;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--space-m);
+  align-content: start;
+}
+.sx-muted,
+.sx-pager,
+#subtitle-export-totals,
+#subtitle-export-count,
+#subtitle-export-cue,
+#subtitle-export-compare strong,
+#subtitle-export-privacy,
+#subtitle-export-error {
+  color: var(--muted);
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-200);
+}
+.sx-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xxs) var(--space-s);
+  min-width: 0;
+}
+.sx-settings {
+  align-items: flex-end;
+  gap: var(--space-s) var(--space-m);
+}
+.sx-settings label {
+  flex: 1 1 8rem;
+}
+.subtitle-export label {
+  min-width: 0;
+  color: var(--fg);
+  font-weight: 600;
+}
+.subtitle-export label.check-label {
+  cursor: pointer;
+  color: var(--fg);
+}
+.subtitle-export :is(textarea, select) {
+  min-height: var(--control-height-large);
+  min-width: 0;
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-300);
+}
+#subtitle-export-names-hint {
+  margin-top: calc(-1 * var(--space-s));
+}
+.sx-edits {
+  padding: var(--space-xs) var(--space-m) var(--space-m);
+  border: var(--stroke-thin) solid var(--border-subtle);
+  border-radius: var(--sheet-radius);
+  background: var(--elevated);
+}
+.sx-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(98px, 100%), 1fr));
+  gap: var(--space-s);
+}
+.sx-fields textarea {
+  height: var(--control-height-large);
+  max-height: min(24dvh, 9rem);
+  padding: var(--space-s-nudge) var(--space-s);
+  font-weight: 400;
+  resize: vertical;
+}
+.subtitle-export .text-button,
+.sx-muted summary {
+  cursor: pointer;
+  color: var(--accent-text);
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-200);
+  font-weight: 600;
+}
+.subtitle-export .text-button {
+  padding-inline: var(--space-xs);
+}
+.subtitle-export .text-button:disabled {
+  color: var(--fg-disabled);
+  cursor: default;
+}
+.sx-muted summary {
+  min-height: var(--control-height);
+  padding-block: var(--space-s);
+}
+.subtitle-export p:empty {
+  display: none;
+}
+.sx-pager,
+#subtitle-export-totals,
+#subtitle-export-size,
+#subtitle-export-count {
+  font-variant-numeric: tabular-nums;
+}
+#subtitle-export-totals,
+#subtitle-export-count {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+#subtitle-export-totals {
+  margin-top: var(--space-xs);
+}
+#subtitle-export-compare {
+  padding-top: var(--space-s);
+  border-top: var(--stroke-thin) solid var(--border-subtle);
+  gap: var(--space-xs);
+}
+#subtitle-export-cue {
+  font-weight: 600;
+}
+.sx-line,
+#subtitle-export-preview {
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+  min-width: 0;
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-300);
+  padding: var(--space-s);
+  border: var(--stroke-thin) solid var(--border-subtle);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+.sx-line {
+  max-height: min(16dvh, 9rem);
+}
+#subtitle-export-after {
+  background: var(--success-bg);
+  color: var(--ok);
+}
+#subtitle-export-preview {
+  max-height: min(28dvh, 18rem);
+  background: var(--elevated);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.sx-line:focus-visible,
+#subtitle-export-preview:focus-visible,
+#subtitle-export-error:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+#subtitle-export-error {
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius-m);
+  border-inline-start: 3px solid var(--error);
+  color: var(--error);
+  background: var(--error-bg);
+}
+.subtitle-export > footer {
+  padding: var(--space-s) var(--sx-pad) var(--space-m);
+  border-top: var(--stroke-thin) solid var(--border-subtle);
+}
+#subtitle-export-privacy {
+  text-align: center;
+  font-weight: 600;
+}
+.subtitle-export footer .button {
+  min-height: var(--control-height-large);
+  font-size: var(--font-size-300);
+  padding-inline: var(--space-m);
+  min-width: 0;
+}
+.subtitle-export footer .sx-row {
+  justify-content: flex-end;
+}
+@media (max-width: 380px) {
+  .subtitle-export footer .button {
+    flex: 1 1 auto;
+  }
+  .sx-settings label {
+    flex-basis: 7rem;
+  }
+  .sx-settings select {
+    padding-inline: var(--space-xs);
+    font-size: var(--font-size-200);
+  }
+  .sx-pager {
+    column-gap: var(--space-xs);
+  }
+}
+@media (max-height: 300px) {
+  dialog.subtitle-export[open] {
+    display: block;
+    overflow: auto;
+  }
+  .sx-body {
+    overflow: visible;
+  }
+}
+@media (forced-colors: active) {
+  .sx-line:focus-visible,
+  #subtitle-export-preview:focus-visible,
+  #subtitle-export-error:focus-visible {
+    outline-color: Highlight;
+  }
+}

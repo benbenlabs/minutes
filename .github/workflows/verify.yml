@@ -1,0 +1,29 @@
+name: Verify contributions
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  local-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "24.19.0"
+          package-manager-cache: false
+      - name: Run selected offline tests
+        run: node --test --test-concurrency=1 capture-adapters.test.mjs platform-import.test.mjs capture-channel.test.mjs capture-delivery.test.mjs
+      - name: Generate guide
+        run: node site/guide/generate.mjs
+      - name: Build local extension
+        run: node scripts/package-extension.mjs
+      - name: Compare local archive with source and reject web binaries
+        run: node .github/scripts/check-artifacts.mjs

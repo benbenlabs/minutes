@@ -1,0 +1,32 @@
+{
+  "name": "minutes-chrome-extension",
+  "version": "3.0.1",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.19.0",
+  "homepage": "https://minutes.benbenlabs.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/benbenlabs/minutes.git"
+  },
+  "bugs": {
+    "url": "https://github.com/benbenlabs/minutes/issues"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 capture-adapters.test.mjs platform-import.test.mjs capture-channel.test.mjs capture-delivery.test.mjs project-file.test.mjs live-transport.test.mjs scripts/archive.test.mjs",
+    "build": "node site/build.mjs && node site/guide/verify.mjs --site Data/public --server-entry && node .github/scripts/check-artifacts.mjs",
+    "check:types": "node node_modules/typescript/bin/tsc -p jsconfig.json --noEmit",
+    "check:theme": "node scripts/generate-theme.mjs --check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/chrome": "^0.1.4",
+    "eslint": "^9.39.5",
+    "globals": "^15.15.0",
+    "prettier": "^3.9.6",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

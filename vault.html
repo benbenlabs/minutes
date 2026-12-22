@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en" data-sm-theme-pending>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="media-src 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local vault · Minutes</title>
+    <script src="theme.js"></script>
+    <script src="panel-appearance.js"></script>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="panel.css" />
+    <link rel="stylesheet" href="vault.css" />
+    <link rel="stylesheet" href="interface-icons.css" />
+    <link rel="stylesheet" href="experience.css" />
+    <link rel="stylesheet" href="vault-experience.css" />
+    <link rel="stylesheet" href="practice.css" />
+  </head>
+  <body class="vault-page">
+    <main class="vault-shell">
+      <header class="vault-brand">
+        <img src="icons/icon48.png" width="32" height="32" alt="" />
+        <strong>Minutes</strong>
+        <span data-icon="shield">Local vault</span>
+        <details id="vault-privacy" class="vault-file-help">
+          <summary>Free locally · AI &amp; privacy</summary>
+          <div>
+            <p>
+              <strong>Try a sample before setup.</strong> This build includes
+              notes, imports and Teams caption capture for free. Saved notes and
+              transcripts are encrypted in this Chrome profile. No Minutes
+              account is needed.
+            </p>
+            <p>
+              <strong>AI in Minutes is off by default.</strong> Minutes doesn’t
+              collect your conversations for training. Local work needs no
+              opt-out. Leave AI providers disconnected to keep it local. Teams
+              handles its own captions.
+            </p>
+            <p>
+              With your approval, OpenRouter and its model provider receive the
+              text and any slide images you choose to send. Live AI
+              transcription needs separate approval to send tab audio and
+              vocabulary to OpenAI or Google.
+            </p>
+            <p>
+              <strong>AI providers may charge separately.</strong> Before
+              connecting, check training and retention settings. OpenAI API
+              training is off by default. Gemini terms vary by billing and
+              region. Google may use unpaid inputs for product improvement and
+              human review. Check logging and data sharing under OpenRouter
+              Privacy.
+            </p>
+            <p>
+              <strong>If you cannot unlock your vault</strong>, stay in the
+              original Chrome profile. Keep the extension installed. Use the
+              saved recovery key to reset your passphrase. A recovery key cannot
+              replace a missing vault or backup. Never send your key, passphrase
+              or meeting contents to support.
+            </p>
+            <p class="guide-links">
+              <a
+                class="guide-link"
+                href="guide.html#t04"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Vault setup</a
+              >
+              <a
+                class="guide-link"
+                href="guide.html#t05"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Recovery keys</a
+              >
+              <a
+                class="guide-link"
+                href="guide.html#t44"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Data privacy</a
+              >
+            </p>
+          </div>
+        </details>
+      </header>
+      <div class="vault-intro">
+        <h1
+          id="vault-heading"
+          tabindex="-1"
+          aria-describedby="vault-description"
+        >
+          Checking your vault…
+        </h1>
+        <p id="vault-description">
+          Looking for your vault in this Chrome profile.
+        </p>
+        <div id="vault-preview" hidden>
+          <button
+            type="button"
+            id="vault-sample"
+            class="button button-quiet"
+            data-icon="messages-square"
+            aria-haspopup="dialog"
+            aria-labelledby="vault-sample-title"
+            aria-describedby="vault-sample-help"
+          >
+            <span id="vault-sample-title">Try a sample</span>
+            <span id="vault-sample-help">See a recap before setup.</span>
+            <span data-icon="chevron-right" aria-hidden="true"></span>
+          </button>
+          <h2>Set up your vault</h2>
+          <button
+            type="button"
+            id="vault-returning"
+            class="text-button"
+            aria-expanded="false"
+            aria-controls="vault-file-path"
+          >
+            I have a backup
+          </button>
+          <div id="vault-file-path" hidden>
+            <h3>Restore on this device</h3>
+            <p>
+              First create a vault here with a new passphrase. After setup,
+              choose your backup and review it before importing.
+            </p>
+            <dl>
+              <dt>One project (.mnproject)</dt>
+              <dd>Use the separate passphrase you chose for the file.</dd>
+              <dt>Encrypted library (.mnlibrary)</dt>
+              <dd>
+                Use the vault passphrase from the time of backup or the original
+                vault’s recovery key.
+              </dd>
+            </dl>
+            <p>A key on its own can’t bring back missing files.</p>
+            <a
+              class="guide-link"
+              href="guide.html#t39"
+              rel="noopener noreferrer"
+              target="_blank"
+              >Recovery and migration guide</a
+            >
+          </div>
+        </div>
+        <ol id="vault-steps" aria-label="Vault setup" hidden>
+          <li id="vault-step-setup"><span>1</span>Passphrase</li>
+          <li id="vault-step-key"><span>2</span>Recovery key</li>
+        </ol>
+      </div>
+      <p id="vault-feedback" role="status" aria-live="polite"></p>
+      <p id="vault-success" class="vault-notice" role="status" hidden></p>
+      <section id="vault-error" class="vault-notice" hidden>
+        <p id="vault-error-message" role="alert" tabindex="-1"></p>
+        <button type="button" class="button button-quiet" id="vault-retry">
+          Check vault again
+        </button>
+      </section>
+      <form id="vault-abandoned" hidden>
+        <button
+          type="button"
+          class="button button-quiet"
+          id="recheck-vault-setup"
+        >
+          I finished setup in another panel
+        </button>
+        <div class="vault-divider">
+          <h2>Closed the other panel?</h2>
+          <p>
+            Restart setup to choose a new passphrase and recovery key. Existing
+            meetings stay unchanged.
+          </p>
+        </div>
+        <label class="vault-checkbox"
+          ><input type="checkbox" id="restart-setup-confirmed" required /> I
+          understand the unfinished setup and its recovery key will no longer be
+          usable.</label
+        >
+        <button type="submit" class="button button-primary">
+          Restart unfinished setup
+        </button>
+      </form>
+      <form id="vault-setup" hidden>
+        <label for="setup-passphrase">Create a passphrase</label>
+        <input
+          id="setup-passphrase"
+          type="password"
+          autocomplete="new-password"
+          minlength="12"
+          maxlength="1024"
+          aria-describedby="passphrase-help"
+          required
+        />
+        <p id="passphrase-help" class="legal-note">
+          At least 12 characters. Try unrelated words. Spaces count.
+        </p>
+        <label for="setup-confirm">Confirm passphrase</label>
+        <input
+          id="setup-confirm"
+          type="password"
+          autocomplete="new-password"
+          minlength="12"
+          maxlength="1024"
+          required
+        />
+        <label class="vault-checkbox"
+          ><input
+            type="checkbox"
+            data-show-password="setup-passphrase setup-confirm"
+          />
+          Show passphrase</label
+        >
+        <p class="vault-guidance" data-icon="info">
+          <span>
+            If you lose both your passphrase and your recovery key,
+            <strong>no one can unlock this vault.</strong>
+          </span>
+        </p>
+        <button
+          type="submit"
+          class="button button-primary"
+          data-icon="arrow-right"
+        >
+          Continue to recovery key
+        </button>
+        <p class="legal-note">
+          After Chrome restarts or Minutes reloads, unlock again before
+          capturing captions.
+        </p>
+      </form>
+      <form id="vault-key" hidden>
+        <p
+          id="vault-restore-reminder"
+          class="vault-guidance"
+          data-icon="info"
+          hidden
+        >
+          <span
+            >This new key protects this vault. Keep the original credentials for
+            your backup. You’ll choose that file next.</span
+          >
+        </p>
+        <label for="recovery-key">Your recovery key</label>
+        <textarea
+          id="recovery-key"
+          rows="3"
+          readonly
+          spellcheck="false"
+          autocomplete="off"
+          aria-describedby="vault-key-help vault-key-scope"
+        ></textarea>
+        <div class="vault-actions vault-key-tools">
+          <button
+            type="button"
+            class="button button-quiet"
+            id="copy-recovery-key"
+            aria-describedby="vault-key-scope"
+            data-icon="copy"
+          >
+            Copy key</button
+          ><button
+            type="button"
+            class="button button-quiet"
+            id="save-recovery-key"
+            aria-describedby="vault-key-help vault-key-scope"
+            data-icon="download"
+          >
+            Save key file
+          </button>
+        </div>
+        <div class="vault-key-response">
+          <p id="vault-key-feedback" role="status" aria-atomic="true"></p>
+          <button
+            type="button"
+            class="button button-quiet"
+            id="check-downloaded-key"
+            aria-describedby="vault-key-feedback"
+            hidden
+          >
+            Check file <span>(optional)</span>
+          </button>
+        </div>
+        <p id="vault-key-help" class="legal-note">
+          Use this key to reset a forgotten passphrase in the original Chrome
+          profile. Keep a backup for device loss.
+          <strong>The key file is unencrypted</strong> and contains no meetings.
+          Keep it separate from backups. Never send your key to support.
+        </p>
+        <details id="recovery-check" class="vault-file-help">
+          <summary id="recovery-check-toggle">
+            <span id="recovery-check-method">Check your saved key</span>
+            <span>(optional)</span>
+          </summary>
+          <div class="vault-check-body">
+            <label for="recovery-check-input">
+              Paste your key or the full text of your key file
+            </label>
+            <textarea
+              id="recovery-check-input"
+              data-vault-secret
+              rows="1"
+              maxlength="256"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              translate="no"
+              aria-describedby="recovery-check-status"
+            ></textarea>
+            <button
+              type="button"
+              class="button button-quiet"
+              id="recovery-check-file"
+              data-icon="folder-open"
+              aria-describedby="recovery-check-status"
+            >
+              Choose saved key file
+            </button>
+            <p id="recovery-check-status" role="status" aria-atomic="true">
+              Minutes checks your copy on this device and clears the field.
+            </p>
+          </div>
+        </details>
+        <details id="recovery-paper" class="vault-file-help">
+          <summary id="recovery-paper-toggle">
+            Print or check a paper copy (optional)
+          </summary>
+          <div class="vault-check-body">
+            <p id="recovery-paper-warning">
+              <strong>Use a private printer you trust.</strong> Saved PDFs and
+              the print spooler can keep an unencrypted copy of your key.
+              Collect the page right away and store it separately from backups.
+              Check the full key before confirming you saved it.
+            </p>
+            <button
+              type="button"
+              class="button button-quiet"
+              id="print-recovery-key"
+              aria-describedby="recovery-paper-warning"
+            >
+              Print recovery key
+            </button>
+            <p id="recovery-paper-status" role="status" aria-atomic="true"></p>
+            <label for="recovery-paper-input">
+              Type the full key from your paper copy (optional)
+            </label>
+            <input
+              id="recovery-paper-input"
+              type="password"
+              form=""
+              data-vault-secret
+              maxlength="256"
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              translate="no"
+              dir="ltr"
+              aria-describedby="recovery-paper-result"
+            />
+            <button
+              type="button"
+              class="button button-quiet"
+              id="check-paper-key"
+              aria-describedby="recovery-paper-result"
+            >
+              Check paper copy
+            </button>
+            <p id="recovery-paper-result" role="status" aria-atomic="true">
+              Match letter case, hyphens and underscores. Minutes checks on this
+              device and clears the field.
+            </p>
+          </div>
+        </details>
+        <p id="vault-plaintext-notice" class="vault-notice" hidden>
+          Minutes keeps your original, unencrypted meetings until you review the
+          verified copy and confirm removal separately.
+        </p>
+        <div class="vault-key-confirm">
+          <label class="vault-checkbox">
+            <input type="checkbox" id="recovery-saved" required />
+            <span id="vault-key-confirmation">
+              I saved my recovery key outside Chrome.
+              <strong>(required)</strong>
+            </span>
+          </label>
+          <button
+            type="submit"
+            class="button button-primary"
+            aria-describedby="vault-key-confirmation"
+          >
+            Encrypt my meetings
+          </button>
+        </div>
+        <button type="button" class="text-button" id="cancel-vault-setup">
+          Cancel setup
+        </button>
+      </form>
+      <form id="vault-unlock" hidden>
+        <p id="vault-upgrade-note" class="vault-notice" hidden>
+          This vault uses the previous Minutes data format. Unlocking makes a
+          verified copy in the current format. Your meetings are not changed or
+          removed, and capture resumes only after the copy is verified.
+        </p>
+        <label for="unlock-passphrase">Passphrase</label>
+        <input
+          id="unlock-passphrase"
+          type="password"
+          autocomplete="current-password"
+          aria-describedby="vault-description"
+          minlength="12"
+          maxlength="1024"
+          required
+        />
+        <label class="vault-checkbox"
+          ><input type="checkbox" data-show-password="unlock-passphrase" /> Show
+          passphrase</label
+        >
+        <button type="submit" class="button button-primary">
+          Unlock vault
+        </button>
+        <div class="vault-recovery-option">
+          <button
+            type="button"
+            class="text-button"
+            id="use-recovery-key"
+            aria-describedby="vault-recovery-hint"
+          >
+            Forgot passphrase? Use your recovery key
+          </button>
+          <p id="vault-recovery-hint" class="legal-note">
+            Check your password manager or look for
+            <strong>minutes-recovery-key.txt</strong>. Use the key to set a new
+            passphrase.
+          </p>
+        </div>
+        <button type="button" class="text-button" id="change-locked-passphrase">
+          Change passphrase
+        </button>
+      </form>
+      <form id="vault-change" hidden>
+        <p id="change-help" class="legal-note">
+          Your meetings and recovery key stay the same. Older backups still need
+          the passphrase or recovery key you used when you made them.
+        </p>
+        <label for="change-current">Current passphrase</label>
+        <input
+          id="change-current"
+          type="password"
+          autocomplete="current-password"
+          aria-describedby="vault-description change-help"
+          maxlength="1024"
+          required
+        />
+        <label for="change-next">New passphrase</label>
+        <input
+          id="change-next"
+          type="password"
+          autocomplete="new-password"
+          minlength="12"
+          maxlength="1024"
+          required
+          aria-describedby="change-requirements"
+        />
+        <p id="change-requirements" class="legal-note">
+          Use at least 12 characters. Spaces count.
+        </p>
+        <label for="change-confirm">Confirm new passphrase</label>
+        <input
+          id="change-confirm"
+          type="password"
+          autocomplete="new-password"
+          minlength="12"
+          maxlength="1024"
+          required
+        />
+        <label class="vault-checkbox"
+          ><input
+            type="checkbox"
+            data-show-password="change-current change-next change-confirm"
+          />
+          Show passphrases</label
+        >
+        <p class="legal-note">
+          If saving is interrupted, keep both passphrases until you confirm the
+          new one unlocks this vault. Do not reset or reinstall Minutes.
+        </p>
+        <div class="vault-actions">
+          <button type="submit" class="button button-primary">
+            Save new passphrase
+          </button>
+          <button
+            type="button"
+            class="button button-quiet"
+            id="cancel-passphrase-change"
+          >
+            Back to unlock
+          </button>
+        </div>
+      </form>
+      <form id="vault-recover" hidden>
+        <label for="recovery-input">Recovery key</label>
+        <input
+          id="recovery-input"
+          type="password"
+          data-vault-secret
+          autocomplete="off"
+          spellcheck="false"
+          maxlength="256"
+          aria-describedby="vault-description recovery-input-help recovery-file-status"
+          required
+        />
+        <p id="recovery-input-help" class="legal-note">
+          Paste the line starting with <strong>MNRK2-</strong> or
+          <strong>SMRK1-</strong>, or choose the whole file below.
+        </p>
+        <div class="vault-actions vault-recovery-tools">
+          <button
+            type="button"
+            class="button button-quiet"
+            id="recovery-choose-file"
+            data-icon="folder-open"
+            aria-describedby="recovery-file-status"
+          >
+            Choose saved key file
+          </button>
+          <button
+            type="button"
+            class="button button-quiet"
+            id="clear-recovery-input"
+            hidden
+          >
+            Clear key
+          </button>
+        </div>
+        <p id="recovery-file-status" role="status" aria-atomic="true"></p>
+        <label for="recovery-passphrase">New passphrase</label>
+        <input
+          id="recovery-passphrase"
+          type="password"
+          autocomplete="new-password"
+          minlength="12"
+          maxlength="1024"
+          aria-describedby="recovery-requirements"
+          required
+        />
+        <p id="recovery-requirements" class="legal-note">
+          Use at least 12 characters. Spaces count.
+        </p>
+        <label for="recovery-confirm">Confirm new passphrase</label>
+        <input
+          id="recovery-confirm"
+          type="password"
+          autocomplete="new-password"
+          minlength="12"
+          maxlength="1024"
+          required
+        />
+        <label class="vault-checkbox"
+          ><input
+            type="checkbox"
+            data-show-password="recovery-passphrase recovery-confirm"
+          />
+          Show new passphrase</label
+        >
+        <p class="legal-note">
+          Your meetings and key stay the same. The old passphrase stops working
+          here. Older backups still need the passphrase or recovery key you used
+          when you made them.
+        </p>
+        <div class="vault-actions">
+          <button type="submit" class="button button-primary">
+            Recover vault</button
+          ><button
+            type="button"
+            class="button button-quiet"
+            id="cancel-recovery"
+          >
+            Back to unlock
+          </button>
+        </div>
+        <details class="vault-file-help">
+          <summary>Lost both your passphrase and key?</summary>
+          <p>
+            No one can unlock this vault without one of them. Keep this Chrome
+            profile intact. Don’t reset or reinstall Minutes.
+          </p>
+          <p>
+            Look for exported text, original transcripts or a project file with
+            its own passphrase. A meeting backup still needs its original
+            passphrase or key.
+          </p>
+        </details>
+      </form>
+      <section id="vault-migration" hidden>
+        <p id="vault-migration-text">
+          The encrypted copy was interrupted. Your original meetings are still
+          retained. Capture stays off until verification finishes.
+        </p>
+        <button
+          type="button"
+          class="button button-primary"
+          id="resume-vault-migration"
+        >
+          Resume verified copy
+        </button>
+      </section>
+      <section id="vault-ready" hidden>
+        <div id="vault-maintenance" class="vault-notice" hidden>
+          <h2>Older encrypted copies need cleanup</h2>
+          <p>
+            Some superseded encrypted records remain after a confirmed save.
+            Chrome could not remove them. Cleanup verifies saved data first and
+            does not delete current meetings or unconfirmed recovery copies.
+          </p>
+          <button
+            type="button"
+            class="button button-quiet"
+            id="retry-vault-maintenance"
+          >
+            Retry safe cleanup
+          </button>
+        </div>
+        <div id="vault-recovery-copies" class="vault-notice" hidden>
+          <h2>Interrupted-write evidence retained</h2>
+          <p>
+            Some encrypted copies were not part of a confirmed save. They are
+            kept for recovery, not automatically merged or deleted. Review your
+            latest meetings and keep this browser profile. A regular meeting
+            backup includes confirmed meetings, not these recovery copies.
+          </p>
+        </div>
+        <div id="vault-originals" class="vault-notice" hidden>
+          <h2>Unencrypted setup copies remain</h2>
+          <p>
+            The encrypted copy is verified. The original copies are still in
+            this browser profile, so existing data is not fully protected yet.
+          </p>
+          <label class="vault-checkbox"
+            ><input type="checkbox" id="cleanup-confirmed" /> Remove only the
+            original copies that exactly match the verified encrypted
+            backup.</label
+          ><button
+            type="button"
+            class="button button-primary"
+            id="cleanup-vault-originals"
+          >
+            Remove verified originals
+          </button>
+        </div>
+        <div id="vault-legacy-changed" class="vault-notice" hidden>
+          <h2>An older Minutes build changed the previous-format copy</h2>
+          <p>
+            Meetings saved by an older build after this vault was upgraded are
+            kept, but not shown here and not merged. To bring them in, export a
+            backup from the older build and restore it here. The previous-format
+            copy cannot be removed until then.
+          </p>
+        </div>
+        <div id="vault-legacy-format" class="vault-notice" hidden>
+          <h2>Previous-format copy retained</h2>
+          <p>
+            Your vault was upgraded to the current Minutes data format. The
+            previous-format copy is kept so an older Minutes build can still
+            open it. Remove it after you have checked your meetings and saved a
+            current encrypted backup.
+          </p>
+          <label class="vault-checkbox"
+            ><input type="checkbox" id="legacy-format-confirmed" /> Remove only
+            the previous-format copy. Every current meeting is verified
+            first.</label
+          ><button
+            type="button"
+            class="button button-quiet"
+            id="remove-legacy-format"
+          >
+            Remove previous-format copy
+          </button>
+        </div>
+        <div id="vault-legacy-recovery-copies" class="vault-notice" hidden>
+          <h2>Previous-format recovery copies kept</h2>
+          <p>
+            Some previous-format encrypted copies were never part of a confirmed
+            save. They cannot be converted, so they are kept, not deleted.
+          </p>
+        </div>
+        <div id="vault-setup-backup" class="vault-notice" hidden>
+          <h2>Encrypted setup backup retained</h2>
+          <p>
+            Deleting an imported meeting does not yet remove its setup-backup
+            copy. After reviewing your meetings and removing the verified
+            originals, you can retire this extra encrypted snapshot. Current
+            meetings stay untouched.
+          </p>
+          <label class="vault-checkbox" id="finalize-confirmation"
+            ><input type="checkbox" id="finalize-confirmed" /> I reviewed my
+            meetings and no longer need the setup snapshot.</label
+          >
+          <button
+            type="button"
+            class="button button-quiet"
+            id="finalize-vault-migration"
+          >
+            Retire setup backup
+          </button>
+        </div>
+        <div class="vault-actions vault-destinations">
+          <a
+            id="vault-customize"
+            class="button button-primary"
+            data-icon="layout-template"
+            hidden
+          ></a>
+          <a
+            id="vault-open-panel"
+            class="button button-primary"
+            data-icon="panel-right"
+            href="panel.html"
+            hidden
+            >Open Minutes</a
+          >
+          <a
+            id="vault-open-meetings"
+            class="button button-primary"
+            data-icon="calendar-days"
+            href="panel.html?view=meetings"
+            >Notes &amp; meetings</a
+          >
+        </div>
+        <div class="vault-backup-choice">
+          <a
+            id="vault-open-backup"
+            class="text-button"
+            data-icon="shield-check"
+            href="panel.html?view=meetings&amp;tools=backup"
+            >Backup &amp; recovery</a
+          >
+          <p class="legal-note">
+            Keep a separate encrypted file in case you lose this device. Choose
+            your whole library or a project with its slides.
+          </p>
+        </div>
+        <div class="vault-divider">
+          <h2>Vault controls</h2>
+          <p class="legal-note">
+            Locking pauses capture. Minutes checks for unsaved edits in every
+            open panel and finishes saving captions first.
+          </p>
+        </div>
+        <div class="vault-actions">
+          <button type="button" class="button button-quiet" id="lock-vault">
+            Pause and lock
+          </button>
+          <button
+            type="button"
+            class="button button-quiet"
+            id="change-unlocked-passphrase"
+          >
+            Pause &amp; change passphrase
+          </button>
+        </div>
+        <details class="vault-file-help">
+          <summary>Where are my notes and backups?</summary>
+          <p>
+            <strong>Meeting notes</strong> stay in this Chrome profile. Original
+            transcript files stay where you saved them. A recovery key alone
+            can’t restore a deleted vault.
+          </p>
+          <p>
+            <strong>Encrypted backups</strong> are separate files. Choose
+            Library → Backup &amp; recovery → Encrypted backup. Keep the
+            passphrase or recovery key from that time in a separate place.
+          </p>
+          <p>
+            <strong>Project files</strong> (.mnproject) use their own
+            passphrase. Your vault recovery key can’t open them. Use a project
+            backup for saved reviews, recaps, slides and task history. Link your
+            notes to the project first.
+          </p>
+          <p>
+            <strong>Plain JSON, Markdown and copied text</strong> are
+            unencrypted. Keep them private.
+          </p>
+        </details>
+      </section>
+      <section id="vault-locking" hidden>
+        <p>
+          New caption collection is paused. Existing caption saves must finish
+          before the key can be cleared.
+        </p>
+        <p>
+          If earlier captions need recovery, reveal their controls in Teams,
+          save the pending JSON and check the file before clearing exported
+          recovery.
+        </p>
+        <button
+          type="button"
+          class="button button-quiet"
+          id="show-caption-recovery"
+        >
+          Show recovery in Teams
+        </button>
+        <div class="vault-actions">
+          <button
+            type="button"
+            class="button button-primary"
+            id="retry-vault-lock"
+          >
+            Retry lock</button
+          ><button
+            type="button"
+            class="button button-quiet"
+            id="cancel-vault-lock"
+          >
+            Cancel lock
+          </button>
+        </div>
+      </section>
+      <footer class="vault-footer">
+        <span id="vault-general-help">
+          No account needed. Backups are separate downloads.
+        </span>
+        <div id="vault-transfer-help" hidden>
+          <div id="vault-key-scope">
+            <p>
+              To reset your passphrase in the
+              <strong>original Chrome profile</strong>, choose
+              <strong>Forgot passphrase?</strong> at unlock. Paste your key or
+              select your saved key file and set a new passphrase.
+            </p>
+            <p>
+              <strong>The key alone can’t restore a deleted vault.</strong>
+              After setup, use Backup &amp; recovery to save a separate copy.
+            </p>
+          </div>
+          <p>
+            <strong>Moving a project to another device?</strong> Use Projects →
+            Back up project. You’ll need the .mnproject file and its separate
+            passphrase.
+          </p>
+        </div>
+      </footer>
+    </main>
+    <template id="recovery-sheet-template">
+      <article id="recovery-sheet">
+        <h1>Minutes vault recovery key</h1>
+        <p>
+          <strong>Keep this page private.</strong> Anyone with this key can
+          unlock your vault. Never send it to support.
+        </p>
+        <pre data-vault-secret translate="no" dir="ltr"></pre>
+        <p>
+          Type the key exactly as printed. Match uppercase and lowercase
+          letters, include every hyphen and underscore, and leave out spaces.
+        </p>
+        <h2>Finish setup</h2>
+        <p>
+          Compare this key with the one on screen. Lock this page away from your
+          backups. Confirm you saved the key and choose
+          <strong>Encrypt my meetings</strong>. If you cancel or restart setup,
+          destroy this page.
+        </p>
+        <h2>Reset a forgotten passphrase</h2>
+        <ol>
+          <li>
+            Open Minutes in the <strong>original Chrome profile</strong>. On the
+            unlock screen, choose <strong>Forgot passphrase?</strong>
+          </li>
+          <li>
+            Enter this key, choose a new passphrase and confirm it. Select
+            <strong>Recover vault</strong>. Keep this key for next time.
+          </li>
+        </ol>
+        <h2>Protect your notes if you lose this device</h2>
+        <p>
+          <strong>The key alone can’t restore a deleted vault.</strong> Choose
+          Library → Backup &amp; recovery → Encrypted backup. Keep the file on
+          another device, separate from this page.
+        </p>
+        <p>
+          On a new device, set up a vault and save its new key. Choose
+          <strong>Restore backup</strong> and select your encrypted library
+          file. Use the key from the vault that created the backup. Verify the
+          file and review the meetings before importing.
+        </p>
+        <p>
+          For recaps, slides and tasks, back up the project (.mnproject) and
+          keep its separate passphrase.
+        </p>
+      </article>
+    </template>
+    <script src="request-channel.js"></script>
+    <script src="session.js"></script>
+    <script src="live-core.js"></script>
+    <script src="meeting-review.js"></script>
+    <script src="practice.js"></script>
+    <script src="recovery-copy.js"></script>
+    <script src="vault-ui.js"></script>
+  </body>
+</html>

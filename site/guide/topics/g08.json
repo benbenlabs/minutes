@@ -1,0 +1,395 @@
+[
+  {
+    "id": "t42",
+    "title": "Keyboard shortcuts",
+    "task": "Find tools and set shortcuts",
+    "keywords": "keyboard shortcuts hotkeys key bindings focus search",
+    "related": [
+      "t12",
+      "t15",
+      "t43"
+    ],
+    "sections": [
+      {
+        "id": "keys",
+        "title": "Work from the keyboard",
+        "intro": "Use these shortcuts inside Minutes with the appropriate view open. The Teams shortcut belongs in the Teams meeting tab.",
+        "steps": [
+          [
+            "Find controls",
+            "Press *Ctrl+K* or *Command+K* to find a tool. Use *Ctrl+F* for the current view. Press *Esc* to leave Focus. Try the magnifier if the browser uses the shortcut first."
+          ],
+          [
+            "Save and review",
+            "Use *Ctrl+Enter* inside the note editor and wait for the save message. Use *Alt+Enter* to check a draft line. In the video text search, Enter advances and Shift+Enter goes back."
+          ],
+          [
+            "Set your own commands",
+            "Open *Settings* → *Shortcuts* or type *chrome://extensions/shortcuts* in Chrome. Assign or clear commands to bookmark, flag a possible action or save an approved slide. Keep the panel open on the active meeting."
+          ],
+          [
+            "Check caption status",
+            "In Teams, *Alt+Shift+C* toggles captions. Check the current state before using it. Follow your meeting’s consent rules."
+          ]
+        ],
+        "tip": [
+          "Inside the illustrated web guide",
+          "Press / to search, use the up and down arrows to select a result and press Enter to open it. Escape clears the search. Use your browser’s Find command in the extension’s offline guide."
+        ]
+      }
+    ],
+    "context": "notes"
+  },
+  {
+    "id": "t43",
+    "title": "Accessibility",
+    "task": "Adjust the panel for reading",
+    "keywords": "appearance accessibility dark light theme size compact spacing reading",
+    "related": [
+      "t34",
+      "t42",
+      "t46"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Set up for comfortable reading",
+        "intro": "Use Settings to make the panel easier to scan and save a few keystrokes. Start with the defaults, then change just what helps.",
+        "steps": [
+          [
+            "Make the words easy to read",
+            "Use *Reading & shortcuts* to change transcript size. Turn on *Compact spacing* to fit more turns in the panel. Keep it off if extra space helps you follow each speaker."
+          ],
+          [
+            "Choose a theme",
+            "In *Appearance*, choose System, Light or Dark. System follows your device. The meeting status indicator uses the same choice."
+          ],
+          [
+            "Set the reading size",
+            "Choose 15, 16 or 17 px in the panel. Try the middle size first. In a narrow panel, turn compact spacing off or choose *Open wider* in Projects."
+          ],
+          [
+            "Find your place",
+            "Keep speaker labels visible and use *Search transcript* to return to a phrase. Use a timed subtitle file to read along with a permitted video. For keyboard commands open *Settings* → *Shortcuts*."
+          ]
+        ],
+        "tip": [
+          "Choose separately",
+          "The extension, guide and companion website have separate appearance controls. Return to System to follow the device. Reading preferences leave meeting text and sharing permissions unchanged."
+        ]
+      }
+    ],
+    "context": "platform"
+  },
+  {
+    "id": "t44",
+    "title": "Privacy and security",
+    "task": "Choose what stays private",
+    "keywords": "privacy security consent permissions storage encryption cloud sharing",
+    "related": [
+      "t04",
+      "t22",
+      "t36"
+    ],
+    "sections": [
+      {
+        "id": "privacy",
+        "title": "Understand what leaves the device",
+        "intro": "Write notes, import authorized transcripts and search locally for free, without an account, subscription, ads or default telemetry. An unlocked vault and exported files still need care.",
+        "steps": [
+          [
+            "Check the browser profile",
+            "The extension and companion encrypt saved records in separate local vaults. Clearing browser data can erase your only copy. Back up each vault separately. Keep the recovery key private. Lock before stepping away. Earlier unencrypted copies can remain after migration."
+          ],
+          [
+            "Decide what to capture",
+            "Confirm authorization and participant consent for each use. In Standard, Minutes reads visible captions in supported Teams tabs. Starting can include earlier lines still visible on the page. While unlocked, Minutes may save a detected meeting title locally before you start. Teams handles speech and captions. Leave automatic capture off if consent varies."
+          ],
+          [
+            "Review separate permissions",
+            "Chrome storage permissions let Minutes save the local library. The side panel holds the controls. Teams access lets Minutes read meeting state and captions. Temporary active-tab access or Chrome’s sharing picker lets you choose a slide source. Inspect the tab or area before saving. Use *Stop sharing* to end access."
+          ],
+          [
+            "Recognize optional connections",
+            "Optional tab capture and an offscreen document let audio continue when the panel closes. With approval, OpenAI or Google Gemini receives tab sounds and selected terms. OpenRouter and the selected model provider receive separately approved text or prepared images. Identity access supports OpenRouter sign-in. Provider access allows connection checks and requests. Checking a connection contacts the provider without meeting content."
+          ],
+          [
+            "Withdraw access",
+            "Choose *Stop AI audio*, return to *Standard* and decline external text and image requests. Disconnect saved keys in Settings or Speech. Revoke credentials at the provider separately. Review extension access in Chrome. Previously shared data cannot be recalled."
+          ]
+        ],
+        "tip": [
+          "Outside the vault",
+          "Readable exports, clipboard copies, diagnostic files, recovery keys and downloads need separate protection. Review provider retention, training controls and charges before sharing. Keep the original meeting private."
+        ]
+      }
+    ],
+    "context": "platform"
+  },
+  {
+    "id": "t45",
+    "title": "Performance and resource usage",
+    "task": "Keep longer meetings responsive",
+    "keywords": "performance resource CPU storage space memory slow lag long meeting",
+    "related": [
+      "t13",
+      "t16",
+      "t46"
+    ],
+    "sections": [
+      {
+        "id": "performance",
+        "title": "Reduce load while preserving the save",
+        "intro": "During a long call, pay attention to the last caption and last save times. A busy panel or a large backup can take time to finish.",
+        "steps": [
+          [
+            "Start with less work",
+            "Use local Standard captions. Keep slides and cloud audio off unless required. Use a small presentation area and manual saves for occasional diagrams."
+          ],
+          [
+            "Check delays",
+            "Open *Health*. If a save is behind, keep the meeting and panel open, stop optional sharing and watch for confirmation. Save any recovery copy offered before reloading."
+          ],
+          [
+            "Postpone background work",
+            "Cancel a long project search or pause a meeting scan. Return after the pending save finishes. Run backups after the meeting. Check storage in Library before making large copies."
+          ],
+          [
+            "Protect original files",
+            "If a restore or clip runs out of room, retain the original and check free space. Make a shorter clip, or restore fewer editable copies where offered. Inspect counts before retrying."
+          ]
+        ],
+        "tip": [
+          "Avoid assumptions",
+          "Saved locally confirms that the record was stored. Recheck the timeline for gaps and ask about any missing decisions. Device and browser performance can vary."
+        ]
+      }
+    ],
+    "context": "live"
+  },
+  {
+    "id": "t46",
+    "title": "Troubleshooting",
+    "task": "Find the cause of a problem",
+    "keywords": "troubleshooting support help errors failed issue diagnostics",
+    "related": [
+      "t13",
+      "t39",
+      "t45"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Solve common problems",
+        "intro": "Keep your existing profile, open tabs and original files while you work out what happened. Start with the symptom you can see.",
+        "steps": [
+          [
+            "No captions appear",
+            "Check that you joined in a supported Teams browser tab. Turn on live captions in Teams. Check the spoken language and the extension’s status. If Minutes is paused, resume it when you have permission."
+          ],
+          [
+            "The computer slows down",
+            "Stop optional slide and cloud capture. Check *Health* for a delayed save. If needed, pause or end the meeting in Minutes. Wait for the save confirmation. Closing a busy tab can discard text still waiting to be saved."
+          ],
+          [
+            "A draft looks out of date",
+            "Check the named project and source. If a task changed, refresh the entries and preview the differences. Apply changes only to the editor you intend. Keep a manual addition safe before replacing the whole draft."
+          ],
+          [
+            "An AI option is unavailable",
+            "Return to Standard for Teams captions, or work from a note or imported transcript. Check the provider, key, account access and budget privately. Never paste a key into a transcript or a support message."
+          ],
+          [
+            "A note or backup is missing",
+            "Check the profile, device and Library filters. Website and extension vaults are separate. Check the file ending and use the matching tool for a slide, library or project. Keep the original even if a check fails."
+          ]
+        ],
+        "tip": [
+          "When asking for help",
+          "Share the version, the action you tried and the exact error with names and private details removed. Leave out credentials, recovery keys, meeting text and original files. Avoid sending a screenshot of private work."
+        ]
+      }
+    ],
+    "context": "platform"
+  },
+  {
+    "id": "t47",
+    "title": "Frequently asked questions",
+    "task": "Get a quick answer",
+    "keywords": "faq offline free cost account privacy sync AI",
+    "related": [
+      "t01",
+      "t22",
+      "t44"
+    ],
+    "sections": [
+      {
+        "id": "faq",
+        "title": "Common questions",
+        "intro": "Start here if you are deciding whether Minutes fits your next conversation.",
+        "steps": [
+          [
+            "Do I need an account?",
+            "No Minutes account or payment is required to write, import, review and back up locally. Leave providers disconnected. Online meeting platforms can have their own requirements."
+          ],
+          [
+            "Can I work offline?",
+            "Use the installed extension for written notes, local files and saved records. Keep a copy of this guide to read offline. Live meetings, model lists and external AI need a connection."
+          ],
+          [
+            "Which meetings can I use?",
+            "Teams in a supported Chrome tab has a live caption workflow. Meet and Zoom are import only. Keep an authorized transcript or take permitted notes."
+          ],
+          [
+            "Does Minutes send my follow-up?",
+            "No. Check every quote, approve the draft and copy it into your own email app. You choose the recipient and send it."
+          ],
+          [
+            "Why is the phone empty?",
+            "The website vault is separate. Check your browser and profile. Move a permitted file deliberately and protect any readable text copies."
+          ],
+          [
+            "Can support unlock my vault?",
+            "No. Use the saved key in the original profile. To replace a lost device, find the encrypted file and its matching credential. Never send either to support."
+          ]
+        ],
+        "tip": [
+          "Try an example",
+          "In the sample workshop, keep the decision and leave out an uncertain date. Follow a quote back to its source before drafting the email."
+        ]
+      }
+    ],
+    "context": "start"
+  },
+  {
+    "id": "t48",
+    "title": "Updating Minutes",
+    "task": "Try a newer version safely",
+    "keywords": "update upgrade rollback downgrade version migration release",
+    "related": [
+      "t02",
+      "t38",
+      "t39"
+    ],
+    "sections": [
+      {
+        "id": "update",
+        "title": "Compare releases in separate profiles",
+        "intro": "Keep the known working version with its own data. Try this preview separately with fictional notes.",
+        "steps": [
+          [
+            "Save first",
+            "Finish edits and wait for confirmation. End capture, verify a whole-library backup and keep a separate project file where needed. Record the version under *chrome://extensions*."
+          ],
+          [
+            "Check the candidate",
+            "Read its installation and migration notes. Keep the previous folder. Compare the local package with its supplied checksums and review new permissions before loading it."
+          ],
+          [
+            "Try a clean profile",
+            "Load the unpacked folder in a fresh profile, create a new vault and work with a fictional note. Restore a matching synthetic backup only in a compatible reader. Verify a citation and reopen after a restart."
+          ],
+          [
+            "Return safely",
+            "Close the test profile and reopen the earlier one with its matching build. Keep both sets of credentials and folders. Do not open a newer vault in an older extension."
+          ]
+        ],
+        "tip": [
+          "Missing notes after an update",
+          "Check the profile, extension entry and vault. A separate unpacked installation can have separate storage. Preserve both installations and avoid resetting data while you investigate."
+        ]
+      }
+    ],
+    "context": "start"
+  },
+  {
+    "id": "t49",
+    "title": "Uninstalling safely",
+    "task": "Keep your work before removal",
+    "keywords": "remove uninstall disable Chrome delete account",
+    "related": [
+      "t37",
+      "t38",
+      "t39"
+    ],
+    "sections": [
+      {
+        "id": "remove",
+        "title": "Save before removing Minutes",
+        "intro": "Removing the extension can remove its local vault. Disabling it temporarily is a safer choice if you may need it again.",
+        "steps": [
+          [
+            "Finish capture",
+            "End the meeting. Wait for saved receipts and close no panel with pending edits. Stop audio and slide sharing."
+          ],
+          [
+            "Keep a recoverable copy",
+            "Save and verify library and project backups outside the browser profile. Preserve matching credentials separately. Check an independent restore before giving up the original. Keep important custom wording and personal settings separately."
+          ],
+          [
+            "Disconnect services",
+            "Remove local AI connections and revoke keys separately in provider accounts. Review any external sharing and charges. Downloaded text, key files and sent requests remain outside the extension."
+          ],
+          [
+            "Choose disable or remove",
+            "Open *chrome://extensions*. Confirm the correct profile and Minutes entry. Use the toggle to disable it temporarily. Choose *Remove* and confirm only if you are ready to lose this installation and its local data."
+          ]
+        ],
+        "tip": [
+          "Keep the website separate",
+          "Removing the extension leaves website data separate. Clearing that site’s browser storage can remove its vault. Keep and verify its own backup first."
+        ]
+      }
+    ],
+    "context": "start"
+  },
+  {
+    "id": "t50",
+    "title": "Support and contributions",
+    "task": "Get help, report a problem or propose a change",
+    "keywords": "contribute contributor project github issues open source bugs support security report private vulnerability contact help email feedback installation documentation",
+    "related": [
+      "t02",
+      "t44",
+      "t46"
+    ],
+    "sections": [
+      {
+        "id": "contribute",
+        "title": "Help improve Minutes",
+        "intro": "A short, reproducible report helps someone check the same problem without seeing your own meetings.",
+        "steps": [
+          [
+            "Find help with Minutes",
+            "Search the illustrated guide at minutes.benbenlabs.com/guide/ first. For installation help, product or documentation questions and feedback, email minutes@benbenlabs.com. Use fictional examples only."
+          ],
+          [
+            "Identify the feature",
+            "Read the support and contribution files in your source copy. Note the build, browser and platform. Check known issues. Use a fresh profile and fictional examples."
+          ],
+          [
+            "Describe a small example",
+            "For a speaker problem, use two invented speakers and one shared label. Explain the expected display and the actual result. Include exact steps and a short redacted message."
+          ],
+          [
+            "Report a bug or suggest a feature",
+            "Use GitHub Issues in benbenlabs/minutes for ordinary bugs, compatibility reports, suggestions and feature requests. Check SUPPORT.md first. Leave out real data, credentials, recovery keys, private screenshots and backup files."
+          ],
+          [
+            "Keep security reports confidential",
+            "Use the private vulnerability reporting form in the Security tab of benbenlabs/minutes on GitHub. If it is unavailable, follow SECURITY.md. Never put sensitive details in email or public issues."
+          ],
+          [
+            "Propose a correction",
+            "For a documentation change, include the topic link and the control label. For code, follow CONTRIBUTING.md, update the affected guide topic and include focused local verification. Check the project’s release status before submitting."
+          ]
+        ],
+        "tip": [
+          "If a reporting channel is unavailable",
+          "Save your draft locally and try again later. Benben Labs stewards Minutes. This guide sends no reports."
+        ]
+      }
+    ],
+    "context": "start"
+  }
+]

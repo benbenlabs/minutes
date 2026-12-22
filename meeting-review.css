@@ -1,0 +1,226 @@
+/* The project workspace owns layout outside this boundary. */
+#meeting-review[hidden] {
+  display: none !important;
+}
+#meeting-review {
+  container-type: inline-size;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--fg);
+}
+.mr-shell {
+  display: grid;
+  gap: var(--space-m);
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--space-xs);
+  margin: 0 auto;
+  max-width: 860px;
+  overflow-wrap: anywhere;
+}
+.mr-shell :where(h2, h3, p, blockquote, pre) {
+  margin: 0;
+  line-height: 1.42;
+}
+.mr-shell h2 {
+  font-size: var(--font-size-500);
+  font-weight: 650;
+}
+.mr-shell h3 {
+  font-size: var(--font-size-400);
+  font-weight: 650;
+}
+.mr-shell :where(input, textarea, select, button, details) {
+  min-width: 0;
+  max-width: 100%;
+}
+.mr-shell :where(button, summary) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.mr-shell summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent-text);
+  padding: var(--space-s) 0;
+}
+.mr-shell summary:focus-visible,
+.mr-shell :where(input, select, button, textarea):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.mr-shell details[open] > :not(summary) {
+  margin-block: var(--space-xs) var(--space-s);
+}
+.mr-shell :where(h3, summary, button, input, select, textarea) {
+  scroll-margin-block: var(--space-m);
+}
+.mr-shell :where(button.button) {
+  min-height: 34px;
+  height: auto;
+  padding: 6px 10px;
+}
+.mr-shell button[aria-pressed="true"] {
+  color: var(--accent-text);
+  border-color: var(--brand-stroke);
+  background: var(--accent-soft);
+}
+.mr-line {
+  display: flex;
+  gap: var(--space-s);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.mr-line > * {
+  max-width: 100%;
+  min-width: 0;
+}
+.mr-heading {
+  justify-content: space-between;
+}
+.mr-context,
+.mr-source {
+  font-weight: 600;
+}
+.mr-minor,
+.mr-status,
+.mr-snippet {
+  font-size: var(--font-size-200);
+  color: var(--muted);
+}
+.mr-status:empty,
+.mr-preview:empty,
+.mr-line:empty {
+  display: none;
+}
+.mr-status {
+  color: var(--ok);
+}
+.mr-error {
+  color: var(--error);
+}
+.mr-status .button {
+  margin: var(--space-s) 0 0;
+}
+.mr-overview,
+.mr-finding,
+.mr-preview:not(:empty) {
+  display: grid;
+  align-content: start;
+  gap: var(--space-s);
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--surface);
+  padding: var(--space-m);
+  border-radius: var(--radius-l);
+  border: 1px solid var(--border-subtle);
+}
+.mr-overview progress {
+  accent-color: var(--accent);
+  height: 7px;
+  width: 100%;
+}
+.mr-finding,
+.mr-preview:not(:empty) {
+  gap: var(--space-m);
+}
+.mr-shell .mr-caution {
+  color: var(--fg);
+  background: var(--warning-bg);
+  border-inline-start: 3px solid var(--warning);
+  font-size: var(--font-size-200);
+  padding: 8px 10px;
+  border-radius: var(--radius-s);
+}
+#meeting-review .mr-approval-help {
+  color: var(--fg);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-300);
+  max-inline-size: 72ch;
+}
+#meeting-review :is(.mr-approval-help, #mr-copy-help) {
+  text-wrap: pretty;
+}
+.mr-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  font-weight: 600;
+  gap: var(--space-xs);
+}
+.mr-field :where(input, select, textarea) {
+  font-weight: 400;
+  width: 100%;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-m);
+  min-height: 36px;
+  padding: 6px;
+}
+.mr-field textarea {
+  resize: vertical;
+  line-height: 1.45;
+  min-height: 86px;
+}
+.mr-line-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-xs);
+}
+.mr-line-tools > .button {
+  margin-top: var(--space-xs);
+}
+#meeting-review .mr-line-search .mr-quote-result {
+  grid-template-columns: minmax(0, 1fr);
+}
+.mr-line-claim {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-top: var(--space-xs);
+}
+.mr-check {
+  display: flex;
+  gap: var(--space-s);
+  align-items: flex-start;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.mr-check input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  accent-color: var(--accent);
+  margin: 0;
+}
+.mr-shell blockquote,
+.mr-preview pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font-family: var(--font-body);
+  font-size: var(--font-size-300);
+}
+.mr-shell blockquote {
+  border-inline-start: 3px solid var(--brand-stroke);
+  padding-inline-start: var(--space-m);
+}
+.mr-snippet {
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: var(--space-s);
+}
+@container (min-width:530px) {
+  .mr-shell {
+    padding: var(--space-l);
+    gap: var(--space-l);
+  }
+  .mr-overview,
+  .mr-finding,
+  .mr-preview:not(:empty) {
+    padding: var(--space-xl);
+  }
+  .mr-shell blockquote {
+    font-size: var(--font-size-400);
+  }
+}

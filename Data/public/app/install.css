@@ -1,0 +1,20 @@
+.shortcut-instructions {
+  box-sizing: border-box;
+  max-width: 38rem;
+  margin: clamp(1.5rem, 9vh, 7rem) auto;
+  padding: 0 clamp(1.25rem, 5vw, 2.5rem);
+  color: var(--fg, currentColor);
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+.shortcut-instructions h1 { margin-block: 1.25rem .75rem; font: 650 clamp(1.6rem, 4vw, 2rem)/1.2 system-ui; }
+.shortcut-instructions ol { list-style: decimal; margin: 1.5rem 0; padding-inline-start: 1.5rem; }
+.shortcut-instructions li { margin: .65rem 0; }
+.shortcut-instructions a {
+  display: inline-flex;
+  margin-block: 1.5rem;
+  padding: .65rem 1.25rem;
+  border-radius: .45rem;
+  background-color: var(--accent, #4545aa);
+  color: var(--accent-fg, white);
+  text-decoration: none;
+}

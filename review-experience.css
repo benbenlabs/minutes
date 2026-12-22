@@ -1,0 +1,1281 @@
+/* Meeting review is local to the panel. Its own width can be much smaller
+   than the tab, so switch layouts at the available content width. */
+#meeting-review {
+  container-name: review;
+}
+#meeting-review .mr-shell {
+  max-width: 940px;
+  padding: var(--space-s) var(--space-m) var(--space-xxl);
+  gap: var(--space-s);
+}
+#meeting-review .mr-shell :where(h2, h3) {
+  font-weight: 600;
+}
+#meeting-review
+  .mr-shell
+  :where(button.button, select, input:not([type="checkbox"]), textarea) {
+  border-radius: var(--radius-xl);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-300);
+  min-width: 0;
+}
+#meeting-review .button {
+  padding: var(--space-xs) var(--space-m-nudge);
+  min-height: 32px;
+}
+#meeting-review .button-primary {
+  min-height: var(--control-height-large);
+}
+#meeting-review .mr-link {
+  color: var(--accent-text);
+  background: transparent;
+  border-color: transparent;
+  padding-inline: var(--space-xs);
+}
+#meeting-review .mr-link:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+#meeting-review .mr-shell summary {
+  overflow-wrap: anywhere;
+  padding-block: var(--space-s-nudge);
+  min-height: 32px;
+}
+#meeting-review :where(h3, .mr-status, .mr-citation-body):focus-visible {
+  outline: var(--stroke-thick) solid var(--focus);
+  outline-offset: var(--space-xxs);
+}
+#meeting-review .mr-status:not(:empty) {
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-300);
+}
+#meeting-review :where(.mr-minor:empty, .mr-status:empty) {
+  display: none;
+}
+#meeting-review .mr-shell .mr-caution {
+  font-size: var(--font-size-300);
+  border-radius: var(--radius-m);
+}
+#meeting-review
+  :is(
+    .mr-rail,
+    .mr-locate,
+    .mr-spread,
+    .mr-original,
+    .mr-edit,
+    .mr-figures,
+    .mr-earlier,
+    .mr-citation-body,
+    .mr-draft-fields,
+    .mr-review-layout,
+    .mr-draft-layout,
+    .mr-options,
+    .mr-editors,
+    .mr-empty
+  ) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-width: 0;
+  gap: var(--space-s);
+}
+#meeting-review
+  :is(
+    .mr-review-card,
+    .mr-options,
+    .mr-editors,
+    .mr-preview:not(:empty),
+    .mr-empty,
+    .mr-start
+  ) {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  padding: var(--space-m);
+  gap: var(--space-m);
+  border-radius: var(--sheet-radius, 12px);
+}
+
+/* Keep scan state, coverage exceptions and undo together above the work. */
+#meeting-review .mr-overview:not(.mr-start) {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  gap: 0;
+  align-items: center;
+}
+#meeting-review .mr-overview progress {
+  display: block;
+  border: 0;
+  height: 4px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+#meeting-review progress::-webkit-progress-bar {
+  background: var(--track);
+}
+#meeting-review progress::-webkit-progress-value {
+  background: var(--brand-stroke);
+}
+#meeting-review .mr-overview summary {
+  color: var(--fg);
+  font-size: var(--font-size-200);
+  font-variant-numeric: tabular-nums;
+}
+#meeting-review .mr-overview summary::marker {
+  color: var(--accent-text);
+}
+#meeting-review :is(.mr-alerts, .mr-detail-label) {
+  display: inline-block;
+  color: var(--accent-text);
+  margin-inline-start: var(--space-s);
+}
+#meeting-review .mr-alerts {
+  color: var(--warning);
+  background: var(--warning-bg);
+  padding-inline: var(--space-s-nudge);
+  border-radius: var(--radius-m);
+}
+#meeting-review .mr-overview details[open] {
+  padding-inline: var(--space-m);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+}
+#meeting-review .mr-tally {
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: var(--font-size-200);
+  font-variant-numeric: tabular-nums;
+}
+#meeting-review .mr-nav {
+  display: flex;
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  border-radius: var(--radius-xl);
+  background: var(--track);
+}
+#meeting-review .mr-nav .button {
+  flex: 1 1 auto;
+  padding-inline: var(--space-xs);
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+#meeting-review .mr-nav .button:hover:not(:disabled) {
+  background: var(--elevated);
+  color: var(--fg);
+}
+#meeting-review .mr-nav .button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--accent-text);
+  box-shadow: var(--shadow-2);
+}
+
+/* A bounded list on the left becomes an inline picker on narrow panels. */
+#meeting-review .mr-rail {
+  gap: var(--space-xxs);
+}
+#meeting-review .mr-locate {
+  gap: var(--space-xs);
+}
+#meeting-review :is(.mr-pager, .mr-query) {
+  gap: var(--space-xs);
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+#meeting-review :is(.mr-browse, .mr-position) {
+  flex: 1;
+  text-align: center;
+}
+#meeting-review .mr-position {
+  display: none;
+}
+#meeting-review .mr-find .mr-line {
+  align-items: end;
+}
+#meeting-review .mr-find .mr-field {
+  flex: 1 1 140px;
+}
+#meeting-review .mr-rail:not(.mr-list-open) .mr-results {
+  display: none;
+}
+#meeting-review .mr-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xs);
+}
+#meeting-review .mr-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  text-align: start;
+  gap: var(--space-xs);
+  font-weight: 400;
+  padding: var(--space-s) var(--space-m);
+  background: var(--surface);
+  border-color: transparent;
+}
+#meeting-review .mr-pick[aria-current] {
+  border-color: var(--brand-stroke);
+  background: var(--accent-soft);
+  color: var(--fg);
+}
+#meeting-review :is(.mr-pick-meta, .mr-pick-state) {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: var(--font-size-200);
+  font-variant-numeric: tabular-nums;
+}
+#meeting-review .mr-pick-copy {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* Source and interpretation remain separate even when they use the
+   same words. Highlighting never replaces or abbreviates a quotation. */
+#meeting-review .mr-review-card {
+  container: finding / inline-size;
+}
+#meeting-review .mr-decision-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  flex-wrap: wrap;
+  font-size: var(--font-size-500);
+}
+#meeting-review .mr-state {
+  font-size: var(--font-size-200);
+  padding: var(--space-xs) var(--space-s);
+  background: var(--bg);
+  color: var(--muted);
+  border-radius: var(--radius-xl);
+}
+#meeting-review .mr-state-approved {
+  color: var(--ok);
+  background: var(--surface);
+}
+#meeting-review .mr-state-changed {
+  color: var(--warning);
+  background: var(--warning-bg);
+}
+#meeting-review .mr-original {
+  gap: var(--space-xs);
+}
+#meeting-review :is(.mr-source, .mr-citation) {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+#meeting-review blockquote {
+  border-inline-start: 0;
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius-xl);
+  background: var(--elevated);
+  font-size: var(--font-size-300);
+  line-height: 1.5;
+}
+#meeting-review blockquote.mr-reviewed {
+  background: var(--accent-soft);
+}
+#meeting-review blockquote mark {
+  background: var(--warning-bg);
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--warning);
+  text-underline-offset: var(--space-xxs);
+}
+#meeting-review .mr-reasons {
+  color: var(--muted);
+  font-size: var(--font-size-200);
+}
+#meeting-review .mr-edit {
+  border-top: var(--stroke-thin) solid var(--border-subtle);
+  padding-top: var(--space-m);
+}
+#meeting-review .mr-field :is(input, select, textarea) {
+  padding: var(--space-s-nudge) var(--space-s);
+  border-color: var(--border-strong);
+}
+#meeting-review .mr-field textarea {
+  line-height: 1.5;
+  padding: var(--space-s);
+}
+#meeting-review .mr-actions {
+  gap: var(--space-s-nudge);
+}
+#meeting-review .mr-actions > .button {
+  min-height: 36px;
+  flex: 1 1 auto;
+  padding-inline: var(--space-s-nudge);
+}
+#meeting-review .mr-actions > .button-primary {
+  flex-grow: 2;
+}
+#meeting-review .mr-tools {
+  gap: var(--space-xs) var(--space-s);
+}
+
+/* Drafts and approved previews keep the same text. Checking a citation
+   opens local evidence without moving focus to another review section. */
+#meeting-review .mr-draft-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  justify-content: space-between;
+  padding-block: var(--space-xs);
+}
+#meeting-review .mr-draft-heading h3 {
+  font-size: var(--font-size-500);
+}
+#meeting-review .mr-preview pre {
+  font-size: var(--font-size-300);
+  line-height: 1.55;
+  max-width: 76ch;
+  min-width: 0;
+}
+#meeting-review .mr-preview > .mr-line:first-child,
+#meeting-review .mr-inspector > .mr-line {
+  justify-content: space-between;
+}
+#meeting-review .mr-source-link {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: var(--stroke-thin) solid transparent;
+  border-radius: var(--radius-m);
+  min-height: 26px;
+  padding-inline: var(--space-xs);
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  white-space: pre-wrap;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: var(--space-xxs);
+  user-select: text;
+}
+#meeting-review .mr-source-link:is(:hover, :focus-visible) {
+  border-color: var(--brand-stroke);
+}
+#meeting-review
+  .mr-passage:has(.mr-source-link:is(:hover, :focus-visible, .mr-peeking)) {
+  background: var(--accent-soft);
+}
+/* A stable space outside the selectable draft keeps mouse targets in place
+   when an excerpt appears. Let long text scroll without hiding the source. */
+#meeting-review .mr-cited-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-s);
+  align-items: start;
+  min-width: 0;
+}
+#meeting-review .mr-cited-preview pre {
+  margin: 0;
+  max-block-size: max(12em, calc(100dvh - 176px));
+  overflow: auto;
+}
+#meeting-review .mr-source-peek {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  min-block-size: calc(4lh + 2 * var(--space-s));
+  padding: var(--space-s) var(--space-m);
+  border-inline-start: var(--stroke-thick) solid var(--border-strong);
+  background: var(--track);
+  color: var(--fg);
+  border-radius: var(--radius-m);
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-200);
+  user-select: none;
+}
+#meeting-review .mr-source-peek:has(.mr-peek-status:not(:empty)) {
+  border-color: var(--brand-stroke);
+  background: var(--accent-soft);
+}
+#meeting-review .mr-source-peek > div {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#meeting-review .mr-peek-hint p {
+  font: inherit;
+}
+#meeting-review .mr-peek-status:not(:empty) + .mr-peek-hint {
+  visibility: hidden;
+}
+#meeting-review .mr-peek-status > strong {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+#meeting-review .mr-peek-warning {
+  display: block;
+  color: var(--warning);
+  background: var(--warning-bg);
+  font-weight: 600;
+}
+#meeting-review .mr-peek-quote {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  white-space: pre-wrap;
+}
+#meeting-review .mr-peek-warning + .mr-peek-quote {
+  -webkit-line-clamp: 2;
+}
+@container review (min-width: 760px) {
+  #meeting-review .mr-cited-preview {
+    grid-template-columns: minmax(0, 1fr) minmax(236px, 31%);
+    gap: var(--space-l);
+  }
+  #meeting-review .mr-cited-preview pre {
+    max-block-size: none;
+    overflow: visible;
+  }
+  #meeting-review .mr-source-peek {
+    position: sticky;
+    top: var(--mr-peek-top, var(--space-s));
+  }
+}
+@media print {
+  #meeting-review .mr-source-peek {
+    display: none;
+  }
+}
+#meeting-review .mr-unmatched {
+  background: var(--warning-bg);
+  text-decoration: underline dotted var(--warning);
+  text-underline-offset: var(--space-xxs);
+}
+#meeting-review .mr-inspector[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--space-m);
+  padding: var(--space-m);
+  width: min(560px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+}
+#meeting-review .mr-inspector .mr-citation-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline-end: var(--space-xs);
+}
+#meeting-review .mr-inspector-actions .button {
+  flex: 1 1 auto;
+  min-height: var(--control-height-large);
+}
+#meeting-review .mr-line-search > .mr-minor:not(.mr-caution) {
+  font-size: var(--font-size-300);
+}
+#meeting-review .mr-line-claim {
+  color: var(--fg);
+}
+#meeting-review .mr-quote-result > .mr-line-claim {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  white-space: pre-wrap;
+  margin: 0 0 var(--space-xs);
+  padding: var(--space-s);
+  background: var(--warning-bg);
+  border-radius: var(--radius-m);
+}
+#meeting-review .mr-restore {
+  display: grid;
+  gap: var(--space-s);
+  padding-block-start: var(--space-xs);
+  justify-items: start;
+}
+#meeting-review .mr-restore .mr-minor {
+  font-size: var(--font-size-300);
+}
+#meeting-review .mr-quote-picker[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto minmax(110px, 1fr) auto;
+  gap: var(--space-s);
+  padding: var(--space-m);
+  width: min(560px, calc(100% - 24px));
+  height: min(740px, calc(100dvh - 24px));
+  overflow: auto;
+}
+#meeting-review .mr-quote-picker > .mr-line {
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+#meeting-review .mr-quote-results {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--space-xs);
+  border-block: var(--stroke-thin) solid var(--border-subtle);
+}
+#meeting-review .mr-quote-results:focus-visible {
+  outline: var(--stroke-thick) solid var(--focus);
+  outline-offset: var(--space-xxs);
+}
+#meeting-review .mr-quote-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-xs) var(--space-s);
+  align-items: start;
+  padding-block: var(--space-m);
+}
+#meeting-review .mr-quote-result + .mr-quote-result {
+  border-top: var(--stroke-thin) solid var(--border-subtle);
+}
+#meeting-review .mr-quote-result > :is(p, blockquote, details[open]) {
+  grid-column: 1 / -1;
+}
+#meeting-review .mr-quote-result > .button {
+  justify-self: end;
+  grid-column: 2;
+}
+#meeting-review .mr-quote-result > blockquote {
+  padding: 0;
+  background: transparent;
+}
+#meeting-review .mr-quote-results > .mr-minor {
+  padding-block: var(--space-m);
+  font-size: var(--font-size-300);
+}
+#meeting-review .mr-quote-picker :is(summary, .mr-source),
+#meeting-review .mr-find-quote {
+  font-size: var(--font-size-300);
+}
+#meeting-review .mr-line-tools {
+  align-items: center;
+  gap: var(--space-xs) var(--space-s);
+  padding-block-start: var(--space-s);
+}
+#meeting-review .mr-line-tools > .button {
+  margin-top: 0;
+}
+#meeting-review .mr-line-hint {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-xxs);
+  color: var(--muted);
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-200);
+}
+#meeting-review .mr-line-hint kbd {
+  color: var(--fg);
+  background: var(--elevated);
+  padding-inline: var(--space-xs);
+  border: var(--stroke-thin) solid var(--border);
+  border-radius: var(--radius-s);
+  white-space: nowrap;
+}
+#meeting-review .mr-line-check {
+  border-color: var(--border);
+  padding-inline: var(--space-s);
+  min-height: var(--control-height-large);
+}
+#meeting-review .mr-draft-fields > :focus-within .mr-line-check {
+  background: var(--accent-soft);
+  border-color: var(--brand-stroke);
+}
+/* Keep Find a quote in place when Check line becomes Check selection. */
+#meeting-review
+  .mr-line-tools:has(.mr-find-quote:not([hidden]))
+  > .mr-line-check {
+  flex-basis: 10.5em;
+}
+#meeting-review .mr-line-advice {
+  margin-block-start: var(--space-s);
+}
+#meeting-review .mr-line-advice .mr-line {
+  margin-block-start: var(--space-xs);
+  gap: var(--space-xs);
+}
+#meeting-review .mr-print-dialog[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(96px, 1fr) auto auto;
+  width: min(760px, calc(100% - 24px));
+  max-height: min(920px, calc(100dvh - 24px));
+  padding: clamp(12px, 3vw, 20px);
+  gap: var(--space-m);
+  overflow: auto;
+}
+#meeting-review .mr-print-dialog > .mr-line {
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-s);
+}
+#meeting-review .mr-print-dialog .mr-line:last-child {
+  justify-content: flex-end;
+}
+#meeting-review .mr-print-dialog .mr-minor:not(:empty)[role="status"] {
+  margin-bottom: var(--space-s);
+}
+#meeting-review .mr-print-dialog .button {
+  min-height: var(--control-height-large);
+}
+#meeting-review .mr-paper-view {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(8px, 2.5vw, 20px);
+  background: var(--track);
+  border-radius: var(--radius-xl);
+}
+#meeting-review .mr-paper-view:focus-visible {
+  outline: var(--stroke-thick) solid var(--focus);
+  outline-offset: var(--space-xxs);
+}
+#meeting-review .mr-paper {
+  border: 1px solid var(--border-subtle);
+  padding: clamp(16px, 5vw, 44px);
+  box-shadow: var(--shadow-2);
+}
+.mr-paper {
+  color-scheme: light;
+  color: #202124;
+  background: white;
+  font: 11pt/1.5 var(--font-body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+  text-align: start;
+  tab-size: 4;
+  orphans: 3;
+  widows: 3;
+}
+.mr-paper strong {
+  font-weight: 650;
+}
+.mr-paper-title {
+  font-size: 1.35em;
+  line-height: 1.25;
+}
+
+/* The panel stays off paper, even via a print shortcut during review.
+   Only the approved, temporary body child participates in pagination. */
+body > #mr-print-sheet {
+  display: none;
+}
+@media print {
+  @page minutes-review {
+    margin: 18mm 20mm;
+  }
+  html:has(#workspace[data-current-view="review"], #mr-print-sheet),
+  body:has(> #workspace[data-current-view="review"], > #mr-print-sheet) {
+    color-scheme: light;
+    background: white;
+    min-width: 0;
+    min-height: 0;
+  }
+  body:has(> #workspace[data-current-view="review"], > #mr-print-sheet)
+    > :not(#mr-print-sheet) {
+    display: none !important;
+  }
+  body > #mr-print-sheet {
+    display: block;
+    page: minutes-review;
+  }
+}
+#meeting-review
+  :where(.mr-neighbors, .mr-neighbor-more:not([hidden]), .mr-nearby) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-s);
+}
+#meeting-review .mr-neighbors {
+  border-top: var(--stroke-thin) solid var(--border-subtle);
+  padding-top: var(--space-s);
+  scroll-margin-block-start: var(--space-s);
+}
+#meeting-review .mr-neighbors > .mr-line {
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+#meeting-review .mr-neighbors > .mr-line strong {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: var(--font-size-200);
+}
+#meeting-review .mr-neighbors .mr-link {
+  text-decoration: underline;
+  text-underline-offset: var(--space-xxs);
+}
+#meeting-review .mr-nearby {
+  gap: var(--space-xxs);
+  border-inline-start: var(--stroke-thick) solid var(--border-subtle);
+  padding-inline-start: var(--space-s);
+}
+#meeting-review .mr-nearby blockquote:not(.mr-reviewed) {
+  padding: var(--space-xs) 0 0;
+  background: transparent;
+}
+#meeting-review .mr-draft-claim {
+  white-space: pre-wrap;
+  padding-bottom: var(--space-s);
+  border-bottom: var(--stroke-thin) solid var(--border-subtle);
+}
+#meeting-review .mr-figures {
+  border-top: var(--stroke-thin) solid var(--border-subtle);
+  padding-top: var(--space-m);
+  justify-items: start;
+}
+#meeting-review .mr-selection-item + .mr-selection-item {
+  border-top: var(--stroke-thin) solid var(--border-subtle);
+  padding-top: var(--space-s);
+}
+#meeting-review .mr-selection-item .mr-snippet {
+  color: var(--fg);
+  font-size: var(--font-size-300);
+  padding: 0;
+  border: 0;
+  white-space: pre-wrap;
+}
+#meeting-review .mr-editors textarea {
+  min-height: 162px;
+}
+#meeting-review .mr-editors .mr-line > .button {
+  flex: 1 1 auto;
+  min-height: var(--control-height-large);
+}
+#meeting-review .mr-privacy {
+  color: var(--muted);
+  font-size: var(--font-size-300);
+}
+@container review (min-width: 480px) {
+  #meeting-review .mr-shell {
+    padding-inline: var(--space-l);
+    gap: var(--space-m);
+  }
+  #meeting-review .mr-locate {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-s);
+  }
+  #meeting-review .mr-locate .mr-pager {
+    flex-wrap: nowrap;
+  }
+  #meeting-review .mr-locate .mr-browse {
+    flex: none;
+  }
+}
+@container review (min-width: 670px) {
+  #meeting-review :is(.mr-review-layout, .mr-draft-layout) {
+    grid-template-columns: minmax(210px, 29%) minmax(0, 1fr);
+    gap: var(--space-l);
+    align-items: start;
+  }
+  #meeting-review .mr-overview:not(.mr-start):has(.mr-tally) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #meeting-review .mr-overview > :not(details, .mr-tally),
+  #meeting-review .mr-overview > details[open] {
+    grid-column: 1 / -1;
+  }
+  #meeting-review .mr-tally {
+    justify-content: end;
+    gap: var(--space-l);
+  }
+  #meeting-review .mr-overview details[open] + .mr-tally {
+    grid-column: 1 / -1;
+  }
+  #meeting-review .mr-start {
+    justify-items: start;
+    padding: var(--space-xl);
+  }
+  #meeting-review .mr-start p {
+    max-width: 65ch;
+  }
+  #meeting-review :is(.mr-review-card, .mr-editors, .mr-preview:not(:empty)) {
+    padding: var(--space-l);
+  }
+  #meeting-review .mr-rail {
+    gap: var(--space-s);
+  }
+  #meeting-review .mr-locate {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #meeting-review .mr-rail:not(.mr-list-open) .mr-results {
+    display: grid;
+  }
+  #meeting-review .mr-locate .mr-pager {
+    flex-wrap: wrap;
+  }
+  #meeting-review .mr-browse {
+    display: none;
+  }
+  #meeting-review .mr-position {
+    display: inline-block;
+  }
+  #meeting-review .mr-original blockquote {
+    font-size: var(--font-size-400);
+  }
+}
+@container finding (min-width: 560px) {
+  #meeting-review .mr-spread {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-l);
+  }
+  #meeting-review .mr-edit {
+    border-top: 0;
+    padding-top: 0;
+  }
+  #meeting-review .mr-edit textarea {
+    min-height: 124px;
+  }
+}
+@container review (min-width: 875px) {
+  #meeting-review .mr-draft-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-m);
+  }
+  #meeting-review .mr-editors textarea {
+    min-height: 300px;
+  }
+}
+@media (forced-colors: active) {
+  #meeting-review
+    :is(.mr-shell .button[aria-pressed="true"], .mr-pick[aria-current]) {
+    border-color: Highlight;
+    text-decoration: underline;
+    border-width: var(--stroke-thick);
+  }
+  #meeting-review :is(.mr-alerts, .mr-state, blockquote, .mr-caution) {
+    border: var(--stroke-thin) solid CanvasText;
+  }
+  #meeting-review .mr-source-link {
+    color: LinkText;
+    border-color: LinkText;
+  }
+  #meeting-review .mr-unmatched {
+    text-decoration-color: CanvasText;
+  }
+  #meeting-review blockquote mark {
+    text-decoration: underline double;
+    text-decoration-color: CanvasText;
+  }
+  #meeting-review :focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+#meeting-review .mr-held {
+  margin: 0 0 12px;
+  padding: 14px;
+  border-radius: var(--sheet-radius);
+  border: 1px solid var(--warning);
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+#meeting-review .mr-held h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  letter-spacing: -0.015em;
+}
+#meeting-review .mr-held .mr-minor {
+  margin: 0 0 12px;
+  color: inherit;
+}
+#meeting-review .mr-held + section textarea[readonly] {
+  background: var(--elevated);
+  border-color: var(--border-strong);
+  cursor: text;
+}
+#meeting-review .mr-held ~ .mr-shell .mr-heading[hidden] {
+  display: none;
+}
+
+/* The quickest route after End is a short list of cited suggestions. */
+#receipt .receipt-notices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  font-size: var(--font-size-200);
+}
+#receipt #review-issues {
+  margin: 0;
+  flex: 1 1 11em;
+}
+#receipt .receipt-notices .text-button {
+  padding: 2px 0;
+  min-height: 28px;
+  font-size: var(--font-size-200);
+}
+#receipt .receipt-notices:has(#review-issues[hidden]) {
+  float: right;
+  margin-top: -28px;
+}
+#receipt #review-coverage:has(+ .receipt-notices #review-issues[hidden]) {
+  padding-right: 106px;
+}
+#receipt > .review-actions {
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr) minmax(0, 0.78fr);
+  margin-top: 8px;
+  clear: both;
+}
+#meeting-review .mr-nav .button {
+  max-width: 100%;
+  min-width: 0;
+  font-size: var(--font-size-300);
+  font-weight: 500;
+}
+#meeting-review .mr-recap {
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  max-width: 780px;
+  width: 100%;
+  margin-inline: auto;
+}
+#meeting-review .mr-recap > h3 {
+  font-size: var(--font-size-400);
+  line-height: var(--line-height-400);
+  margin: 6px 0 -4px;
+}
+#meeting-review .mr-recap-intro {
+  font-size: var(--font-size-300);
+  line-height: 1.45;
+  color: var(--muted);
+}
+#meeting-review .mr-recap-format {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+}
+#meeting-review .mr-recap-format .mr-field {
+  min-width: 0;
+}
+#meeting-review .mr-recap-format .mr-link {
+  font-size: var(--font-size-300);
+  min-height: 36px;
+}
+#meeting-review .mr-recap-list,
+#meeting-review .mr-recap-rest {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+#meeting-review .mr-recap-group {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+#meeting-review .mr-recap-group h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: var(--font-size-300);
+  font-weight: 600;
+  line-height: var(--line-height-300);
+}
+#meeting-review .mr-suggestion {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+  padding: 4px 12px 6px;
+  background: var(--surface);
+  border-radius: var(--sheet-radius, 12px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-2);
+}
+#meeting-review .mr-suggestion:has(input:checked) {
+  border-color: var(--brand-stroke);
+  box-shadow: inset 3px 0 var(--brand-stroke);
+}
+#meeting-review .mr-suggestion label {
+  display: grid;
+  cursor: pointer;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 8px 0 4px;
+  font-size: var(--font-size-400);
+  font-weight: 500;
+  line-height: 1.43;
+  color: var(--fg);
+}
+#meeting-review .mr-suggestion input {
+  height: 19px;
+  width: 19px;
+  accent-color: var(--brand-stroke);
+  margin: 2px 0 0;
+}
+#meeting-review .mr-suggestion label span {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#meeting-review .mr-suggestion .mr-reasons {
+  padding: 0;
+  margin: 0 0 2px 30px;
+  font-size: var(--font-size-200);
+}
+/* Keep the first few quotations together, with no duplicate copy below. */
+#meeting-review :is(.mr-recap-title, .mr-recap-select) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-s);
+}
+#meeting-review .mr-recap-highlights {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--sheet-radius, 12px);
+  box-shadow: var(--shadow-2);
+}
+#meeting-review .mr-recap-highlights .mr-suggestion {
+  border: 0;
+  border-radius: 0;
+  padding-block: 2px 4px;
+  background: transparent;
+  box-shadow: none;
+}
+#meeting-review .mr-recap-highlights .mr-suggestion:first-child {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+#meeting-review .mr-recap-highlights .mr-suggestion:last-child {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+#meeting-review .mr-recap-highlights .mr-suggestion + .mr-suggestion {
+  border-top: 1px solid var(--border-subtle);
+}
+#meeting-review .mr-recap-highlights label {
+  padding-bottom: 0;
+}
+#meeting-review .mr-recap-highlights .mr-recap-topic {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: var(--font-size-200);
+  font-weight: 600;
+}
+#meeting-review .mr-recap-highlights [dir="auto"] {
+  display: block;
+}
+#meeting-review .mr-recap-select {
+  margin-top: -6px;
+}
+#meeting-review .mr-recap-select p {
+  flex: 1 1 8em;
+}
+#meeting-review .mr-recap-select .button-quiet {
+  color: var(--accent-text);
+  min-height: 36px;
+}
+#meeting-review :is(.mr-first-heading, .mr-first-draft) {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 780px;
+}
+#meeting-review .mr-first-draft,
+#meeting-review .mr-first-draft .mr-draft-fields {
+  grid-template-columns: minmax(0, 1fr);
+}
+#meeting-review .mr-first-draft textarea {
+  height: clamp(250px, 44dvh, 400px);
+  min-height: 180px;
+}
+#meeting-review .mr-first-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s-nudge);
+}
+#meeting-review .mr-first-sources .mr-source-link {
+  padding: var(--space-xs) var(--space-s);
+  min-height: 32px;
+  font-size: var(--font-size-300);
+}
+#meeting-review .mr-first-draft .mr-minor {
+  font-size: var(--font-size-300);
+}
+#meeting-review .mr-recap-source > summary {
+  margin-inline-start: 30px;
+  color: var(--accent-text);
+  list-style-position: inside;
+  padding: 4px 0;
+  min-height: 28px;
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-200);
+  font-variant-numeric: tabular-nums;
+}
+#meeting-review .mr-recap-source > summary:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: var(--space-xxs);
+}
+#meeting-review .mr-recap-evidence {
+  display: grid;
+  gap: 6px;
+  padding: 8px 0 4px;
+  border-top: 1px solid var(--border-subtle);
+}
+#meeting-review .mr-recap-bar:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+  background: var(--surface);
+  border-radius: var(--sheet-radius, 12px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-2);
+  padding: 10px 12px;
+}
+#meeting-review .mr-recap-bar p {
+  font-weight: 600;
+  font-size: var(--font-size-300);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+#meeting-review .mr-recap-bar .button {
+  margin-inline-start: auto;
+  min-height: 36px;
+}
+#meeting-review .mr-recap-bar.mr-recap-outputs:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr) minmax(0, 1.4fr);
+  gap: var(--space-s-nudge);
+}
+#meeting-review .mr-recap-outputs p {
+  grid-column: 1 / -1;
+}
+#meeting-review .mr-recap-outputs .button {
+  min-width: 0;
+  margin: 0;
+  height: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#meeting-review .mr-short-preview > .mr-line:not(:first-child) {
+  justify-content: flex-end;
+}
+#meeting-review .mr-short-preview > .mr-line:not(:first-child) .button {
+  min-height: var(--control-height-large);
+  flex: 1 1 auto;
+}
+#meeting-review .mr-recap-editors > summary {
+  padding-inline: var(--space-xs);
+}
+#meeting-review
+  :is(.mr-recap, .mr-preview, .mr-draft-fields)
+  :where(input, summary, button, select, textarea) {
+  scroll-margin-block: var(--space-s);
+}
+#meeting-review .mr-recap-existing {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+@container review (min-width: 600px) {
+  #meeting-review .mr-recap-bar.mr-recap-outputs:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    gap: var(--space-m);
+  }
+  #meeting-review .mr-recap-outputs p {
+    grid-column: auto;
+  }
+  #meeting-review .mr-short-preview > .mr-line:not(:first-child) .button {
+    flex: none;
+  }
+}
+@container review (max-width:380px) {
+  #meeting-review :is(.mr-recap, .mr-recap-list, .mr-recap-rest) {
+    gap: var(--space-s);
+  }
+  #meeting-review .mr-recap > h3,
+  #meeting-review .mr-recap-select {
+    margin-block-start: 0;
+  }
+  #meeting-review .mr-recap-highlights .mr-suggestion {
+    padding-block-end: var(--space-xxs);
+  }
+  #meeting-review .mr-recap-highlights .mr-suggestion label {
+    padding-block-start: var(--space-xs);
+  }
+  #meeting-review .mr-nav .button {
+    font-size: var(--font-size-200);
+    padding-inline: 2px;
+  }
+  #meeting-review .mr-recap-bar p {
+    font-size: var(--font-size-200);
+  }
+  #meeting-review .mr-recap-bar .button {
+    font-size: var(--font-size-300);
+    padding-inline: 10px;
+  }
+  #meeting-review .mr-recap-bar.mr-recap-outputs:not([hidden]) {
+    padding: var(--space-s-nudge) var(--space-s);
+    gap: var(--space-xs);
+  }
+  #meeting-review .mr-recap-outputs .button {
+    font-size: var(--font-size-200);
+    padding-inline: var(--space-xxs);
+  }
+  #meeting-review .mr-suggestion label {
+    font-size: var(--font-size-300);
+  }
+}
+@media (max-width: 370px) {
+  #receipt #review-recap::before {
+    display: none;
+  }
+}
+/* With more suggestions, keep actions handy only within their own list.
+   Short panels need the full height for reading and editing. */
+@media (min-height: 511px) {
+  #meeting-review .mr-recap-group ~ .mr-recap-bar:not([hidden]) {
+    position: sticky;
+    bottom: var(--space-s);
+    z-index: 2;
+    box-shadow: var(--shadow-8);
+  }
+}
+
+#meeting-review .mr-quote-picker > .mr-line:last-child > [role="status"] {
+  flex: 1;
+  text-align: center;
+}
+#meeting-review .mr-related-words {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  font-size: var(--font-size-200);
+}
+#meeting-review .mr-related-words bdi {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 2px 6px;
+  color: var(--fg);
+  border-radius: var(--radius-s);
+  background: var(--surface-hover);
+  border: var(--stroke-thin) solid var(--border-subtle);
+}
+
+#meeting-review .mr-word-draft > :not(summary) {
+  margin-block: var(--space-s);
+}
+#meeting-review .mr-word-draft .button {
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  white-space: normal;
+  height: auto;
+  overflow-wrap: anywhere;
+}
+#meeting-review .mr-word-draft bdi {
+  min-width: 0;
+}

@@ -1,0 +1,134 @@
+/* Project files use the same focus, button and color tokens as the panel. */
+.project-file-dialog {
+  box-sizing: border-box;
+  width: min(34rem, calc(100% - 20px));
+  max-width: 100%;
+  max-height: calc(100dvh - 24px);
+  padding: var(--space-l);
+  margin: auto;
+  border: var(--stroke-thin) solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-16);
+  background: var(--surface);
+  color: var(--fg);
+  font: 400 var(--font-size-300)/1.5 var(--font-body);
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.project-file-dialog::backdrop {
+  background: var(--backdrop);
+}
+.project-file-dialog h2 {
+  font: 600 var(--font-size-500)/1.4 var(--font-body);
+  margin: 0 0 var(--space-xs);
+}
+.project-file-dialog h3 {
+  font: 600 var(--font-size-400)/1.4 var(--font-body);
+  margin: var(--space-m) 0 var(--space-s);
+  unicode-bidi: plaintext;
+}
+.project-file-dialog p {
+  margin: var(--space-s) 0;
+}
+.project-file-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s);
+  margin-top: var(--space-m);
+}
+.project-file-actions .button {
+  max-width: 100%;
+  min-height: var(--control-height-large);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.project-file-field {
+  display: grid;
+  gap: var(--space-xs);
+  margin: var(--space-m) 0;
+  font-weight: 600;
+}
+.project-file-field input {
+  padding: var(--space-s);
+  min-height: var(--control-height-large);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-weight: 400;
+}
+.project-file-check {
+  display: flex;
+  gap: var(--space-s);
+  align-items: flex-start;
+  font-weight: 400;
+}
+.project-file-check input[type="checkbox"] {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  min-height: 0;
+  margin: 0.2em 0 0;
+}
+.project-file-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: var(--space-s);
+  margin: var(--space-s) 0;
+  padding: var(--space-s) var(--space-m);
+  background: var(--accent-soft);
+  border-radius: var(--radius-m);
+}
+.project-file-counts dt {
+  font-size: var(--font-size-200);
+}
+.project-file-counts dd {
+  font-size: var(--font-size-400);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+.project-file-preview details {
+  margin: 0;
+  border-bottom: var(--stroke-thin) solid var(--border-subtle);
+}
+.project-file-preview summary {
+  cursor: pointer;
+  padding: var(--space-s) var(--space-xs);
+  font-weight: 600;
+}
+.project-file-preview ul,
+.project-file-preview ol {
+  padding-inline-start: var(--space-xxl);
+}
+.project-file-preview li {
+  margin-block: var(--space-xs);
+  unicode-bidi: plaintext;
+}
+.project-file-preview details .project-file-actions {
+  margin: var(--space-s) 0;
+}
+.project-file-notice {
+  border-inline-start: 3px solid var(--warning);
+  padding: var(--space-xs) var(--space-s);
+}
+.project-file-dialog progress {
+  width: 100%;
+  accent-color: var(--accent);
+  margin-top: var(--space-s);
+}
+#project-backup-status {
+  font-weight: 600;
+}
+#project-backup-status:empty {
+  margin: 0;
+}
+@media (max-width: 380px) {
+  .project-file-dialog {
+    padding: var(--space-m);
+  }
+  .project-file-dialog > .project-file-actions .button {
+    flex-grow: 1;
+  }
+}

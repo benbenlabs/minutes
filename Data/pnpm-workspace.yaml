@@ -1,0 +1,3 @@
+# The "@tanstack/history": 1.162.3 override (Back/Forward blocker rollback and
+# beforeunload fixes) was removed on November 1, 2026: the installed Router/Start
+# releases require @tanstack/history 1.162.5 themselves.

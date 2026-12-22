@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "Minutes",
+  "short_name": "Minutes",
+  "display": "standalone",
+  "start_url": "/",
+  "scope": "/",
+  "theme_color": "#000000",
+  "background_color": "#000000",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Write a note",
+      "url": "/#write"
+    }
+  ]
+}

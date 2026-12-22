@@ -1,0 +1,29 @@
+name: Feature request
+description: Propose an improvement to a specific workflow.
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Use fictional examples only. Omit names, meeting links, personal or work data, private screenshots, credentials and recovery files. For a security or privacy concern, stop here and follow the [confidential reporting instructions](https://github.com/benbenlabs/minutes/blob/main/SECURITY.md).
+  - type: textarea
+    id: job
+    attributes:
+      label: What are you trying to do?
+      description: Describe the task and who it helps.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Explain what should happen and how someone could verify success.
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Alternatives and trade-offs
+      description: Consider local use, permissions, privacy, cost and recovery.
+    validations:
+      required: false

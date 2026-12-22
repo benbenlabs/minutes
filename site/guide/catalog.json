@@ -1,0 +1,68 @@
+{
+  "product": "Minutes",
+  "version": "3.0.1",
+  "status": "Source preview",
+  "source": "Benben Labs",
+  "contexts": {
+    "start": "Use the 3.0.1 preview with fictional examples. No Minutes account or payment is required.",
+    "vault": "Use the extension in your own Chrome profile. Vault setup and recovery work locally without a paid service.",
+    "notes": "Unlock the extension vault first. You can do this locally without connecting a provider.",
+    "live": "Live calls are unverified in this preview. Before any capture, obtain authorization and participant consent. Use Teams on the web and an unlocked extension vault. Standard needs no paid AI service.",
+    "import": "Import only. Use an unlocked extension vault and a file you have permission to keep. The preview and import run locally.",
+    "optional": "Optional connection. Live providers are unverified in this preview. Use your own approved account. External processing can incur charges.",
+    "review": "Start with a saved meeting in the unlocked extension. Local review is free. An optional external request requires separate approval and can incur charges.",
+    "web": "The companion website uses a separate local vault. Use the same browser and site address to return. No automatic sync or paid service is required.",
+    "recovery": "Use the matching vault or backup credential. Recovery is local. Keep the original files and profile until you have checked the restored copy.",
+    "platform": "Use the installed extension or the companion website as indicated. Each keeps its own settings."
+  },
+  "groups": [
+    {
+      "id": "g01",
+      "title": "Getting started",
+      "intro": "Try Minutes, install the extension and protect your first notes."
+    },
+    {
+      "id": "g02",
+      "title": "Meetings and notes",
+      "intro": "Pick a platform, bring in a transcript or write your own note."
+    },
+    {
+      "id": "g03",
+      "title": "Slides, video and assistance",
+      "intro": "Save a slide, check subtitles or ask a question about the conversation."
+    },
+    {
+      "id": "g04",
+      "title": "Optional AI",
+      "intro": "Review where data goes, estimate costs and control each connection."
+    },
+    {
+      "id": "g05",
+      "title": "Review and follow-up",
+      "intro": "Check the evidence and turn it into minutes, emails and assignments."
+    },
+    {
+      "id": "g06",
+      "title": "Projects and organization",
+      "intro": "Keep related work together and prepare for the next conversation."
+    },
+    {
+      "id": "g07",
+      "title": "Sharing and recovery",
+      "intro": "Choose what to share and make a backup you can open."
+    },
+    {
+      "id": "g08",
+      "title": "Settings and support",
+      "intro": "Adjust the controls, troubleshoot a problem or help improve Minutes."
+    }
+  ],
+  "featured": [
+    "t02",
+    "t10",
+    "t11",
+    "t07",
+    "t25",
+    "t39"
+  ]
+}

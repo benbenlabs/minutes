@@ -1,0 +1,24 @@
+name: General suggestion
+description: Share an idea about the experience of using Minutes.
+title: "[Suggestion] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Use fictional examples only. Omit names, meeting links, personal or work data, private screenshots, credentials and recovery files. For a security or privacy concern, stop here and follow the [confidential reporting instructions](https://github.com/benbenlabs/minutes/blob/main/SECURITY.md).
+
+        For individual help, read the [illustrated guide](https://minutes.benbenlabs.com/guide/) or contact minutes@benbenlabs.com.
+  - type: textarea
+    id: situation
+    attributes:
+      label: Where did you notice room for improvement?
+      description: Describe a task using a fictional example.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would help?
+      description: Explain what could be easier or clearer for someone doing this task.
+    validations:
+      required: true

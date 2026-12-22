@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Search the illustrated Minutes guide
+    url: https://minutes.benbenlabs.com/guide/
+    about: Find setup, recovery and troubleshooting steps.
+  - name: Ask for product support
+    url: https://github.com/benbenlabs/minutes/blob/main/SUPPORT.md
+    about: Contact minutes@benbenlabs.com for installation, documentation or product questions.
+  - name: Security and privacy concerns
+    url: https://github.com/benbenlabs/minutes/blob/main/SECURITY.md
+    about: Read the confidential reporting instructions. Never post a security report publicly.

@@ -1,0 +1,224 @@
+/* Vault pages share panel.css; this file only sizes the standalone shell.
+   Values follow the Fluent tokens theme.js emits (docs/TEAMS_UI_PARITY.md). */
+html,
+body {
+  min-width: 0;
+}
+.vault-shell {
+  width: min(100%, 520px);
+  margin-inline: auto;
+  padding: var(--space-xxl) var(--space-l);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+.vault-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  margin-bottom: var(--space-s);
+}
+.vault-brand img {
+  flex: 0 0 auto;
+}
+/* title3 */
+.vault-shell h1 {
+  font-size: var(--font-size-600);
+  line-height: var(--line-height-600);
+  overflow: visible;
+  white-space: normal;
+}
+/* subtitle2 */
+.vault-shell h2 {
+  font-size: var(--font-size-400);
+  line-height: var(--line-height-400);
+}
+.vault-shell form,
+.vault-shell section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+.vault-shell [hidden] {
+  display: none !important;
+}
+/* The passphrase field is the page's primary flow: Fluent large field. */
+.vault-shell input:not([type="checkbox"]),
+.vault-shell textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-height-large);
+  padding: var(--space-s) var(--space-m);
+}
+.vault-shell textarea {
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+.vault-shell label {
+  font-weight: 600;
+}
+.vault-shell .legal-note {
+  margin: 0;
+}
+.vault-shell .vault-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-s);
+  font-weight: 400;
+  min-height: var(--control-height-large);
+  padding-block: var(--space-s);
+}
+.vault-checkbox input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  padding: 0;
+  margin: 0;
+}
+.vault-notice {
+  padding: var(--space-m) var(--space-l);
+  border: var(--stroke-thin) solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+.vault-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+.vault-shell .button,
+.vault-shell .text-button {
+  white-space: normal;
+  text-align: center;
+}
+.vault-shell a.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+#vault-feedback:empty {
+  display: none;
+}
+#vault-feedback {
+  color: var(--muted);
+}
+#vault-error {
+  border-color: var(--error);
+}
+.vault-footer {
+  margin-top: var(--space-m);
+  padding-top: var(--space-l);
+  border-top: var(--stroke-thin) solid var(--border-subtle);
+  color: var(--muted);
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-200);
+}
+@media (max-width: 360px) {
+  .vault-shell {
+    padding: var(--space-xl) var(--space-l);
+  }
+  .vault-actions > * {
+    flex: 1 1 100%;
+  }
+}
+@media (forced-colors: active) {
+  .vault-shell input,
+  .vault-shell textarea,
+  .vault-notice {
+    border-color: CanvasText;
+  }
+}
+
+#recovery-paper {
+  background: var(--elevated);
+  border-radius: var(--radius-xl);
+}
+#recovery-paper summary {
+  padding-inline: var(--space-m);
+  color: var(--accent-text);
+  border-radius: inherit;
+}
+#recovery-paper summary:hover {
+  background: var(--subtle-hover);
+}
+#recovery-paper-warning strong {
+  color: var(--fg);
+}
+#recovery-paper-status:empty {
+  position: absolute;
+}
+.vault-shell #recovery-paper-status {
+  color: var(--error);
+}
+
+/* A regular print of any vault screen must leave the page empty. */
+#recovery-sheet {
+  display: none;
+}
+@media print {
+  @page {
+    margin: 0;
+  }
+  html,
+  body.vault-page {
+    min-height: 0;
+    background: white;
+    color: black;
+    color-scheme: light;
+  }
+  body.vault-page > :not(#recovery-sheet) {
+    display: none !important;
+  }
+  body.vault-page {
+    padding: 0;
+  }
+  #recovery-sheet {
+    display: block;
+    padding: 15mm;
+    font:
+      11pt/1.4 Arial,
+      sans-serif;
+  }
+  #recovery-sheet h1 {
+    margin-bottom: 8pt;
+    font:
+      bold 20pt/1.2 Arial,
+      sans-serif;
+    white-space: normal;
+    overflow: visible;
+  }
+  #recovery-sheet pre {
+    margin: 14pt 0 8pt;
+    border: 1.5pt solid black;
+    padding: 10pt 6pt;
+    font:
+      bold 13pt/1.4 Consolas,
+      "Liberation Mono",
+      monospace;
+    font-variant-numeric: slashed-zero;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    hyphens: none;
+    text-align: center;
+  }
+  #recovery-sheet h2 {
+    margin: 15pt 0 5pt;
+    border-top: 1pt solid;
+    padding-top: 8pt;
+    font:
+      bold 13pt/1.25 Arial,
+      sans-serif;
+  }
+  #recovery-sheet ol {
+    margin: 0;
+    padding-left: 18pt;
+  }
+  #recovery-sheet :is(li + li, p + p) {
+    margin-top: 6pt;
+  }
+}

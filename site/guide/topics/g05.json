@@ -1,0 +1,332 @@
+[
+  {
+    "id": "t25",
+    "title": "Meeting review",
+    "task": "Check coverage, findings and quotes",
+    "keywords": "quick recap full review evidence gaps coverage scan finding citation",
+    "related": [
+      "t24",
+      "t26",
+      "t27"
+    ],
+    "sections": [
+      {
+        "id": "scan",
+        "title": "Review gaps and findings",
+        "intro": "A finding is a possible decision, task, question or detail. The local scan helps you find things to check. You decide what belongs in the record.",
+        "steps": [
+          [
+            "Read the coverage",
+            "Open *Full review*. Run *Scan full meeting* if offered. Check the scanned range and alerts. Use *Pause scan* on a long meeting. Reopen to resume from the last saved checkpoint."
+          ],
+          [
+            "Check the original",
+            "Open *Findings*, then *Needs attention*. Compare the speaker and nearby words. *Jump to remark* opens the transcript. Use *Correct wording* for a source error, then scan again."
+          ],
+          [
+            "Make a decision",
+            "Edit the finding type or wording. Approve what is accurate, defer a point that needs checking, or reject a mistaken suggestion. *Undo last finding* reverses your last choice."
+          ],
+          [
+            "Choose what belongs",
+            "Clear *Include if approved* to keep a finding out of the next draft. Confirm any task separately in the project. Approval here covers only the wording."
+          ]
+        ],
+        "tip": [
+          "Watch for missing context",
+          "A scan can finish even when capture had gaps. If a speaker was cut off or their name is uncertain, ask them to confirm before recording a commitment."
+        ],
+        "figure": {
+          "file": "t25-scan.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            4,
+            819
+          ],
+          "pointer": 95,
+          "caption": "An open question is being checked. The coverage alert at the top needs a separate look."
+        },
+        "example": {
+          "question": "A scan is complete but a capture gap remains. Can you confirm a deadline mentioned in the gap?",
+          "answers": [
+            [
+              "No",
+              "A scan checks saved words only. Ask the speaker and document the confirmation separately."
+            ],
+            [
+              "Yes",
+              "Missing speech cannot be reconstructed from the scan. Check the source and flag the gap."
+            ]
+          ],
+          "correct": 0
+        }
+      },
+      {
+        "id": "quote",
+        "title": "Check a claim in context",
+        "intro": "A precise quote helps you notice when a short recap says more than the speaker did. Use this especially for costs, deadlines and commitments.",
+        "steps": [
+          [
+            "Start with a citation",
+            "Hover over a linked speaker or focus it with the keyboard for the original words. Open it to see nearby remarks. A numbered link helps locate the source."
+          ],
+          [
+            "Check edited text",
+            "Place the cursor on a doubtful line. Choose *Check line* or press *Alt+Enter*. You can also select part of a sentence to check. Search by words or turn number."
+          ],
+          [
+            "Restore a quote",
+            "For a uniquely matched edit, compare Draft with the source. *Restore quote* replaces that bullet and restores its link. Use *Undo* promptly if it was the wrong change."
+          ],
+          [
+            "Handle uncertain matches",
+            "If there are several candidates or the evidence changed, read the surrounding conversation. Edit by hand, qualify the statement or leave it out. Check the final wording again."
+          ]
+        ],
+        "tip": [
+          "Look at the difference",
+          "The draft below the warning promises a longer outline to all workshop leads. The original only says “I’ll send the launch plan.” A changed quotation still needs approval."
+        ],
+        "figure": {
+          "file": "t25-quote.png",
+          "width": 400,
+          "height": 820,
+          "crop": [
+            40,
+            481
+          ],
+          "pointer": 487,
+          "caption": "The amber draft adds a promise. Restore quote brings this one line back to the speaker’s words."
+        }
+      }
+    ],
+    "context": "review"
+  },
+  {
+    "id": "t26",
+    "title": "Meeting minutes",
+    "task": "Draft and approve meeting minutes",
+    "keywords": "minutes draft approval meeting style edits copy minutes and email",
+    "related": [
+      "t25",
+      "t27",
+      "t33"
+    ],
+    "sections": [
+      {
+        "id": "draft",
+        "title": "Build complete minutes",
+        "intro": "For a project review, board meeting or interview, you may want separate sections for decisions, open questions and follow-up.",
+        "steps": [
+          [
+            "Choose the evidence",
+            "In *Minutes & email*, open *What to include*. Start with approved findings. Add project register entries only if you want them in the draft."
+          ],
+          [
+            "Choose a format",
+            "Select a saved style or choose *Customize*. Arrange headings to match your audience. A one-time change can leave your usual style alone."
+          ],
+          [
+            "Choose what to draft",
+            "Use the Draft menu to select minutes, email or both. Check personal wording for the email. Read the change preview before replacing any text."
+          ],
+          [
+            "Build and check",
+            "Apply the preview when ready. Undo is available before further editing or saving. Check the citations, the coverage warning and any decisions made after a task was assigned."
+          ]
+        ],
+        "tip": [
+          "Keep a reliable history",
+          "A later source correction or task update can make older wording stale. Recheck the evidence before copying. If two windows disagree, preserve unsaved edits privately before reloading."
+        ],
+        "figure": {
+          "file": "t26-draft.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            8,
+            725
+          ],
+          "pointer": 435,
+          "caption": "The draft links a question back to Jo. Check the warning about incomplete coverage."
+        }
+      },
+      {
+        "id": "approve",
+        "title": "Read, edit and approve",
+        "intro": "Use approval as a final reading step. If you are writing for a client, make sure they can tell what is confirmed and what still needs discussion.",
+        "steps": [
+          [
+            "Check the draft",
+            "Read the minutes and email in turn. Use *Check minutes* and *Check email* when available. Open the source of any date, amount or named person. Read surrounding remarks for corrections."
+          ],
+          [
+            "Make it yours",
+            "Choose the edit control for the text you want to change. Write in the recipient’s language. Distinguish direct wording from your own summary. A rewritten sentence may no longer have an exact citation."
+          ],
+          [
+            "Save or approve",
+            "Use *Save draft* to come back later. Some buttons also approve a stated number of selected quotes. Read the button label. When both editors contain text, check both before choosing *Approve both editors*."
+          ],
+          [
+            "Preview the result",
+            "Read the exact approved text you intend to use. If the wrong material is there, go back and edit. A change to evidence or wording may require approval again."
+          ],
+          [
+            "Copy deliberately",
+            "Choose *Copy this text* for the preview you checked. Paste into your own document or email, check recipients and attachments, then send it yourself. The illustrated file has its own preview."
+          ]
+        ],
+        "tip": [
+          "Your clipboard may travel",
+          "Other apps, clipboard history or device sync can make copied text available elsewhere. Leave private side remarks out and follow your organization’s sharing rules."
+        ]
+      }
+    ],
+    "context": "review"
+  },
+  {
+    "id": "t27",
+    "title": "Follow-up emails",
+    "task": "Prepare an email you can send",
+    "keywords": "follow up message email quick recap draft greeting send",
+    "related": [
+      "t25",
+      "t26",
+      "t36"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Draft a quick email",
+        "intro": "For a short follow-up, choose the few things your reader needs. You can prepare a useful draft without setting up an AI service.",
+        "steps": [
+          [
+            "Read the suggestions",
+            "Choose *Quick recap*. Open *Check source* under a point to read what was said. Verify who promised what and check the date. Skip a doubtful point."
+          ],
+          [
+            "Choose a starting point",
+            "Choose *Edit first draft* to work on a proposed recap before approving quotes. To create an email instead, check the points you can stand behind."
+          ],
+          [
+            "Pick the output",
+            "Choose *Email only* for a message, *Short recap* for a brief note, or *Minutes + email* for both. This path approves your checked findings. The written draft gets its own review."
+          ],
+          [
+            "Personalize the email",
+            "Adjust the greeting, opening and closing in *Personalize email*. Preview before applying changes."
+          ],
+          [
+            "Approve and copy",
+            "Use *Check email* to review names and dates. Save a draft or approve what you checked. Reopen the preview, choose *Copy this text* and verify recipients in your own email app. Minutes cannot send the email for you."
+          ]
+        ],
+        "tip": [
+          "Try a simple check",
+          "In the workshop example, Noor offers to bring paper. If the date is unclear, write “Noor, could you confirm which Friday?”"
+        ],
+        "figure": {
+          "file": "t27-steps.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            8,
+            832
+          ],
+          "pointer": 356,
+          "caption": "The workshop has a decision, a promise and a question. None is selected yet."
+        }
+      }
+    ],
+    "context": "review"
+  },
+  {
+    "id": "t28",
+    "title": "Decisions and commitments",
+    "task": "Track actions, deadlines and decisions",
+    "keywords": "tasks commitments decisions actions register owners due dates filters overdue",
+    "related": [
+      "t29",
+      "t30",
+      "t32"
+    ],
+    "sections": [
+      {
+        "id": "action",
+        "title": "Turn a note into tasks",
+        "intro": "A note says what happened. An action says what someone will do. Give each task a person, a clear outcome and a date when one is known.",
+        "steps": [
+          [
+            "Select the promise",
+            "In a saved note, select the relevant words and choose *Track action*. A flagged moment or a finding can also give you a starting point. Check the cited words before turning them into a task."
+          ],
+          [
+            "Or enter a new task",
+            "Choose the project, then *Actions* and the add control. Write one outcome, such as “Send the revised invitation to the speakers.” Enter the owner. Leave it blank if nobody has agreed to own it."
+          ],
+          [
+            "Preserve what was said",
+            "In *Original deadline*, keep the words people used. Choose *Resolve date* when the meaning is clear. Check the proposed date against the cited meeting and its time zone. A deadline of “soon” needs a follow-up."
+          ],
+          [
+            "Record progress",
+            "Choose a status. Add context under the extra details, including what is blocking work. Confirm the entry. Completing a task keeps the record of what was promised."
+          ],
+          [
+            "Check possible duplicates",
+            "Compare the text and evidence. Update or link to the existing task if it is the same promise. For two saved entries, inspect *Merge into* carefully. Each history remains available after a merge."
+          ],
+          [
+            "Keep a decision separate",
+            "Open the project’s *Decisions* view. Record the agreed direction with the speaker’s words. Use the disputed state if people disagree. Choose *Superseded by* when a later decision replaces it. Check History and use *Undo last change* for a mistake."
+          ]
+        ],
+        "tip": [
+          "Before you confirm",
+          "A proposed task changes nothing until you choose *Confirm action*. A transcript cannot close an action by itself. Change status explicitly and reopen an item if needed. No one receives a notification."
+        ]
+      },
+      {
+        "id": "filter",
+        "title": "Work across projects",
+        "intro": "Use All actions to plan your day across active projects. A single owner can have work in several places.",
+        "steps": [
+          [
+            "Narrow the list",
+            "Open *Projects* and choose *All actions*. Select *Overdue*, *Due today*, *Upcoming* or *Blocked*. The counts help you see which list to open."
+          ],
+          [
+            "Find a person",
+            "Type part of a name under *Owner*. Turn on *Exact name* for one person, or select their name on a task. Clear the owner to see *Unassigned* work."
+          ],
+          [
+            "Keep a frequent view",
+            "Open *Saved filters*. Use the suggested name or type your own, then choose *Save filter*. Store up to eight. Select the name to run the filter again. Removing it leaves the tasks intact."
+          ],
+          [
+            "Start fresh",
+            "Use *Clear filters* for the full open list. Choose *Refresh* after edits in another window. Check *No date* for promises that need a deadline and *Date changed* for recent revisions."
+          ]
+        ],
+        "tip": [
+          "Where these choices live",
+          "The filter name and criteria stay inside your vault. They are excluded from backups. After locking and unlocking, choose the saved filter again when you need it."
+        ],
+        "figure": {
+          "file": "t28-filter.png",
+          "width": 400,
+          "height": 850,
+          "crop": [
+            118,
+            680
+          ],
+          "pointer": 416,
+          "caption": "Sam has three matching actions. One is both blocked and overdue. Counts can overlap."
+        }
+      }
+    ],
+    "context": "notes"
+  }
+]

@@ -1,0 +1,335 @@
+/* The editor scrolls independently. Save and the discard choice stay in view. */
+dialog.note-composer {
+  --note-pad: clamp(12px, 4vw, 22px);
+  width: min(34rem, calc(100% - 20px));
+  max-width: 100%;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+dialog.note-composer[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(4rem, 1fr) auto;
+}
+#note-composer-content,
+#note-composer-footer,
+#note-composer-title-label,
+#note-composer-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xs);
+}
+#note-composer-content {
+  min-height: 0;
+  overflow: auto;
+  padding: var(--note-pad);
+  padding-block-start: var(--space-l);
+  gap: var(--space-l);
+  scroll-padding: var(--space-m);
+}
+#note-composer-header {
+  padding: var(--note-pad) var(--note-pad) 0;
+}
+#note-composer-header,
+#note-composer-line,
+#note-composer-actions,
+#note-composer-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  align-items: center;
+  justify-content: space-between;
+}
+#note-composer-local,
+#note-composer-count,
+.outline-picker > div,
+.outline-picker > p,
+#note-composer-privacy,
+#note-composer-footer p {
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-200);
+  color: var(--muted);
+}
+#note-composer-local {
+  --icon-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-weight: 600;
+  color: var(--accent-text);
+}
+#note-composer-title-caption,
+#note-composer-text-label {
+  font-weight: 600;
+  color: var(--fg);
+}
+#note-composer-title-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 28px;
+  gap: 2px var(--space-s);
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-200);
+  color: var(--muted);
+}
+#note-composer-use-title {
+  margin-inline-start: auto;
+  padding: 0 var(--space-xs);
+  min-height: 28px;
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+#note-composer-use-series {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: block;
+  color: var(--accent-text);
+  font-size: 13px;
+  line-height: 18px;
+  padding: var(--space-s-nudge) var(--space-m);
+  white-space: normal;
+  text-align: start;
+}
+#note-composer-use-series bdi {
+  display: inline-block;
+  max-inline-size: 100%;
+  text-wrap: balance;
+}
+#note-composer-agenda {
+  margin: 0;
+}
+#note-composer-title-box {
+  position: relative;
+}
+#note-composer-title,
+#note-composer-title::placeholder {
+  text-overflow: ellipsis;
+}
+#note-composer-title::placeholder {
+  color: var(--muted);
+}
+#note-composer-title-preview {
+  display: none;
+}
+/* Reveal the whole proposal over its placeholder when inspecting the action.
+   The editor stays put and the title field remains clickable underneath. */
+#note-composer-title-head:has(#note-composer-use-title:is(:hover, :focus))
+  + #note-composer-title-box
+  #note-composer-title-preview:not(:empty) {
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  min-height: 100%;
+  pointer-events: none;
+  padding: 7px var(--space-m-nudge);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: var(--radius-m);
+  border: var(--stroke-thin) solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-2);
+  color: var(--fg);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-300);
+}
+#note-composer-text-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px var(--space-s);
+}
+#note-composer-starter {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-200);
+  color: var(--muted);
+}
+#note-composer-starter bdi {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+#note-composer-count {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+#note-composer-line .text-button {
+  --icon-size: 15px;
+  padding-inline: var(--space-xs);
+  color: var(--accent-text);
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-200);
+}
+#brief-outline-picker {
+  margin-block: var(--space-xs) var(--space-s);
+}
+#brief-card :is(#brief-outline, #brief-outline-undo),
+#paired-notes :is(#brief-outline, #brief-outline-undo) {
+  color: var(--accent-text);
+  margin-inline-end: 0;
+  --icon-size: 15px;
+}
+.outline-picker {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-s);
+  border: var(--stroke-thin) solid var(--border-subtle);
+  border-radius: var(--radius-l);
+  background: var(--elevated);
+}
+.outline-picker > select {
+  min-width: 0;
+  min-height: var(--control-height-large);
+  text-overflow: ellipsis;
+}
+.outline-picker > div,
+.outline-picker > p {
+  grid-column: 1 / -1;
+}
+.outline-picker > div {
+  max-height: 4lh;
+  overflow: auto;
+  padding-inline: var(--space-s);
+  border-inline-start: var(--stroke-thick) solid var(--brand-stroke);
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+}
+.outline-picker > div:focus-visible {
+  outline: var(--stroke-thick) solid var(--focus);
+  outline-offset: 1px;
+}
+.outline-picker > p:empty {
+  display: none;
+}
+#note-composer-title,
+#note-composer-text {
+  min-width: 0;
+  min-height: var(--control-height-large);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-300);
+}
+#note-composer-text {
+  padding: var(--space-m);
+  min-height: 6rem;
+  height: clamp(8rem, 30dvh, 16rem);
+  max-height: 55dvh;
+  font-size: var(--reading-size, var(--font-size-400));
+  line-height: 1.45;
+  caret-color: var(--accent-text);
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+}
+.note-composer [aria-invalid="true"] {
+  border-color: var(--error);
+}
+#note-composer-footer {
+  padding: var(--space-m) var(--note-pad);
+  border-block-start: var(--stroke-thin) solid var(--border-subtle);
+  background: var(--elevated);
+  gap: var(--space-s);
+}
+#note-composer-footer #note-composer-destination:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--accent-text);
+  --icon-size: 16px;
+}
+#note-composer-project-name {
+  font-weight: 600;
+}
+#note-composer-footer p:empty {
+  display: none;
+}
+#note-composer-footer #note-composer-error,
+#note-composer-discard {
+  color: var(--error);
+}
+#note-composer-actions,
+#note-composer-choices {
+  justify-content: flex-end;
+}
+.note-composer .button {
+  min-height: var(--control-height-large);
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 380px) {
+  .note-composer .button {
+    flex: 1 1 auto;
+    padding-inline: var(--space-s);
+  }
+}
+@media (max-width: 240px) {
+  dialog.note-composer {
+    --note-pad: var(--space-s);
+    width: calc(100% - 8px);
+  }
+  .note-composer .button {
+    min-width: 0;
+    flex-basis: 40%;
+    padding-inline: var(--space-xs);
+  }
+  .outline-picker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Give the textarea the remaining space before scrolling the fields.
+   The local status and actions keep their own rows even at high zoom. */
+@media (max-height: 440px) {
+  dialog.note-composer {
+    max-height: calc(100dvh - 8px);
+  }
+  #note-composer-header {
+    padding-block-start: var(--space-s-nudge);
+  }
+  #note-composer-heading {
+    font-size: var(--font-size-400);
+    line-height: var(--line-height-300);
+  }
+  #note-composer-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding-block: var(--space-s-nudge);
+    scroll-padding-block: var(--space-xs);
+  }
+  #note-composer-title {
+    min-height: var(--control-height);
+  }
+  #note-composer-title-head,
+  #note-composer-use-title {
+    min-height: 24px;
+  }
+  #note-composer-body {
+    display: contents;
+  }
+  #note-composer-line .text-button {
+    min-height: 24px;
+  }
+  .outline-picker {
+    gap: var(--space-xs);
+    padding: var(--space-xs);
+  }
+  #note-composer-text {
+    height: 40dvh;
+    min-height: calc(2lh + 10px);
+    padding: var(--space-xs) var(--space-s);
+    font-size: var(--font-size-300);
+    line-height: var(--line-height-300);
+  }
+  #note-composer-footer {
+    padding-block: var(--space-xs);
+    gap: var(--space-xs);
+  }
+}

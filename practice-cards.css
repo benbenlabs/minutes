@@ -1,0 +1,195 @@
+/* A fixed footer keeps the actions reachable while long entries scroll. */
+#cards-dialog[open] {
+  --pad: clamp(12px, 4vw, 20px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(506px, calc(100vw - 20px));
+  max-height: min(780px, calc(100dvh - 20px));
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+#cards-dialog :is(h2, h3, p) {
+  margin: 0;
+}
+#cards-header,
+#cards-buttons,
+#cards-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+}
+#cards-header,
+#cards-buttons {
+  padding: 12px var(--pad);
+}
+#cards-header {
+  border-bottom: 1px solid var(--border-subtle);
+}
+#cards-buttons {
+  border-top: 1px solid var(--border-subtle);
+}
+#cards-dialog button {
+  min-height: 36px;
+  max-width: 100%;
+  font-size: 14px;
+  line-height: 20px;
+}
+#cards-buttons button {
+  flex: 1 1 auto;
+  padding-inline: 10px;
+}
+#cards-editor,
+#cards-review,
+#cards-warning {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 16px var(--pad);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+#cards-dialog #cards-label,
+#cards-message {
+  color: var(--fg);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+#cards-dialog #cards-text {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 5lh;
+  max-height: 40dvh;
+  margin: 0;
+  padding: 10px 12px;
+  font-size: var(--reading-size, 16px);
+  line-height: 1.45;
+  border-radius: var(--radius-l);
+  caret-color: var(--accent-text);
+  resize: vertical;
+}
+#cards-text::placeholder {
+  color: var(--subtle);
+}
+#cards-limit {
+  color: var(--warning);
+}
+#cards-tally,
+#cards-count {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-text);
+}
+#cards-tally {
+  flex-basis: 100%;
+  font-size: 14px;
+  line-height: 1.4;
+}
+#cards-privacy,
+#cards-hint {
+  font-size: 13px;
+  line-height: 1.5;
+}
+#cards-privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+#cards-privacy::before {
+  margin-top: 2px;
+  color: var(--ok);
+}
+#cards-review {
+  padding-top: 8px;
+}
+#cards-edit {
+  color: var(--accent-text);
+}
+#cards-progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border: 0;
+  accent-color: var(--accent);
+}
+#cards-progress::-webkit-progress-bar {
+  border-radius: 6px;
+  background: var(--track);
+}
+#cards-progress::-webkit-progress-value {
+  border-radius: 6px;
+  background: var(--accent);
+}
+#cards-face {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: safe center;
+  block-size: clamp(148px, 36dvh, 300px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--sheet-radius);
+  color: var(--fg);
+}
+#cards-face:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+#cards-front,
+#cards-response {
+  padding: var(--pad);
+}
+#cards-front,
+#cards-back {
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+#cards-front {
+  font-size: max(19px, var(--reading-size, 16px));
+  font-weight: 600;
+}
+#cards-response {
+  border-top: 1px solid var(--border);
+}
+#cards-answer {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+#cards-back {
+  font-size: max(16px, var(--reading-size, 16px));
+}
+#cards-hint {
+  text-align: center;
+}
+@media (max-height: 560px) {
+  #cards-header,
+  #cards-buttons,
+  #cards-editor,
+  #cards-review {
+    padding-block: 8px;
+  }
+  #cards-editor,
+  #cards-review {
+    gap: 6px;
+  }
+}
+@media (max-width: 360px) {
+  #cards-dialog button {
+    min-width: 0;
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+}

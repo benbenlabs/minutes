@@ -1,0 +1,355 @@
+[
+  {
+    "id": "t19",
+    "title": "OpenAI configuration",
+    "task": "Connect OpenAI for speech",
+    "keywords": "OpenAI speech provider API key connect revoke disconnect billing",
+    "related": [
+      "t20",
+      "t22",
+      "t23"
+    ],
+    "sections": [
+      {
+        "id": "connect",
+        "title": "Set up OpenAI speech",
+        "intro": "Use your own OpenAI API project for a second version of difficult speech. A consumer chat subscription is separate. Leave this disconnected for local Teams captions.",
+        "steps": [
+          [
+            "Start with permission",
+            "Unlock the extension vault. In *Speech*, choose *Enhanced* for a comparison or *AI Primary* to use tab audio. Choose *OpenAI*. One speech provider can run at a time."
+          ],
+          [
+            "Use a restricted key",
+            "Set a small budget at the provider before use. Open *Cloud account & spending*. Enter only a key for the selected provider. Choose *Connect* and check the Chrome permission. If accepted, the credential is encrypted in this vault."
+          ],
+          [
+            "Check access",
+            "*Test* contacts OpenAI without sending meeting words or audio. A successful check cannot establish available credit, model access or quota. Keep the key out of notes, reports and screenshots."
+          ],
+          [
+            "Review one stream",
+            "Check the spending limits, meeting tab, words and recipient. Get consent before sharing mixed tab sounds and vocabulary with OpenAI. Choosing a mode or saving a key alone does not start audio."
+          ],
+          [
+            "Stop and disconnect",
+            "Use *Stop AI audio* to end the stream. Choose *Standard* to continue with local captions. Use *Replace key* to change accounts or *Disconnect* to remove the local key. Separately revoke unused or exposed keys with the provider."
+          ]
+        ],
+        "tip": [
+          "Before you rely on speech",
+          "Audio can include other sounds from the selected tab, even when muted in Teams. Your own voice can be missing. The provider can charge you and retain data. Reconnect deliberately after restoring a backup."
+        ]
+      }
+    ],
+    "context": "optional"
+  },
+  {
+    "id": "t20",
+    "title": "Gemini configuration",
+    "task": "Connect Google Gemini for speech",
+    "keywords": "Google Gemini provider API key paid project billing connect revoke disconnect",
+    "related": [
+      "t19",
+      "t22",
+      "t23"
+    ],
+    "sections": [
+      {
+        "id": "connect",
+        "title": "Set up Google Gemini speech",
+        "intro": "Use your own billing-enabled Gemini API project for optional speech recognition. Check its billing and data terms. Standard captions need no Google credential.",
+        "steps": [
+          [
+            "Start with permission",
+            "Unlock the extension vault. In *Speech*, choose *Enhanced* for a comparison or *AI Primary* to use tab audio. Choose *Google Gemini*. One speech provider can run at a time."
+          ],
+          [
+            "Use a restricted key",
+            "Set a small budget at the provider before use. Open *Cloud account & spending*. Enter only a key for the selected provider. Choose *Connect* and check the Chrome permission. If accepted, the credential is encrypted in this vault."
+          ],
+          [
+            "Check access",
+            "*Test* contacts Google without sending meeting words or audio. A successful check cannot establish available credit, model access or quota. Keep the key out of notes, reports and screenshots."
+          ],
+          [
+            "Review one stream",
+            "Check the spending limits, meeting tab, words and recipient. Confirm paid Gemini access. Get consent before sharing mixed tab sounds and vocabulary with Google. Choosing a mode or saving a key alone does not start audio."
+          ],
+          [
+            "Stop and disconnect",
+            "Use *Stop AI audio* to end the stream. Choose *Standard* to continue with local captions. Use *Replace key* to change accounts or *Disconnect* to remove the local key. Separately revoke unused or exposed keys with the provider."
+          ]
+        ],
+        "tip": [
+          "Before you rely on speech",
+          "Audio can include other sounds from the selected tab, even when muted in Teams. Your own voice can be missing. The provider can charge you and retain data. Reconnect deliberately after restoring a backup."
+        ]
+      }
+    ],
+    "context": "optional"
+  },
+  {
+    "id": "t21",
+    "title": "OpenRouter configuration",
+    "task": "Review a text or image request",
+    "keywords": "OpenRouter provider API key model text image preview sign in revoke disconnect",
+    "related": [
+      "t16",
+      "t22",
+      "t24"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Use AI for a specific task",
+        "intro": "OpenRouter is optional. It lets you choose a model for a text or image task. Live transcription uses a separate speech account. You can use either feature on its own.",
+        "steps": [
+          [
+            "Choose local or connected",
+            "Build notes, review evidence and export locally without connecting. An AI-ready copy lets you choose where to paste text. Pasting into an external service shares that text."
+          ],
+          [
+            "Set up OpenRouter",
+            "In *Settings*, open *AI connection*. Use *Connect OpenRouter* or save an ordinary API key with a small spending allowance. Avoid management keys. Check connection status when needed."
+          ],
+          [
+            "Prepare a request",
+            "In *Brief* or *Assistant*, select only the material the task needs. Choose or refresh the available models. Removing speaker labels can still leave names inside quotes."
+          ],
+          [
+            "Read the exact preview",
+            "Check instructions, wording, destination, model, estimate and request limit. Check the provider’s privacy settings. Only approve and select *Send reviewed text* if sharing is appropriate."
+          ],
+          [
+            "Decide what to keep",
+            "Compare the suggestion with the source before using it. Save or copy useful work before closing. If a request fails or is cancelled, check usage before retrying. Sent data cannot be recalled."
+          ],
+          [
+            "End the connection",
+            "Use *Cancel request* for work still in progress. Choose *Disconnect* in AI connection to remove the local credential. Revoke the key or access in OpenRouter as well. A sent request cannot be recalled."
+          ]
+        ],
+        "tip": [
+          "Why a model may be unavailable",
+          "Minutes requests a route with no data collection or retention. That request is no guarantee. A model can be unavailable under those conditions. Images require a separate review and approval."
+        ]
+      },
+      {
+        "id": "preview",
+        "title": "Control the contents of one request",
+        "intro": "Use a small example such as a single approved quote or one prepared exhibit.",
+        "steps": [
+          [
+            "Check a text draft",
+            "In Brief choose Summary, Decisions & actions, Process document or Custom. Use selected turns or the whole meeting. Omit speaker labels, title, time or the saved overview unless needed. Review the exact preview. Opening the model list contacts OpenRouter without meeting text."
+          ],
+          [
+            "Keep only useful suggestions",
+            "Check names and numbers in the source. Edit the suggestion or choose *Add to Brief draft*, then save. Discard the preview when done. For a local alternative, copy a prompt and keep it on the device."
+          ],
+          [
+            "Inspect an image request",
+            "From prepared slide copies, choose *Ask about these images with OpenRouter*. Refresh models. Keep discussion and vocabulary out unless necessary. If adding remarks, choose linked turns or nearby discussion."
+          ],
+          [
+            "Approve the exact images",
+            "Use *Preview one send*. Inspect each PNG, text, model provider, price and limits. *Send images once* authorizes one request. A change requires fresh approval. Reject a doubtful answer or append it to a revision, check references and save."
+          ]
+        ],
+        "tip": [
+          "Different approvals",
+          "OpenRouter and the selected model provider receive approved text and images. API charges and retention can apply. An approved export or speech stream cannot authorize this request."
+        ]
+      }
+    ],
+    "context": "optional"
+  },
+  {
+    "id": "t22",
+    "title": "AI costs and usage controls",
+    "task": "Set spending limits and stop sharing",
+    "keywords": "pricing costs usage spending budget audio consent cloud charges cancel",
+    "related": [
+      "t19",
+      "t20",
+      "t21"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Control audio and costs",
+        "intro": "Read the consent screen every time. Cloud speech shares the sounds played by the selected tab. That can include other sounds even if your microphone is muted in Teams.",
+        "steps": [
+          [
+            "Set limits first",
+            "Open *Spending and usage*. Set a per-meeting amount and a monthly amount in US dollars. Choose *Save limits*. The month resets on UTC time."
+          ],
+          [
+            "Check before you start",
+            "Confirm the meeting, tab, provider, exact terms and expected cost. Get permission. Confirm paid access for Gemini. Leave approval unchecked if unsure."
+          ],
+          [
+            "Start deliberately",
+            "Select *Start cloud transcription* and confirm that audio is active. The extension keeps its microphone off. Check whether the people you need can be heard in tab playback."
+          ],
+          [
+            "Stop just the audio",
+            "Use *Stop AI audio*. Confirm cloud audio is off. If enabled, captions and slide sharing can continue. Use *Pause all* for a private break."
+          ],
+          [
+            "Limit text and image costs",
+            "Check model rates and the request limit before sending. An estimate can include more output than you use. A failed or canceled request can still count. If a limit blocks the request, use local review and check billing before retrying."
+          ]
+        ],
+        "tip": [
+          "The counter is an estimate",
+          "Minutes reserves 30 seconds at a time, including setup. Unused reservations can count. Text and image requests use the same spending limits. Check actual charges with your provider."
+        ],
+        "example": {
+          "question": "You stopped cloud speech. Is the rest of capture paused?",
+          "answers": [
+            [
+              "Yes",
+              "Local captions and slide sharing can continue. Confirm the status of each source."
+            ],
+            [
+              "No",
+              "Stop AI audio ends the stream. Pause all also pauses captions and ends slide sharing."
+            ]
+          ],
+          "correct": 1
+        }
+      }
+    ],
+    "context": "optional"
+  },
+  {
+    "id": "t23",
+    "title": "Live transcription modes",
+    "task": "Choose Standard, Enhanced or AI Primary",
+    "keywords": "live speech captions AI audio microphone Standard Enhanced AI Primary transcription modes",
+    "related": [
+      "t07",
+      "t22",
+      "t31"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Pick a transcription mode",
+        "intro": "Open *Speech* to see the full mode names. On the start screen, the shorter names describe what each mode uses. Start locally and add a service only when you need it.",
+        "steps": [
+          [
+            "Teams captions",
+            "*Standard* saves the captions Teams shows in your browser. It has no Minutes audio charge. Teams controls which caption languages are available."
+          ],
+          [
+            "Captions + AI",
+            "*Enhanced* gives you another version to check against Teams. It can help with unfamiliar names. Keep captions on so you have the Teams wording and speaker labels."
+          ],
+          [
+            "AI tab audio",
+            "*AI Primary* uses sound from the tab. It can work without visible captions. You may need to identify speakers, and your own voice can be missing."
+          ],
+          [
+            "Check the route",
+            "Expand *Where data goes* before starting. Choosing an AI mode opens a separate audio review. Picking a mode or saving a key alone does not start audio."
+          ],
+          [
+            "Return to local captions",
+            "Choose *Stop AI audio*. Confirm audio is off, set *Standard* and check that Teams captions are visible and being saved. Any audio already sent stays subject to the selected provider’s terms and charges."
+          ]
+        ],
+        "tip": [
+          "Which one should I start with?",
+          "Try Standard first. If people’s names or important terms are often wrong, consider Enhanced for a permitted call. For a written note or imported transcript, you can skip Speech."
+        ],
+        "figure": {
+          "file": "t23-steps.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            221,
+            400
+          ],
+          "pointer": 317,
+          "caption": "The green status shows that cloud audio is off. Vocabulary and spending controls are optional."
+        }
+      }
+    ],
+    "context": "optional"
+  },
+  {
+    "id": "t24",
+    "title": "Post-meeting refinement",
+    "task": "Compare sources and save a revision",
+    "keywords": "compare sources AI wording review saved text correction refinement",
+    "related": [
+      "t14",
+      "t21",
+      "t25"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Compare what each source heard",
+        "intro": "Use *Speech* and *Compare sources* after trying AI transcription. It is especially useful for names, amounts, measurements and deadlines.",
+        "steps": [
+          [
+            "Find the moment",
+            "Use *Earlier* or *Later* to compare Teams and AI wording with the speaker and time. Enhanced can wait about a second for the matching caption. Check missing speaker names yourself."
+          ],
+          [
+            "Accept with care",
+            "Choose *Accept AI wording* only if the suggestion lines up with the original turn and is correct. *Reject* leaves that suggestion out. *Undo* reverses a reviewed choice when available."
+          ],
+          [
+            "Handle conflicts",
+            "If speech overlapped or the source changed, automatic acceptance can be unavailable. Open the transcript and use *Correct text*. Ask the speaker before treating an uncertain figure as settled."
+          ],
+          [
+            "Improve the next call",
+            "For a simple spelling change, you may be offered a way to add the term to a project. Check the project and spelling first. This does not grant permission for future audio."
+          ],
+          [
+            "Keep comparison evidence",
+            "Use *Export original sources* or *Export reviewed text* for readable JSON if needed. Protect those files. A private source comparison is separate from an ordinary meeting export or library backup."
+          ]
+        ],
+        "tip": [
+          "What a correction means",
+          "The reviewed wording can differ from the original Teams line. Read it in context before quoting anyone. Check any existing drafts again after changing a source."
+        ]
+      },
+      {
+        "id": "revision",
+        "title": "Review saved text after End",
+        "intro": "Use a small range around a doubtful statement. A comparison can save time when someone repeats a name or revises an amount.",
+        "steps": [
+          [
+            "Open the saved meeting",
+            "In *Ask Minutes*, enable *Review saved text*. Choose *Compare wording and terminology* or *Minutes, summary, decisions and actions*. Select 1 to 500 saved turns."
+          ],
+          [
+            "Compare the preview",
+            "Choose *Preview exact text*. Read current and original wording and any matching alternatives. Use *Compare sources* for the raw comparison. No new audio is required."
+          ],
+          [
+            "Choose whether to generate",
+            "Keep the review local or approve a separate OpenRouter request after checking exact text, recipient, model and cost. The model provider can also receive the words. Inspect citations before trusting a proposed change."
+          ],
+          [
+            "Keep or discard",
+            "Use *Save revision* to preserve a result separately or *Discard unsaved revision*. Choose *Accept correction* on a specific turn. Where possible, *Restore previous wording* reverses a correction. Review conflicts by hand."
+          ]
+        ],
+        "tip": [
+          "Keep a private copy",
+          "An ordinary library backup omits private assistance. Check the project inventory for saved reviews and keep all original source files."
+        ]
+      }
+    ],
+    "context": "optional"
+  }
+]

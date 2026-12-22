@@ -1,0 +1,384 @@
+[
+  {
+    "id": "t36",
+    "title": "Exporting and sharing",
+    "task": "Share an excerpt, file or handout",
+    "keywords": "exports sharing copy excerpt JSON Markdown text TXT HTML CSV export",
+    "related": [
+      "t17",
+      "t37",
+      "t38"
+    ],
+    "sections": [
+      {
+        "id": "excerpt",
+        "title": "Share only the chosen lines",
+        "intro": "When someone misses a venue change or a deadline, a short excerpt can give them what they need without sharing the whole discussion.",
+        "steps": [
+          [
+            "Pick the words",
+            "In Transcript, choose *Select*. Check the remarks to include. Look at the count and choose *Copy excerpt*. Minutes keeps the speaking order and marks gaps between selections."
+          ],
+          [
+            "Choose the details",
+            "Check the preview. Turn on *Speaker names* or *Elapsed times* only if needed. Times are unavailable for ordinary untimed text. Verify any corrections against the source."
+          ],
+          [
+            "Remove private details",
+            "Edit out private details. Check for names inside the remarks. Editing holds the name and time settings fixed. If a paste is too long, edit or reopen the preview and check it again."
+          ],
+          [
+            "Keep or share",
+            "Choose *Copy text* or *Save TXT*. Confirm the file arrived before closing. Paste the text into your own message and check the recipient. Minutes leaves the transcript unchanged."
+          ]
+        ],
+        "tip": [
+          "Moving an excerpt to a phone",
+          "This file is unencrypted. Transfer it privately. The web app takes up to 16,000 characters in a text note. Closing the dialog or requesting a vault lock clears the edits, even if the lock is canceled."
+        ],
+        "figure": {
+          "file": "t36-excerpt.png",
+          "width": 320,
+          "height": 640,
+          "crop": [
+            82,
+            479
+          ],
+          "pointer": 243,
+          "caption": "The gap between selected turns is marked. Times and speaker labels are off."
+        }
+      },
+      {
+        "id": "format",
+        "title": "Choose a shareable format",
+        "intro": "Start with the smallest thing your reader needs. Check names, quotes and private details in the final copy before you send anything.",
+        "steps": [
+          [
+            "A short update",
+            "Use the approved email or minutes preview and choose *Copy this text*. A client may only need the decision and next step. Paste it into your own message, read it there and check the recipients."
+          ],
+          [
+            "Readable text for another app",
+            "Open the record’s *Export* controls. Use *Markdown* for an editor that understands headings and lists. Use plain copied text for an app that only needs words. Review what is included."
+          ],
+          [
+            "One editable record",
+            "Use *JSON* to move supported fields between compatible Minutes tools. This file can contain much more text and detail than the short recap. Anyone who can read the file may see that information."
+          ],
+          [
+            "A visual handout",
+            "Use the illustrated report preview for selected slides and discussion. Inspect every image. Export HTML for a browser or print to PDF when the print dialog offers it. Check page breaks and masks."
+          ],
+          [
+            "Timed captions or a task list",
+            "Use *Export subtitles* for supported SRT or VTT imports. For follow-up work, use *Hand off tasks* to preview a checklist or CSV. Keep private notes out of shared spreadsheets."
+          ]
+        ],
+        "tip": [
+          "When your goal is recovery",
+          "Use an encrypted library or project backup for safekeeping. A readable export, a slide report or a copied email leaves out parts of your work."
+        ]
+      }
+    ],
+    "context": "notes"
+  },
+  {
+    "id": "t37",
+    "title": "Encrypted project backups",
+    "task": "Move one project with its evidence",
+    "keywords": "backup back up restore mnproject encrypted restore verify project file",
+    "related": [
+      "t29",
+      "t38",
+      "t39"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Move one complete project",
+        "intro": "For a new computer, an offline recovery test or an important milestone, keep the linked project in a single .mnproject file with its own passphrase.",
+        "steps": [
+          [
+            "Check what belongs",
+            "End the meeting and save pending edits. In the extension, open the project’s Overview and choose *Back up project*. Check the name, meetings, slides, reviews, actions and exclusions. Fix missing links first."
+          ],
+          [
+            "Save the file",
+            "Choose a separate passphrase of at least 12 characters. Store it away from the file. Confirm the inventory. Choose *Prepare encrypted file*, then *Save encrypted file*. Wait for the download."
+          ],
+          [
+            "Prove you can open it",
+            "Choose *Verify saved file* or *Verify backup*. Select the finished file. Enter its backup passphrase and choose *Verify file*. Read the counts. Make a new copy after changes."
+          ],
+          [
+            "Restore offline",
+            "Open a new vault in a compatible extension. Choose *Restore project*, select the file and enter its passphrase. Choose *Preview restore*. Check any conflicts. Confirm the destination, then inspect a quote, a slide and the task history."
+          ],
+          [
+            "Resolve a collision",
+            "Choose *Skip identical snapshot* if that copy already exists. For a conflict, choose a separate copy and check the new identity and counts. Preserve the previous file until you have reopened the new project."
+          ]
+        ],
+        "tip": [
+          "Only the project passphrase opens it",
+          "There is no reset. The vault recovery key cannot open this file. Earlier wording and original slide images may be present even when hidden in a report. Keep the backup private."
+        ],
+        "figure": {
+          "file": "t37-steps.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            83,
+            676
+          ],
+          "pointer": 154,
+          "caption": "A successful check names the project, shows the counts and confirms that nothing was imported."
+        }
+      }
+    ],
+    "context": "recovery"
+  },
+  {
+    "id": "t38",
+    "title": "Complete library backups",
+    "task": "Back up every note and transcript",
+    "keywords": "backup back up restore library encrypted mnlibrary verify recovery",
+    "related": [
+      "t05",
+      "t37",
+      "t39"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Protect a whole library",
+        "intro": "A library backup is a good way to keep the text from many notes and meetings at once. Make a separate project backup for the history and attachments behind a project.",
+        "steps": [
+          [
+            "Choose the scope",
+            "Open *Library* and expand *Backup & recovery*. Under *All notes and meetings*, choose *Encrypted backup*. It covers the full saved library even if you selected only one meeting."
+          ],
+          [
+            "Keep the right key",
+            "Wait for the download to finish. Store the .mnlibrary file privately. Keep the vault passphrase from the day of the backup or that vault’s recovery key in a separate safe place."
+          ],
+          [
+            "Check the file now",
+            "Choose *Restore backup*. Select the finished file and enter the original credential. Choose *Verify backup*. Read the preview. Close it here if you only want to check the file."
+          ],
+          [
+            "Restore when needed",
+            "Set up or unlock a compatible vault. Reopen the preview and check the items and counts. Confirm the import only once. If interrupted, read the number already restored before continuing."
+          ]
+        ],
+        "tip": [
+          "What needs a project backup",
+          "Library backups cover notes, transcripts and Briefs. For saved reviews, recaps, emails, slides and task history, link the meetings to a project and back up that project separately. Private settings stay in the original vault."
+        ],
+        "figure": {
+          "file": "t38-steps.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            121,
+            603
+          ],
+          "pointer": 275,
+          "caption": "Choose the top route for one project. The lower section covers text across your Library."
+        },
+        "example": {
+          "question": "Which file carries a project’s slides and task history together?",
+          "answers": [
+            [
+              ".mnlibrary",
+              "A library backup covers saved notes, transcripts and Briefs. Add a project backup to preserve the evidence."
+            ],
+            [
+              ".mnproject",
+              "Link the records first. Use the independent project passphrase and verify the saved file."
+            ]
+          ],
+          "correct": 1
+        }
+      }
+    ],
+    "context": "recovery"
+  },
+  {
+    "id": "t39",
+    "title": "Recovery and migration",
+    "task": "Restore a copy or move to a new device",
+    "keywords": "recover lost passphrase migration restore backup new computer native recovery retained originals",
+    "related": [
+      "t05",
+      "t37",
+      "t40"
+    ],
+    "sections": [
+      {
+        "id": "restore",
+        "title": "Choose the matching recovery tool",
+        "intro": "Keep the original profile, file and credentials intact. Try the restore in a separate, compatible vault before relying on the new copy.",
+        "steps": [
+          [
+            "Identify the file",
+            "A .mnproject file needs the separate project passphrase and the extension. A .mnlibrary or older .smlibrary file needs the original vault credential from the day of export. A .mnevidence file is for selected slides in the matching meeting."
+          ],
+          [
+            "Prepare a new device",
+            "Choose *I have a backup* during setup. Create the destination vault, save its new key and choose the right backup tool. Unlock the file with its original credential. Inspect counts and titles before confirming."
+          ],
+          [
+            "Check a retained copy",
+            "In Library open *Backup & recovery* → *Retained originals*. Pick the original and a meeting, then *Preview meeting copy*. Confirm the copies you want, reopen from Library and check edits. Keep the original file."
+          ],
+          [
+            "Preserve a failed attempt",
+            "A damaged file or wrong passphrase can block a preview. Keep both files if you have an older copy. Check free space, the correct reader and the number already restored before retrying. Never rename the file to force an import."
+          ]
+        ],
+        "tip": [
+          "Different vaults",
+          "Use the companion website for its own saved versions and editable reviews. A website restore cannot recreate an extension project. A recovery key alone cannot bring back a deleted vault."
+        ]
+      },
+      {
+        "id": "migration",
+        "title": "Move safely from an earlier format",
+        "intro": "An upgrade can keep old records while it verifies a new copy. Allow room for both.",
+        "steps": [
+          [
+            "Back up before upgrading",
+            "Preserve a compatible earlier build with its own separate profile. Verify encrypted library and project backups and keep any original files."
+          ],
+          [
+            "Unlock and check",
+            "After a format change, let the verified copy finish before capturing. Use *Resume verified copy* if interrupted. Reopen notes and check edits, project links and counts before cleanup."
+          ],
+          [
+            "Inspect old copies",
+            "Under *Local vault*, review any unencrypted setup originals. They stay readable until removed. Choose *Remove verified originals* only after comparing the encrypted copy and backing it up."
+          ],
+          [
+            "Retire only what you understand",
+            "A previous-format copy, a retained encrypted setup backup and an interrupted write are different. Review each warning. Leave unconfirmed recovery copies intact. Use *Remove previous-format copy* or *Retire setup backup* only when the verified originals and rollback plan are safe."
+          ]
+        ],
+        "tip": [
+          "If an older build changed a record",
+          "Keep each profile with the build that wrote it. Export from the older compatible copy and preview it in the new one. Never open upgraded data with older code."
+        ]
+      }
+    ],
+    "context": "recovery"
+  },
+  {
+    "id": "t40",
+    "title": "Companion website",
+    "task": "Read notes and back up the website vault",
+    "keywords": "website review app browser vault online native backup restore sync",
+    "related": [
+      "t38",
+      "t39",
+      "t41"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Back up the website vault",
+        "intro": "Use these steps in the companion website after setting up its vault. The extension has its own Library. The website cannot open an encrypted project file.",
+        "steps": [
+          [
+            "Open the right vault",
+            "Use *Open Minutes* from a locally hosted copy of this site. Return to the same browser, profile and site address. Unlock each website tab separately with the website passphrase or its recovery key. Open saved work through *Meetings*."
+          ],
+          [
+            "Choose a format",
+            "Open *Meetings*. Under *Backup format*, choose *Encrypted* for ordinary reviews. Use *Native encrypted library* to carry retained originals too. *Plain JSON* is readable without a key. Use it only when you intend to share all included material."
+          ],
+          [
+            "Keep both versions",
+            "Choose *Backup all* and wait for the download. The current tab and saved library can contain different edits. A tab-only copy can omit saved work from another tab. Keep the profile and the original file."
+          ],
+          [
+            "Preview first",
+            "Choose *Restore backup*, then *Backup file*. For encrypted files, use the vault passphrase or recovery key from export time. Choose *Unlock & preview*. Check names and counts. Close here to verify only."
+          ],
+          [
+            "Restore or keep an original",
+            "For ordinary files, choose *Restore to Meetings*. For native files, read the compatibility warning. Older apps may refuse this vault afterward. Choose *Save original in vault* and wait for confirmation."
+          ],
+          [
+            "Make editable copies",
+            "Saving a native original leaves your open meeting unchanged. Choose *Preview review records*, pick a version, check the entries and choose *Restore selected copies*. Reopen a copy in *Meetings*."
+          ],
+          [
+            "Recover an earlier save",
+            "Under *Restore source*, choose a saved native original, pre-vault copy or older version if available. Check dates and unfinished edits. Older copies can predate your latest changes."
+          ]
+        ],
+        "tip": [
+          "If the library is too large",
+          "The editable website library has a 32 MiB limit. Keep the complete original. If offered, select fewer meetings or export individual JSON files privately. A downloaded file can be larger than its editable contents."
+        ]
+      }
+    ],
+    "context": "web"
+  },
+  {
+    "id": "t41",
+    "title": "Mobile and tablet workflows",
+    "task": "Write on a phone or tablet",
+    "keywords": "mobile tablet phone web txt text note transfer",
+    "related": [
+      "t10",
+      "t36",
+      "t40"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Take a note on the web",
+        "intro": "The website has a separate vault and no automatic sync with the extension. These steps cover 3.0.1. Earlier versions may differ.",
+        "steps": [
+          [
+            "Start typing",
+            "Choose *Write a note* on your first visit. Leave the tab open. For a quick route next time, bookmark the site with */#write* after the domain and open it in a new tab."
+          ],
+          [
+            "Protect the first note",
+            "Choose *Set up to save*. Create a website vault and keep its recovery key. Choose *Confirm & write note*, then *Save note*. Wait for the saved message."
+          ],
+          [
+            "Find it again",
+            "Unlock the same browser. Choose *Recent notes* and search by title. Use *New note* for another entry. An empty title on the web uses the first line. *Meetings* also has the backup controls."
+          ],
+          [
+            "Open and find a line",
+            "Use *Open .txt* to open a text copy. Choose *Find*, enter a word and use the arrows for more matches. *Select in note* highlights the words for editing. Use *Keep a text file* to save a copy."
+          ],
+          [
+            "Move to another device",
+            "Transfer a checked text copy privately, then open it from the other device. The website accepts notes up to 16,000 characters. Verify the result before removing the original. Mobile writing and review are separate from live Teams capture in desktop Chrome."
+          ]
+        ],
+        "tip": [
+          "Keep the original",
+          "Text downloads are unencrypted. Use *Check saved file* before closing. Keep a website backup in addition to any text copies."
+        ],
+        "figure": {
+          "file": "t41-steps.png",
+          "width": 320,
+          "height": 749,
+          "crop": [
+            0,
+            749
+          ],
+          "pointer": 279,
+          "caption": "Find locates a word in a multilingual text file. Choose Select in note to edit the match."
+        }
+      }
+    ],
+    "context": "web"
+  }
+]

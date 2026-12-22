@@ -1,0 +1,380 @@
+/* One local preview. Large files use the same bounded list as short ones. */
+dialog.transcript-import {
+  width: min(34rem, calc(100% - 20px));
+  max-width: 100%;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  --ti-pad: clamp(12px, 4vw, 20px);
+}
+/* The footer gets its own row so it never covers the focused field. */
+dialog.transcript-import[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ti-footer {
+  display: grid;
+  gap: var(--space-s);
+  padding: var(--space-s) var(--ti-pad) var(--space-m);
+  border-top: var(--stroke-thin) solid var(--border-subtle);
+}
+.ti-footer p {
+  text-align: center;
+  font-weight: 600;
+}
+
+.ti-content,
+.ti-setup,
+#transcript-import-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-s);
+  min-width: 0;
+}
+.ti-content {
+  align-content: start;
+  gap: var(--space-m);
+  min-height: 0;
+  padding: var(--ti-pad);
+  overflow: auto;
+  scroll-padding: var(--space-m);
+}
+.ti-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.ti-content header p,
+.ti-content details p {
+  margin-top: var(--space-xs);
+}
+.ti-muted,
+.ti-content details,
+.ti-source bdi,
+.ti-byline span,
+.ti-actions span {
+  color: var(--muted);
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-200);
+}
+.ti-content summary {
+  color: var(--accent-text);
+  font-weight: 600;
+  min-height: var(--control-height);
+  padding-block: var(--space-s);
+  cursor: pointer;
+}
+.transcript-import p:empty {
+  display: none;
+}
+.ti-pair,
+.ti-actions,
+.ti-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s);
+}
+.ti-pair {
+  justify-content: space-between;
+  gap: var(--space-xxs) var(--space-s);
+}
+.ti-pair .text-button {
+  color: var(--accent-text);
+  font-size: var(--font-size-200);
+  padding: 0 var(--space-xs);
+}
+.ti-source {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr));
+  gap: var(--space-s);
+  padding: var(--space-m);
+  border: var(--stroke-thin) dashed var(--border-strong);
+  border-radius: var(--radius-xl);
+  background: var(--elevated);
+}
+.ti-source bdi {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+.ti-source.ti-selected {
+  display: flex;
+  gap: var(--space-s);
+  align-items: center;
+  flex-wrap: wrap;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.ti-selected bdi {
+  flex: 1;
+  min-width: min(6rem, 100%);
+  order: -1;
+  text-align: start;
+  font-weight: 600;
+}
+.ti-source .button {
+  padding-inline: var(--space-s-nudge);
+  font-size: var(--font-size-300);
+  gap: var(--space-xs);
+}
+.ti-source.ti-selected .button {
+  font-size: var(--font-size-200);
+}
+.ti-source .button,
+.ti-actions .button {
+  min-height: var(--control-height-large);
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ti-actions {
+  justify-content: flex-end;
+}
+.transcript-import .ti-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  min-height: var(--control-height);
+  cursor: pointer;
+  color: var(--fg);
+}
+.ti-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  flex: 0 0 auto;
+  padding: 0;
+  margin: 0;
+}
+.ti-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xs);
+  min-width: 0;
+}
+.ti-field span,
+.ti-pair > label:not(.ti-check) {
+  font-weight: 600;
+}
+.ti-field input,
+.ti-field select,
+.ti-field textarea {
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--control-height-large);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-300);
+}
+.ti-field textarea {
+  padding: var(--space-s);
+  height: min(26dvh, 10rem);
+  max-height: 50dvh;
+  white-space: pre-wrap;
+}
+.ti-names[open] {
+  padding: var(--space-xs) var(--space-m) var(--space-m);
+  border: var(--stroke-thin) solid var(--border-subtle);
+  background: var(--elevated);
+  border-radius: var(--radius-l);
+}
+.ti-names input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+.ti-names .ti-name-match {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xxs) var(--space-s);
+  padding: var(--space-s) var(--space-s) var(--space-xs);
+  border-inline-start: 3px solid var(--warning);
+  border-radius: var(--radius-m);
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+.ti-names .ti-name-match p {
+  flex: 1 1 13rem;
+  margin: 0;
+}
+.ti-name-match .text-button {
+  padding-inline: var(--space-xs);
+  color: inherit;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.ti-source-label {
+  min-width: 0;
+  color: var(--fg);
+  font-weight: 600;
+  white-space: pre-wrap;
+}
+.ti-pair .ti-source-label {
+  flex: 1 1 auto;
+}
+#transcript-import-other-count {
+  flex: none;
+}
+.ti-name-cues {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xxs);
+  padding: var(--space-xs);
+  background: var(--surface);
+  border: var(--stroke-thin) solid var(--border-subtle);
+  border-radius: var(--radius-l);
+}
+.ti-name-cue {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xs);
+  padding: var(--space-s);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--fg);
+  font-size: inherit;
+  line-height: inherit;
+}
+.ti-name-cue + .ti-name-cue {
+  border-top: var(--stroke-thin) solid var(--border-subtle);
+}
+.ti-name-cue .ti-pair {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+.ti-name-cue .ti-pair span:first-child {
+  font-weight: 600;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.ti-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-weight: 400;
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+}
+.ti-totals {
+  padding: var(--space-s) var(--space-m);
+  background: var(--accent-soft);
+  border-radius: var(--radius-l);
+  color: var(--accent-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ti-review ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ti-review li .text-button {
+  width: 100%;
+  text-align: start;
+  font-size: inherit;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ti-review .text-button {
+  min-height: var(--control-height-large);
+  font-variant-numeric: tabular-nums;
+}
+.ti-review .text-button:disabled {
+  color: var(--fg-disabled);
+}
+.ti-turns {
+  position: relative;
+  max-height: min(31dvh, 16rem);
+  margin: 0;
+  padding: 0 var(--space-m);
+  overflow: auto;
+  list-style: none;
+  border: var(--stroke-thin) solid var(--border-subtle);
+  border-radius: var(--radius-l);
+  background: var(--elevated);
+}
+.ti-turns:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.ti-turns li {
+  padding-block: var(--space-s);
+}
+.ti-turns .ti-selected-turn {
+  margin-inline: calc(-1 * var(--space-m));
+  padding-inline: var(--space-m);
+  background: var(--accent-soft);
+  outline: 2px solid var(--accent-text);
+  outline-offset: -2px;
+}
+.ti-selected-turn strong {
+  display: block;
+  margin-bottom: var(--space-xs);
+  color: var(--accent-text);
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-200);
+}
+.ti-selected-turn .ti-pair strong {
+  margin-bottom: 0;
+}
+.ti-turns li + li {
+  border-top: var(--stroke-thin) solid var(--border-subtle);
+}
+.ti-turns p {
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+}
+.ti-byline {
+  gap: var(--space-xxs) var(--space-s);
+  margin-bottom: var(--space-xxs);
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+.ti-byline bdi {
+  font-weight: 600;
+}
+#transcript-import-preview .ti-actions {
+  justify-content: space-between;
+}
+.ti-error {
+  padding: var(--space-s) var(--space-m);
+  border-inline-start: 3px solid var(--error);
+  border-radius: var(--radius-m);
+  color: var(--error);
+  background: var(--error-bg);
+}
+
+@media (max-width: 380px) {
+  .ti-footer .button {
+    flex: 1 1 auto;
+    padding-inline: var(--space-s);
+  }
+  .ti-field input[type="datetime-local"] {
+    font-size: var(--font-size-200);
+    padding-inline: var(--space-xs);
+  }
+}
+@media (max-height: 265px) {
+  dialog.transcript-import[open] {
+    display: block;
+    overflow: auto;
+  }
+  .ti-content {
+    overflow: visible;
+  }
+}
+@media (forced-colors: active) {
+  .ti-turns .ti-selected-turn,
+  .ti-turns:focus-visible {
+    outline-color: Highlight;
+  }
+}

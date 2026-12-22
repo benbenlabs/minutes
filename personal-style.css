@@ -1,0 +1,738 @@
+/* The example and editor share one dialog. Narrow panels switch views without
+   losing insertion points or forcing a long trip past the form. */
+#my-style-dialog {
+  width: min(862px, calc(100vw - 20px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+}
+#my-style-form {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  max-height: calc(100dvh - 20px);
+  padding: 0;
+  gap: 0;
+  min-width: 0;
+}
+.my-style-bar,
+.my-style-actions,
+#my-style-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.my-style-bar {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface);
+}
+.my-style-bar :is(h2, button),
+.my-style-example h3,
+#my-style-privacy,
+.my-style-actions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#my-style-title {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: -0.025em;
+  line-height: 24px;
+}
+#my-style-title::before {
+  color: var(--accent-text);
+  width: 20px;
+  height: 20px;
+}
+#my-style-dialog .text-button {
+  font-weight: 600;
+  min-height: 32px;
+}
+#my-style-body {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#my-style-body section {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 18px;
+  min-width: 0;
+}
+#my-style-body * {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#my-style-list-row {
+  flex-wrap: nowrap;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 12px;
+}
+#my-style-list {
+  flex: 1;
+}
+#my-style-list-row button {
+  flex-shrink: 0;
+}
+#my-style-starters {
+  display: grid;
+  gap: 6px;
+}
+.my-style-starter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 30px;
+}
+#my-style-starter-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+#my-style-dialog :is(#my-style-reset, #my-style-change) {
+  min-height: 30px;
+  color: var(--accent-text);
+}
+#my-style-change {
+  margin-inline-start: auto;
+}
+#my-style-change:not([hidden]) {
+  flex: none;
+}
+#my-style-outcome {
+  display: grid;
+  gap: 3px;
+  border-inline-start: 3px solid var(--brand-stroke);
+  padding: 9px 12px 11px;
+  background: var(--accent-soft);
+  border-radius: var(--radius-m);
+}
+#my-style-body #my-style-outcome-source {
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+#my-style-outcome-heading {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--fg);
+}
+#my-style-body #my-style-outcome-quote {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--fg);
+}
+#my-style-body #my-style-starter-hint {
+  color: var(--accent-text);
+}
+#my-style-body #my-style-starter-hint:empty {
+  margin-top: -6px;
+}
+.my-style-picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.my-style-picks button {
+  color: var(--fg);
+  background: var(--elevated);
+  border-radius: var(--radius-m);
+  border: 1px solid var(--border);
+  padding: 5px 3px;
+  min-height: 34px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  white-space: normal;
+  text-wrap: balance;
+}
+.my-style-picks button:hover:not(:disabled) {
+  border-color: var(--brand-stroke);
+  background: var(--surface-hover);
+}
+.my-style-picks button[aria-pressed="true"] {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-color: var(--brand-stroke);
+  box-shadow: inset 0 -2px var(--brand-stroke);
+}
+#my-style-try-meeting {
+  display: none;
+}
+#my-style-form :is(select, input[type="text"], textarea) {
+  width: 100%;
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  font: 400 14px/1.35 var(--font-family, "Segoe UI", sans-serif);
+  min-height: 36px;
+  padding: 7px 9px;
+}
+#my-style-form :is(input, textarea)::placeholder {
+  color: var(--subtle);
+}
+#my-style-form :is(input, textarea, select):hover {
+  border-color: var(--border-strong);
+}
+#my-style-form :is(select, input, textarea):focus-visible {
+  outline: 2px solid var(--brand-stroke);
+  outline-offset: 0;
+}
+#my-style-form textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+#my-style-fields,
+#my-style-fields details > div,
+.my-style-row {
+  display: grid;
+  gap: 12px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+#my-style-fields label:not(.check-label) {
+  display: grid;
+  gap: 5px;
+}
+#my-style-fields label,
+#my-style-fields summary {
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+#my-style-fields .check-label {
+  min-height: 26px;
+  cursor: pointer;
+}
+#my-style-body #my-style-order-hint {
+  margin-top: -5px;
+}
+#my-style-fields details {
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--elevated);
+}
+#my-style-fields details[open] {
+  border-color: var(--border);
+}
+#my-style-fields summary {
+  cursor: pointer;
+  padding: 11px 12px;
+  border-radius: 8px;
+}
+#my-style-fields summary:hover {
+  background: var(--surface-hover);
+}
+.my-style-heading {
+  display: inline-flex;
+  width: calc(100% - 1.4em);
+  vertical-align: middle;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 6px;
+}
+.my-style-heading span {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--subtle);
+}
+#my-style-fields details[open] > summary .my-style-heading {
+  color: var(--accent-text);
+}
+#my-style-fields details > div {
+  padding: 0 12px 12px;
+  gap: 8px;
+}
+#my-style-insert {
+  justify-self: start;
+  padding-inline: 4px;
+  color: var(--accent-text);
+  text-align: start;
+  white-space: normal;
+}
+#my-style-builder {
+  display: grid;
+  gap: 8px;
+}
+#my-style-builder-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.my-style-languages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 116px), 1fr));
+  align-items: end;
+  gap: 8px;
+}
+#my-style-builder .check-label {
+  font-weight: 500;
+  min-height: 32px;
+}
+.my-style-builder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.my-style-builder-actions button {
+  min-height: 34px;
+  padding-inline: 9px;
+  white-space: normal;
+}
+#my-style-body #my-style-builder-status {
+  color: var(--accent-text);
+}
+#my-style-body #my-style-builder-status[data-invalid] {
+  color: var(--error);
+}
+#my-style-builder-status:empty {
+  margin-top: -8px;
+}
+#my-style-form #my-style-instruction {
+  field-sizing: content;
+  min-height: 110px;
+  max-height: 270px;
+}
+#my-style-form #my-style-outline {
+  field-sizing: content;
+  min-height: 96px;
+  max-height: 240px;
+}
+#my-style-body p,
+.my-style-feedback p {
+  font-size: 13px;
+  line-height: 18px;
+  margin: 0;
+  color: var(--subtle);
+}
+#my-style-privacy {
+  align-items: flex-start;
+}
+#my-style-privacy::before {
+  margin-top: 2px;
+  flex: none;
+}
+#my-style-body #my-style-effect {
+  margin-inline-start: 28px;
+}
+.my-style-scope {
+  padding: 8px 10px;
+  border-radius: var(--radius-l);
+  background: var(--subtle-hover);
+}
+.my-style-scope:has(:checked) {
+  background: var(--accent-soft);
+}
+#my-style-remove {
+  color: var(--error);
+}
+.my-style-actions:not(:has(button:not([hidden]))) {
+  display: none;
+}
+.my-style-example {
+  background: var(--bg);
+  border-inline-start: 1px solid var(--border-subtle);
+}
+.my-style-example h3 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--fg);
+}
+#my-style-example-heading {
+  scroll-margin-top: 18px;
+}
+#my-style-variant-label {
+  color: var(--fg);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 18px;
+  gap: 5px;
+}
+#my-style-variant,
+#my-style-lead {
+  text-overflow: ellipsis;
+}
+#my-style-body[data-comparing] #my-style-compare {
+  margin-top: -6px;
+}
+#my-style-body[data-comparing] #my-style-compare label {
+  padding-inline: 5px;
+  flex: 1 1 auto;
+  text-align: center;
+}
+.my-style-preview-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.my-style-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 3px;
+  margin: 0;
+  gap: 2px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--subtle-hover);
+}
+.my-style-tabs label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 0 auto;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.my-style-tabs label:hover {
+  background: var(--surface-hover);
+}
+.my-style-tabs label:has(:checked) {
+  background: var(--surface);
+  color: var(--accent-text);
+  box-shadow: var(--shadow-2);
+}
+.my-style-tabs input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.my-style-tabs label:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+}
+#my-style-meeting-choice {
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  min-height: 32px;
+  cursor: pointer;
+}
+#my-style-meeting-choice:has(:checked) {
+  color: var(--accent-text);
+}
+#my-style-preview-status {
+  margin-top: -6px;
+}
+@media (forced-colors: active) {
+  #my-style-outcome {
+    border-inline-start-color: Highlight;
+  }
+  .my-style-picks button[aria-pressed="true"],
+  .my-style-tabs label:has(:checked) {
+    border: 1px solid Highlight;
+    text-decoration: underline;
+  }
+  .my-style-tabs label:has(:focus-visible) {
+    outline-color: Highlight;
+  }
+}
+.my-style-example pre {
+  margin: 0;
+  color: var(--fg);
+  font: inherit;
+  line-height: 1.48;
+  padding: 14px;
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  box-shadow: var(--shadow-2);
+}
+.my-style-feedback p:not(:empty) {
+  padding: 9px 16px;
+}
+#my-style-error:not(:empty) {
+  color: var(--error);
+  background: var(--error-bg);
+  outline-offset: -2px;
+}
+.my-style-footer {
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: none;
+}
+#my-style-save,
+#my-style-set-default {
+  margin-inline-start: auto;
+}
+.my-style-footer :is(#my-style-set-default, #my-style-use) {
+  min-height: 36px;
+  white-space: normal;
+}
+#my-style-see:has(+ #my-style-reload:not([hidden])),
+#my-style-form #my-style-see {
+  display: none;
+}
+#brief-template,
+#use-style-instruction {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+  min-height: 32px;
+  gap: 6px;
+}
+#my-style-form [hidden] {
+  display: none !important;
+}
+@media (min-width: 396px) {
+  .my-style-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+@media (min-width: 740px) {
+  #my-style-body section {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+@media (max-width: 739px) {
+  #my-style-dialog {
+    width: min(516px, calc(100vw - 16px));
+  }
+  #my-style-form {
+    max-height: calc(100dvh - 16px);
+  }
+  #my-style-body {
+    display: block;
+  }
+  #my-style-body section {
+    padding: 14px;
+  }
+  #my-style-body:not([data-example]) #my-style-try-meeting {
+    display: flex;
+    min-height: 36px;
+    gap: 6px;
+    white-space: normal;
+    color: var(--accent-text);
+  }
+  #my-style-body #my-style-try-meeting::before {
+    flex: none;
+  }
+  /* Keep the format and default controls available in both views. */
+  #my-style-body[data-example] .my-style-edit {
+    background: var(--bg);
+    padding-bottom: 0;
+  }
+  #my-style-body[data-example] .my-style-edit > :not(#my-style-fields),
+  #my-style-body[data-example][data-comparing] .my-style-edit,
+  #my-style-body[data-example]
+    #my-style-fields
+    > :not(.my-style-row, .my-style-scope, legend),
+  #my-style-body:not([data-example]) .my-style-example {
+    display: none;
+  }
+  #my-style-body .my-style-example {
+    border-inline-start: 0;
+  }
+  #my-style-form #my-style-see:not(:has(+ #my-style-reload:not([hidden]))) {
+    display: flex;
+  }
+  .my-style-bar {
+    padding: 8px 14px;
+  }
+  .my-style-footer:has(#my-style-use:not([hidden])) {
+    gap: 6px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+  .my-style-footer:has(#my-style-use:not([hidden])) button {
+    min-width: 0;
+    margin: 0;
+    padding-inline: 5px;
+    font-size: 14px;
+    line-height: 18px;
+  }
+}
+@media (max-width: 395px) {
+  .my-style-footer:has(#my-style-use:not([hidden])) #my-style-see::before {
+    display: none;
+  }
+  #my-style-body .my-style-preview-bar {
+    gap: 4px;
+  }
+  #my-style-body .my-style-preview-bar label {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 395px) and (max-height: 760px) {
+  #my-style-body section {
+    padding: 10px 12px;
+  }
+  #my-style-fields,
+  .my-style-row {
+    gap: 8px;
+  }
+  #my-style-body #my-style-order-hint {
+    margin-top: -2px;
+  }
+  #my-style-fields summary {
+    padding: 9px 10px;
+  }
+}
+@media (max-height: 420px) {
+  #my-style-dialog {
+    overflow: auto;
+  }
+  #my-style-form {
+    min-height: 296px;
+  }
+}
+
+#meeting-review .mr-next-style {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xs);
+  min-width: 0;
+  flex: 1 1 100%;
+}
+#meeting-review .mr-format-group {
+  min-width: 0;
+  display: grid;
+  gap: var(--space-xs);
+  grid-template-columns: minmax(0, 1fr);
+}
+#meeting-review .mr-format-group > .mr-minor {
+  margin: 0;
+}
+#meeting-review .mr-next-style .mr-field {
+  flex: 1 1 148px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-s);
+  font-size: 13px;
+}
+#meeting-review .mr-next-style .mr-field select {
+  flex: 1 1 120px;
+  width: auto;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+#meeting-review .mr-next-style .mr-field > span {
+  min-inline-size: 3rem;
+}
+#meeting-review .mr-format-group .mr-link {
+  min-height: 36px;
+  padding-inline: var(--space-s);
+}
+#meeting-review .mr-format-build .mr-field {
+  flex: 1 1 172px;
+}
+#meeting-review .mr-format-build .button {
+  flex: 1 1 auto;
+  min-height: 36px;
+}
+@container review (min-width: 670px) {
+  #meeting-review .mr-next-style {
+    grid-template-columns: minmax(21rem, 48%) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-s) var(--space-m);
+  }
+}
+
+#meeting-review .mr-format-dialog[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(96px, 1fr) auto auto;
+  width: min(640px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: var(--space-m);
+  gap: var(--space-m);
+  overflow: auto;
+}
+#meeting-review .mr-format-text {
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-m);
+  background: var(--track);
+  border-radius: var(--radius-xl);
+}
+#meeting-review .mr-format-text:focus-visible {
+  outline: var(--stroke-thick) solid var(--focus);
+  outline-offset: var(--space-xxs);
+}
+#meeting-review .mr-format-text h4 {
+  margin: 0 0 var(--space-s);
+}
+#meeting-review .mr-format-text pre {
+  font-family: var(--font-body);
+  font-size: var(--font-size-300);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#meeting-review .mr-format-text pre + h4 {
+  margin-top: var(--space-l);
+}
+#meeting-review .mr-format-dialog .mr-line {
+  justify-content: flex-end;
+}
+
+/* Recap headings are a local formatting choice. Positions are native lists
+   and can be changed without dragging or using a mouse. */
+#my-style-section-list {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.my-style-section {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+}
+.my-style-section label {
+  grid-column: 1/-1;
+}
+#my-style-section-list select {
+  padding-inline: 9px 2px;
+  min-width: 0;
+}
+#my-style-section-list input {
+  min-width: 0;
+}
+#my-style-position-status:empty {
+  display: none;
+}
+#my-style-order-tools {
+  display: flex;
+  gap: 4px 8px;
+  flex-wrap: wrap;
+}
+#my-style-order-tools .text-button {
+  font-size: 13px;
+  min-height: 34px;
+  padding-inline: 4px;
+}

@@ -1,0 +1,356 @@
+[
+  {
+    "id": "t16",
+    "title": "Slide and presentation capture",
+    "task": "Save, check and share slides",
+    "keywords": "slide capture screenshot sharing automatic presentation crop mask restore evidence mnevidence",
+    "related": [
+      "t17",
+      "t21",
+      "t37"
+    ],
+    "sections": [
+      {
+        "id": "source",
+        "title": "Choose what to capture",
+        "intro": "Use a slide when the picture carries information the words leave out. You need permission to preview the source and save images. Try it first with a made-up presentation.",
+        "steps": [
+          [
+            "Open Slides",
+            "During an active Teams web capture, keep Minutes open. Choose *Slides*, then *Choose source*. Turn off notifications. Check what the people on the call agreed to."
+          ],
+          [
+            "Presentation area",
+            "Use this to keep a slide or part of a demo. The preview starts on the meeting tab. Adjust the box around just what you need."
+          ],
+          [
+            "Visible Teams tab",
+            "This includes the whole visible page. Choose it only if chat, controls and people can be included. Anything that appears next may also be visible."
+          ],
+          [
+            "Window or screen",
+            "Choose a specific window in Chrome when the demo is outside Teams. Inspect it again in Minutes. A display share normally ends after one save. Keeping it on takes a separate choice."
+          ]
+        ],
+        "tip": [
+          "Keep a small area in view",
+          "Select the presentation area for most slides. If a crop would still include a private message or face, wait. Minutes cannot tell which content you have permission to keep."
+        ],
+        "figure": {
+          "file": "t16-source.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            0,
+            559
+          ],
+          "pointer": 502,
+          "caption": "Start on the Slides tab. Choosing a source and saving an image are separate steps."
+        }
+      },
+      {
+        "id": "save",
+        "title": "Save the right slides",
+        "intro": "Save important slides manually and check each copy. Automatic capture looks for stable slides. It can skip a check while captions are saving. Neither mode records a movie.",
+        "steps": [
+          [
+            "Approve the area",
+            "Choose *Preview source*. Inspect the edges. Drag a box or enter pixels, at least 32 by 32. Select *Use this area* or *Use visible tab*."
+          ],
+          [
+            "Save one picture",
+            "Choose *Save slide* when the image settles. Wait for the saved message. Use *Undo save* if you chose the wrong frame."
+          ],
+          [
+            "Follow a slide deck",
+            "Check *Save new slides automatically* and choose *Start monitoring*. Minutes checks every few seconds. Save small or brief changes manually."
+          ],
+          [
+            "Pause, stop or check",
+            "*Pause slides* pauses monitoring. *Stop sharing* ends access. If the layout changes, use *Check crop*. Choose *Adjust from guide* or draw a new box. Check the preview before approving."
+          ]
+        ],
+        "tip": [
+          "Watch the presenter, too",
+          "When a presenter changes, check the source even if you see no warning. Stop sharing if the panel slows down or storage is low. Closing the panel or pausing the meeting ends approval."
+        ],
+        "figure": {
+          "file": "t16-save.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            52,
+            730
+          ],
+          "pointer": 293,
+          "caption": "The dashed guide leaves participants outside the slide. Approve a new box after checking the edges."
+        }
+      },
+      {
+        "id": "share",
+        "title": "Find and share a slide",
+        "intro": "A useful slide tells the reader when it appeared, who was speaking and why it mattered. Keep the original private until you have checked the outgoing copy.",
+        "steps": [
+          [
+            "Find the moment",
+            "Search in *Slides* by title, note, time, speaker or the linked words. A time-only result has no linked remark. Open the preview to check what was saved."
+          ],
+          [
+            "Fix the link",
+            "Choose *Edit slide & link*. Give the picture a useful title. Check nearby remarks under Discussion and choose the one that explains it. Include the slide in the Brief if useful. Save your changes."
+          ],
+          [
+            "Draft a revision",
+            "Choose one to four slides, then *Prepare selected copies*. In *Illustrated minutes revision*, insert a local outline and write what each picture shows. *Save revision* keeps text and references. Temporary masks stay with the outgoing copies."
+          ],
+          [
+            "Prepare a safe copy",
+            "Expand *Crop or mask a rectangle*. Keep area trims the edges. Mask area paints over private details in solid black. Check the surrounding text as well. Reopening the gallery starts with unmasked originals."
+          ],
+          [
+            "Check the output",
+            "Approve the exact copies. In *Export or restore*, preview an approved PNG or illustrated HTML. Choose Illustrated Brief to leave out the revision. Original image includes every unmasked detail."
+          ],
+          [
+            "Keep the originals",
+            "Use a separate encrypted slide backup (.mnevidence) with its own passphrase for selected originals. Restore into the matching meeting. Use an encrypted project file to preserve the meeting and linked evidence together."
+          ]
+        ],
+        "tip": [
+          "Optional image analysis",
+          "OpenRouter can receive prepared copies and listed text if you approve an external request. You can prepare an illustrated file locally."
+        ],
+        "example": {
+          "question": "You masked a name in a handout. Which file can still contain it?",
+          "answers": [
+            [
+              "The encrypted project backup",
+              "Project backups can include every original pixel. Keep the backup private and inspect each outgoing copy."
+            ],
+            [
+              "No file",
+              "Masks affect prepared copies only. Review all originals, text and links separately."
+            ]
+          ],
+          "correct": 0
+        }
+      }
+    ],
+    "context": "live"
+  },
+  {
+    "id": "t17",
+    "title": "Video and subtitle tools",
+    "task": "Check captions and trim a silent clip",
+    "keywords": "video subtitle clip trim export caption SRT WebVTT time marks",
+    "related": [
+      "t11",
+      "t16",
+      "t36"
+    ],
+    "sections": [
+      {
+        "id": "subtitles",
+        "title": "Check and export subtitles",
+        "intro": "A cue is a piece of text with a start and end time. Use this feature for a saved transcript imported from one SRT or WebVTT file. It needs the original cue timing.",
+        "steps": [
+          [
+            "Open the saved import",
+            "Choose *Export*, then *Export subtitles*. You need a timed import with up to 10,000 cues. Live captions and ordinary pasted notes do not have the same timing."
+          ],
+          [
+            "Choose the format",
+            "Use *WebVTT* for many web players or *SRT* when a video editor requests it. Add speaker names if needed. Turning the option off cannot remove names already written into the text."
+          ],
+          [
+            "Check the scope",
+            "The file uses the whole saved transcript with saved corrections. Filters, highlighted text and glossary rules do not limit it. Times and overlaps are kept. Original styling and positions are left out."
+          ],
+          [
+            "Change this copy",
+            "Use *Find* and *Replace with* for a spelling change. Matching is case sensitive, even inside words. Inspect each change. Complete the replacement or choose *Clear*. This edit leaves the meeting untouched."
+          ],
+          [
+            "Check the file preview",
+            "Step through ten cues at a time. Confirm timing, speaker names and the text. Choose *Check with video* to compare with a local file, or download and open the result in the target player."
+          ]
+        ],
+        "tip": [
+          "Before distributing a subtitle file",
+          "The downloaded file is readable text. Anyone with it can read every included cue. Closing the dialog clears temporary changes. To keep a correction in Minutes, edit the saved transcript separately."
+        ]
+      },
+      {
+        "id": "video",
+        "title": "Find a scene by its words",
+        "intro": "Use a local video you have permission to open. A timed subtitle can take you straight to a quote or an instruction in a training video.",
+        "steps": [
+          [
+            "Choose the matching file",
+            "From Export subtitles, select *Check with video* and *Choose video*. Use an MP4 or WebM your browser can play, up to 2 GiB, 4K and six hours."
+          ],
+          [
+            "Go to the words",
+            "Use *Find words*. Press Enter for the next match or Shift+Enter for the previous one. You can also jump to a cue number or move the playback slider."
+          ],
+          [
+            "Check the timing",
+            "Compare the action on screen with the words. If the subtitles run beyond the video, check that you chose the same recording and edit."
+          ],
+          [
+            "Listen briefly if permitted",
+            "Playback starts muted. With playback running and no capture active, hold *Hold to listen* for up to eight seconds. Release it to mute. This controls playback of the original only."
+          ]
+        ],
+        "tip": [
+          "A local comparison",
+          "The video stays on your device. Close the viewer with *Done*. The meeting keeps no video copy, so select the original again for a future check. Browser support varies."
+        ],
+        "figure": {
+          "file": "t17-video.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            12,
+            720
+          ],
+          "pointer": 641,
+          "caption": "The question ‘Is it level?’ leads to the art fair setup. The warning asks you to check the video length."
+        }
+      },
+      {
+        "id": "marks",
+        "title": "Return to a tricky step",
+        "intro": "A time mark is a temporary shortcut to a point in your local video. Use a few marks to compare a demonstration, rehearsal or explanation.",
+        "steps": [
+          [
+            "Find the moment",
+            "Open a matching local video. Use the slider, a cue number or *Find words* to reach the part you need."
+          ],
+          [
+            "Mark the time",
+            "Expand *Time marks*. Choose *Mark this time*. Add a label such as *Check the level*. Mark another step in the same file. You can keep up to 32 marks."
+          ],
+          [
+            "Go back",
+            "Choose the time beside a label to return to that point. The video is paused and muted. Choose *Play* to watch again. *Remove* takes one mark off your list."
+          ],
+          [
+            "Keep useful labels",
+            "Choose *Select text*, then copy the list into a private note and save it. *Keep marks* cancels a close or change of video so you can finish copying first."
+          ]
+        ],
+        "tip": [
+          "Temporary by design",
+          "Closing the viewer, switching files or requesting a vault lock clears the marks, even if the lock is canceled. The video stays unchanged. Copied lists contain only words and times."
+        ],
+        "figure": {
+          "file": "t17-marks.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            265,
+            534
+          ],
+          "pointer": 630,
+          "caption": "Choose a time to return to it. To keep a list, select the text and copy it before closing."
+        }
+      },
+      {
+        "id": "clip",
+        "title": "Make a silent video clip",
+        "intro": "Share a short demonstration without the original audio. Use an existing local video. You can make a clip with or without a subtitle file.",
+        "steps": [
+          [
+            "Start with the right tool",
+            "Use *Make a silent clip* in the video viewer. For video alone, search for *Trim a video* with Ctrl+K. Choose a local file."
+          ],
+          [
+            "Set the range",
+            "Move to the start and end or enter seconds. Choose one second to two minutes. When subtitles are available, check the first and last cue against your cut."
+          ],
+          [
+            "Choose the words",
+            "*Show captions in the video* makes the words visible in the picture. For a separate file, review *Matching subtitles*. Only complete cues fit. Times start at the cut."
+          ],
+          [
+            "Review before download",
+            "Choose *Make review copy* and play it through. Check private details, edges and names. Use *Edit range* to adjust it. Confirm your checks before saving the silent WebM or the separate SRT."
+          ]
+        ],
+        "tip": [
+          "What a recipient can see",
+          "Clips are unencrypted. Words drawn into a video cannot be turned off. Look for faces and messages even in the first and last frames. Shorten the clip if encoding or file size prevents saving."
+        ],
+        "figure": {
+          "file": "t17-clip.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            137,
+            566
+          ],
+          "pointer": 545,
+          "caption": "Review the generated video itself. The download stays unavailable until you check the pictures."
+        }
+      }
+    ],
+    "context": "notes"
+  },
+  {
+    "id": "t18",
+    "title": "Local meeting assistance",
+    "task": "Catch up and watch for a phrase",
+    "keywords": "assistant ask minutes live decision phrases watch words summary language",
+    "related": [
+      "t15",
+      "t24",
+      "t25"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Catch up without interrupting",
+        "intro": "The local Assistant helps you return after a distraction. It shows possible decisions, follow-ups and quotes to check. It does not require an AI key.",
+        "steps": [
+          [
+            "Open Assistant",
+            "Enable *Live assistance for this meeting*. Try *Catch me up*, then a question about decisions or next steps. Check the time span of the latest 120 turns."
+          ],
+          [
+            "Check the evidence",
+            "Use *Check transcript* or a speaker and time. Read what followed. A proposal, joke or later correction can change the meaning."
+          ],
+          [
+            "Find more",
+            "Search the full transcript for an older point. *Earlier* and *Newer* show up to 120 turns at a time. *Latest* returns to the current window. *Decision phrases* adds a language alongside English."
+          ],
+          [
+            "Watch a phrase",
+            "Under *Watch words*, add up to three names or phrases in any language. It shows the latest matches in the recent 120 turns while open."
+          ],
+          [
+            "Turn off assistance",
+            "Clear *Live assistance for this meeting* to stop local suggestions. Capture continues. Closing the dialog pauses updates. Ending the call clears the live view."
+          ]
+        ],
+        "tip": [
+          "A useful distinction",
+          "Watch words help you spot text that appears. A dictionary can help with how terms are written. Neither setting translates a call. An optional AI request has its own approval step."
+        ],
+        "figure": {
+          "file": "t18-steps.png",
+          "width": 360,
+          "height": 840,
+          "crop": [
+            72,
+            681
+          ],
+          "pointer": 440,
+          "caption": "A possible decision in Arabic is shown separately from the latest speaker’s remark."
+        }
+      }
+    ],
+    "context": "live"
+  }
+]

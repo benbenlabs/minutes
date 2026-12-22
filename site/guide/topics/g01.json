@@ -1,0 +1,365 @@
+[
+  {
+    "id": "t01",
+    "title": "Welcome to Minutes",
+    "task": "Start with a fictional workshop",
+    "keywords": "sample trial new beginner overview what is Minutes",
+    "related": [
+      "t02",
+      "t03",
+      "t06"
+    ],
+    "sections": [
+      {
+        "id": "sample",
+        "title": "Try a sample before setup",
+        "intro": "You can see how Minutes works in a minute or two. The sample uses a fictional conversation. It needs no microphone, meeting, account or payment.",
+        "steps": [
+          [
+            "Open Try a sample",
+            "Choose this on the welcome screen. After setup, it is also on Home. Select a sample from the list to see different kinds of conversations."
+          ],
+          [
+            "Decide what matters",
+            "Choose the quotes you want and select *Quick recap*. Try leaving a point out. You can see which words go into the draft."
+          ],
+          [
+            "Trace a statement",
+            "Select a speaker and time to check the original wording. Use *Edit quotes* to change the points you selected."
+          ],
+          [
+            "Try another format",
+            "Switch between minutes and an email. Change the style to see a different structure. Use *Back to setup* when you are ready."
+          ]
+        ],
+        "tip": [
+          "Why start here",
+          "Nothing in the sample is recorded, saved or sent. A real review gives you editing, approval and export controls. A sample is a good place to see why choosing the right quotes matters."
+        ],
+        "figure": {
+          "file": "t01-sample.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            101,
+            636
+          ],
+          "pointer": 388,
+          "caption": "Here, Mina’s decision and Alex’s question are included. Sam’s offer will stay out."
+        }
+      },
+      {
+        "id": "home",
+        "title": "Find your way around",
+        "intro": "Home helps you start something. Library brings saved work back. A call has a different row of tools so you can follow it while you write.",
+        "steps": [
+          [
+            "Home",
+            "Choose *New note* for a blank page or your usual outline. Choose *Start from an outline* for a different starting point just this time."
+          ],
+          [
+            "Library and Notes",
+            "Open *Library* to find a note or review a transcript. *Notes* is where you write. During a meeting, the *Brief* keeps notes and highlights near the transcript."
+          ],
+          [
+            "Projects and actions",
+            "Group related work in *Projects*. Use *All actions* to see commitments across projects. One note can stand alone."
+          ],
+          [
+            "Find a tool",
+            "Use the magnifier or press *Ctrl+K* inside Minutes. Search for a feature such as slides or backups. The gear opens Settings."
+          ]
+        ],
+        "tip": [
+          "Try it with an everyday project",
+          "Plan a neighborhood event. Write ideas in a note today, link the planning call later and track who will bring supplies. You can do all three without an AI connection."
+        ],
+        "figure": {
+          "file": "t01-home.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            0,
+            744
+          ],
+          "pointer": 294,
+          "caption": "The starting screen away from a meeting. Recent items appear after you save work."
+        }
+      }
+    ],
+    "context": "start"
+  },
+  {
+    "id": "t02",
+    "title": "Installation",
+    "task": "Load Minutes in Chrome",
+    "keywords": "install requirements unpacked pin download update",
+    "related": [
+      "t01",
+      "t03",
+      "t48"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Use a separate Chrome profile",
+        "intro": "Use the 3.0.1 preview with fictional content in a fresh profile. Leave your regular installation in place. Live meetings and provider connections are unverified.",
+        "steps": [
+          [
+            "Create a test profile",
+            "Open the Chrome profile menu. Add a new profile, continue without signing in and keep sync off. Give it a name you will recognize, such as Minutes practice. You need Chrome 116 or newer."
+          ],
+          [
+            "Find the folder",
+            "Build from the 3.0.1 source using *docs/INSTALL.md*. Extract the ZIP from *dist/* to a new folder. Find the folder containing *manifest.json* at its top level. Keep the folder in a stable location."
+          ],
+          [
+            "Load Minutes",
+            "In your new profile, type *chrome://extensions* in the address bar. Turn on *Developer mode*. Choose *Load unpacked* and select the folder containing that manifest."
+          ],
+          [
+            "Check the version",
+            "Look for *Minutes* and the version shown at the top of this article. Pin it from the Extensions menu. Click its toolbar icon to begin. An older version can mean you chose a different folder or profile."
+          ],
+          [
+            "Pick a first task",
+            "Try the sample before setup. Create a vault to save notes and imports. The companion website is a separate app with its own storage."
+          ]
+        ],
+        "tip": [
+          "Return to your regular copy",
+          "Close the practice profile. Your original installation remains in its own profile. Keep the practice profile and the files you need. Opening newer vault data in an older build can make it unreadable."
+        ]
+      }
+    ],
+    "context": "start"
+  },
+  {
+    "id": "t03",
+    "title": "First-time setup",
+    "task": "Choose how you want to work",
+    "keywords": "settings start welcome onboarding defaults",
+    "related": [
+      "t04",
+      "t10",
+      "t33"
+    ],
+    "sections": [
+      {
+        "id": "start",
+        "title": "Pick a first task",
+        "intro": "You can try Minutes without signing in. Decide whether you want to explore a sample or start saving work in this Chrome profile.",
+        "steps": [
+          [
+            "Open the extension",
+            "Select the Minutes toolbar icon. At *Free locally · AI & privacy*, read what stays on the device and what an optional provider could receive. Keep providers disconnected to start."
+          ],
+          [
+            "Explore before setup",
+            "Choose *Try a sample* for a fictional conversation. Select a few quotes, open *Quick recap* and follow a citation. Return to setup when ready."
+          ],
+          [
+            "Save your work privately",
+            "Create a vault and keep its recovery key. If you have a backup, choose *I have a backup* first. The file keeps its old credential even when you create a new vault."
+          ],
+          [
+            "Choose your starting point",
+            "On Home, try *New note* for a lesson plan or *Import transcript* for a text file. Only Teams in a supported Chrome tab has live capture controls. Meet and Zoom are import only."
+          ],
+          [
+            "Set your preferences",
+            "Open the gear. Choose *System* for appearance, *General notes* as your format and a blank page for new notes. Start with *Ask me before each capture* and keep optional services off."
+          ]
+        ],
+        "tip": [
+          "Already set up?",
+          "Check you are in the intended Chrome profile. If another panel completed setup, use *I finished setup in another panel*. Restarting unfinished setup invalidates that unfinished recovery key."
+        ]
+      }
+    ],
+    "context": "start"
+  },
+  {
+    "id": "t04",
+    "title": "Creating and unlocking a vault",
+    "task": "Set up, lock or reopen your vault",
+    "keywords": "login password passphrase create account encryption locked",
+    "related": [
+      "t05",
+      "t38",
+      "t39"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Create a private vault",
+        "intro": "The vault is the encrypted home for saved work in this Chrome profile. You choose the passphrase. There is no Minutes account to sign in to.",
+        "steps": [
+          [
+            "Check your starting point",
+            "For a clean start, use *Set up your vault*. If you have a file from another device, open *I have a backup* first."
+          ],
+          [
+            "Choose a passphrase",
+            "Use a unique phrase of at least 12 characters. Spaces count. Confirm it carefully. *Show passphrase* makes typos easier to spot when you have privacy."
+          ],
+          [
+            "Continue to the key",
+            "Choose *Continue to recovery key*. Stay on this page until you have kept a private copy and finished the next step."
+          ],
+          [
+            "Know what gets saved",
+            "The extension saves records in this profile. An exported file goes to the destination you choose. The separate website has its own vault."
+          ],
+          [
+            "Finish and return",
+            "Save and check the key outside Chrome, confirm and choose *Encrypt my meetings*. Open Minutes. After a restart or reload choose *Unlock vault* and use this vault’s passphrase. Check whether a paused capture still needs to resume."
+          ]
+        ],
+        "tip": [
+          "Existing users",
+          "Leave the vault in your regular profile alone. This review is for fictional practice data. Keep old backups until you have verified any recovered copy in a separate profile."
+        ],
+        "figure": {
+          "file": "t04-steps.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            4,
+            760
+          ],
+          "pointer": 656,
+          "caption": "Free locally · AI & privacy explains the cost and data choices before setup."
+        }
+      },
+      {
+        "id": "lock",
+        "title": "Lock or change the passphrase",
+        "intro": "Use *Settings* → *Local vault* before you step away from a shared computer.",
+        "steps": [
+          [
+            "Keep work open until saved",
+            "Save every editor. Stop sharing slides and audio. Choose *Pause and lock*. If an open panel reports unfinished work, save or recover it before *Retry lock*."
+          ],
+          [
+            "Change a known passphrase",
+            "Choose *Pause & change passphrase*. Enter the current and new phrases, confirm and choose *Save new passphrase*. Keep both if saving is interrupted. Check the new one before retiring the old one."
+          ],
+          [
+            "Return to held edits",
+            "If a panel holds unsaved work, leave it open. Unlock in a new tab and choose *Return to unsaved work*. Restore a held snapshot as a separate copy only if the original is unavailable. Review and save your edits again."
+          ]
+        ],
+        "tip": [
+          "Keep earlier credentials",
+          "A passphrase change keeps the recovery key and meetings. It leaves the credential required for each older backup unchanged."
+        ]
+      }
+    ],
+    "context": "vault"
+  },
+  {
+    "id": "t05",
+    "title": "Recovery keys",
+    "task": "Save a key or reset a passphrase",
+    "keywords": "forgot lost password unlock key file",
+    "related": [
+      "t04",
+      "t37",
+      "t39"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Keep a way back in",
+        "intro": "A recovery key lets you change a forgotten passphrase while the original vault still exists. A backup is what restores records if the profile is lost.",
+        "steps": [
+          [
+            "Keep the key private",
+            "Choose *Copy key* for your password manager or *Save key file*. The file is readable. Keep it separate from backups and away from shared folders."
+          ],
+          [
+            "Check the copy",
+            "Use *Check your saved key* for the file. For paper, open *Print or check a paper copy*. Print privately. Type the full key in the box to check the paper copy locally."
+          ],
+          [
+            "Finish setup",
+            "Confirm you saved the key outside Chrome. Select *Encrypt my meetings*. When the vault is ready, select *Open Minutes*."
+          ],
+          [
+            "Unlock later",
+            "After Chrome restarts, select *Unlock vault*. If you forget the phrase, choose *Forgot passphrase?* and supply the key in the original profile."
+          ],
+          [
+            "Reset a forgotten passphrase",
+            "On the original unlock screen choose *Forgot passphrase?* Select the saved key file or paste the exact key. Preserve case and punctuation. Confirm a new passphrase, choose *Recover vault* and check the meetings."
+          ]
+        ],
+        "tip": [
+          "Keep two different things",
+          "The key file contains no notes. Save an encrypted backup as well. If you lose both your passphrase and recovery key, the original vault cannot be unlocked. Never send either one to support."
+        ],
+        "example": {
+          "question": "A laptop is gone. You still have the recovery key. What else do you need for a library restore?",
+          "answers": [
+            [
+              "An encrypted library file",
+              "The key can unlock a matching backup. Check the export date and use the vault credential from that time."
+            ],
+            [
+              "A new account",
+              "There is no account copy. Look for a saved library file, a project file with its own passphrase or your original transcripts."
+            ]
+          ],
+          "correct": 0
+        }
+      }
+    ],
+    "context": "vault"
+  },
+  {
+    "id": "t06",
+    "title": "Your first meeting",
+    "task": "Rehearse a meeting from start to finish",
+    "keywords": "checklist practice prepare beginner sample",
+    "related": [
+      "t07",
+      "t11",
+      "t25"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "First meeting checklist",
+        "intro": "Walk through a fictional planning meeting with the sample or interactive demo. Live calls are unverified in this preview. These are the checks to make before depending on a real capture.",
+        "steps": [
+          [
+            "Before you begin",
+            "Try the sample. Set up a private vault and check a copy of its recovery key. Decide whether a written note, an imported transcript or live Teams captions best fits the situation."
+          ],
+          [
+            "Choose what to capture",
+            "Get permission for the specific activity. For a first call, start with *Standard*. Check the meeting title and language. Leave optional cloud services and slide capture off unless needed and authorized."
+          ],
+          [
+            "During the conversation",
+            "Look for *Capturing* and a recent saved time. Bookmark one useful sentence. Flag a promise. Add a thought in your own words. If something private comes up, pause and check the status of every source."
+          ],
+          [
+            "Before you close",
+            "Choose *End*. Wait for a confirmed save. Check gaps, names and a citation in the recap. Correct the text before approval. Start the next call in a fresh tab."
+          ],
+          [
+            "Afterward",
+            "Assign one task with a clear owner. Check the date. Copy just the intended update. Save an agenda for next time. Choose the right backup, check the finished file and keep its credential separately."
+          ]
+        ],
+        "tip": [
+          "A small setup can go a long way",
+          "Start with the features that help you today. Add a personal style when you notice yourself writing the same headings. Add a project when the same topic, people or promises come up again."
+        ]
+      }
+    ],
+    "context": "start"
+  }
+]

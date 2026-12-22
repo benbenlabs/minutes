@@ -1,0 +1,43 @@
+name: Platform compatibility
+description: Report a capture or transcript format problem with synthetic steps.
+title: "[Compatibility] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Use fictional examples only. Omit names, meeting links, personal or work data, private screenshots, credentials and recovery files. For a security or privacy concern, stop here and follow the [confidential reporting instructions](https://github.com/benbenlabs/minutes/blob/main/SECURITY.md).
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Give the Minutes version, browser version, operating system and whether you used the extension or companion.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Platform and mode
+      description: Specify Teams web capture, Meet or Zoom transcript import, or another local format. Include the file type for imports.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Available controls or file layout
+      description: Describe whether the platform enabled the feature or identify the file convention. Omit identifiers.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Synthetic reproduction
+      description: Provide a few invented lines with invented speaker labels or describe the minimal sequence of controls.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed outcome
+      description: Explain where the behavior differs, including any warnings or gaps.
+    validations:
+      required: true

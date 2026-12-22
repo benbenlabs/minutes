@@ -1,0 +1,187 @@
+.vision-workspace,
+.vision-stack,
+.vision-copy {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-s);
+  overflow-wrap: anywhere;
+}
+.vision-workspace {
+  margin-top: var(--space-m);
+  gap: var(--space-m);
+}
+.vision-workspace .backup-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xs);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.vision-workspace .backup-field :is(input, textarea, select) {
+  width: 100%;
+  padding: 7px var(--space-s);
+  min-height: var(--control-height-large);
+  font: 400 14px/1.45 var(--font-body);
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.vision-workspace .check-label {
+  display: flex;
+  gap: var(--space-s);
+  align-items: start;
+  cursor: pointer;
+}
+.vision-workspace .check-label input {
+  flex: none;
+  height: 18px;
+  min-height: 18px;
+  width: 18px;
+  padding: 0;
+  margin: 1px 0;
+}
+.vision-workspace .check-label:has(#vision-exhibits, #vision-consent) {
+  background: var(--accent-soft);
+  font-weight: 500;
+  padding: var(--space-m);
+  border-radius: var(--radius-xl);
+}
+.vision-workspace .check-label:has(#vision-exhibits:checked) {
+  background: var(--success-bg, var(--accent-soft));
+  color: var(--ok);
+}
+.vision-workspace [hidden],
+.vision-workspace :is(.vision-stack, .vision-status, .vision-hint):empty {
+  display: none !important;
+}
+.vision-workspace :is(h3, h4, summary) {
+  margin: 0;
+  font: 600 var(--font-size-300)/var(--line-height-300) var(--font-body);
+}
+.vision-workspace summary {
+  cursor: pointer;
+  min-height: var(--control-height);
+  padding-block: var(--space-xs);
+}
+.vision-workspace :is(.button, label, input, select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.vision-workspace textarea {
+  white-space: pre-wrap;
+}
+.vision-copy,
+#vision-draft,
+#vision-online,
+#vision-answer:not(:empty) {
+  background: var(--surface);
+  border: var(--stroke-thin) solid var(--border-subtle);
+  border-radius: var(--sheet-radius, 12px);
+  padding: var(--space-m);
+}
+#vision-draft:not([open]),
+#vision-online:not([open]) {
+  padding-block: var(--space-s);
+}
+.vision-copy-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-xs);
+}
+.vision-copy-head .vision-remove {
+  grid-area: 1 / 2 / 3;
+  font-size: 12px;
+  padding-inline: var(--space-s);
+}
+.vision-copy-head p {
+  grid-column: 1;
+}
+.vision-copy details {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--space-xs);
+}
+.vision-local .vision-actions {
+  justify-content: space-between;
+}
+.vision-local .vision-actions h3 {
+  font-size: 17px;
+}
+.vision-workspace details > * + * {
+  margin-block-start: var(--space-s);
+}
+.vision-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s);
+}
+.vision-workspace .button {
+  font-size: 13px;
+  padding-inline: var(--space-s);
+}
+.vision-values {
+  display: grid;
+  gap: var(--space-xs);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.vision-area {
+  position: relative;
+  background: var(--elevated);
+  outline: 1px solid var(--border-subtle);
+}
+.vision-area canvas {
+  width: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+}
+.vision-region {
+  position: absolute;
+  pointer-events: none;
+  outline: 2px solid white;
+  border: 2px solid black;
+  box-sizing: border-box;
+}
+.vision-hint {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.vision-result {
+  border-inline-start: var(--stroke-thick) solid var(--brand-stroke);
+  padding: var(--space-s);
+  background: var(--elevated);
+}
+.vision-result button {
+  margin-block-start: var(--space-xs);
+  margin-inline-end: var(--space-xs);
+  color: var(--accent-text);
+}
+.vision-workspace p {
+  margin: 0;
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+}
+.vision-quote,
+.vision-status {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.vision-quote {
+  background: var(--elevated);
+  color: var(--fg);
+  border-radius: var(--radius-xl);
+  padding: var(--space-m);
+}
+@media (min-width: 438px) {
+  .vision-values {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

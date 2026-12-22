@@ -1,0 +1,612 @@
+[
+  {
+    "id": "t07",
+    "title": "Microsoft Teams",
+    "task": "Start with Teams captions",
+    "keywords": "standard live recording consent captions setup activation browser preferences",
+    "related": [
+      "t12",
+      "t13",
+      "t23"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Start a call in Teams",
+        "intro": "Use a Teams meeting in a supported Chrome tab for live captions. For a call in another app, write a note now or import its transcript later.",
+        "steps": [
+          [
+            "Get everyone’s permission",
+            "Get permission for captions already on screen as well as new remarks. Starting can save both. Join Teams in the browser and open Minutes in that tab. Unlock your vault."
+          ],
+          [
+            "Choose Teams captions",
+            "This is the local *Standard* mode. Pick a meeting style. Keep the microphone, slides and cloud services off for a simple first call."
+          ],
+          [
+            "Check the two caption choices",
+            "Use *Turn on Teams captions for this call* if you want help today. Under *For future Teams calls*, choose whether to ask before capture and whether to turn on captions next time."
+          ],
+          [
+            "Select Start this capture",
+            "Look for a line with a speaker and time, then *Saved locally*. If needed, turn on live captions in Teams yourself. Menu names vary with language."
+          ],
+          [
+            "Return to manual start",
+            "In *Settings* → *Capture preferences*, choose *Ask me before each capture*. Clear automatic caption activation if you prefer to turn captions on in Teams yourself. Select *Save preferences*. Verify the current call separately."
+          ]
+        ],
+        "tip": [
+          "Why ask each time",
+          "Automatic capture can save a new meeting as soon as Minutes detects it. Choose it only if appropriate for all those calls. A slide or cloud audio still needs separate approval."
+        ],
+        "figure": {
+          "file": "t07-steps.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            12,
+            628
+          ],
+          "pointer": 547,
+          "caption": "Here the current call gets captions. Future calls will ask first."
+        }
+      }
+    ],
+    "context": "live"
+  },
+  {
+    "id": "t08",
+    "title": "Google Meet",
+    "task": "Bring a Meet transcript into Minutes",
+    "keywords": "meet import docs text transcript captions google",
+    "related": [
+      "t09",
+      "t10",
+      "t11"
+    ],
+    "sections": [
+      {
+        "id": "meet",
+        "title": "Use an authorized transcript",
+        "intro": "Google Meet is import only. Minutes cannot join a Meet call, start captions there or collect live audio or slides from it.",
+        "steps": [
+          [
+            "Check permission and availability",
+            "Ask the organizer for an approved retained transcript. A caption visible during a call is no guarantee that a transcript exists. Respect restrictions on copying, exporting and retention."
+          ],
+          [
+            "Prepare a plain copy",
+            "If permitted, save a transcript-only excerpt of a Google Docs file as UTF-8 plain text or copy the permitted lines. Keep the original. A document link, PDF or word-processing file cannot go directly into the importer."
+          ],
+          [
+            "Separate speakers",
+            "Try one remark per line, such as “Lee: Let’s meet on Thursday.” Use only times measured from the start. Meet also accepts a shared 00:01:32 marker above named lines. Remove unrelated headings from the working copy."
+          ],
+          [
+            "Preview in Minutes",
+            "Unlock the extension vault. On Home choose *Import transcript*. Set *Transcript source* to *Google Meet* and paste or open the TXT. Set a title and start time. Check names, counts and dates before *Import meeting*."
+          ],
+          [
+            "Return to the words",
+            "In Library open the new meeting. Check Thursday against the original, correct the speaker in People if needed and link it to a project. Delete a mistaken import only after checking the original and any project links."
+          ]
+        ],
+        "tip": [
+          "If no transcript is available",
+          "Take permitted written notes. Minutes cannot retrieve a missing recording or enable a blocked transcript. Text imports work locally without a paid AI service."
+        ]
+      }
+    ],
+    "context": "import"
+  },
+  {
+    "id": "t09",
+    "title": "Zoom compatibility",
+    "task": "Use a saved Zoom transcript",
+    "keywords": "zoom import webvtt vtt srt subtitles transcript captions",
+    "related": [
+      "t08",
+      "t11",
+      "t17"
+    ],
+    "sections": [
+      {
+        "id": "zoom",
+        "title": "Use the transcript you can keep",
+        "intro": "Zoom is import only. Minutes cannot capture Zoom live, join a webinar, fetch a cloud recording or save temporary captions.",
+        "steps": [
+          [
+            "Ask for a permitted export",
+            "Use a retained transcript the host has authorized you to keep. A live caption can disappear without leaving a file. Respect the host’s settings. A recording alone is insufficient."
+          ],
+          [
+            "Keep the right structure",
+            "Prefer a WebVTT file when available. Keep the WEBVTT header, cue times and blank separators. Minutes also accepts supported, numbered SRT after conversion or UTF-8 TXT. Zoom text can have “[Lee] 00:01:32” followed by speech on the next line. Use elapsed times only."
+          ],
+          [
+            "Choose the source",
+            "In the unlocked extension, choose *Import transcript* from Home. Set *Transcript source* to *Zoom*. Open the file or paste the transcript using the matching format. Enter the title and actual start time. Keep the original file."
+          ],
+          [
+            "Check attribution",
+            "A prefix such as “Workshop mic: Welcome” may represent a whole room. Check speaker prefixes in the preview, inspect flagged lines for overlap and use *Edit speaker names* before *Import meeting*."
+          ],
+          [
+            "Work from the saved copy",
+            "Find “Welcome” in the transcript, check People, then prepare a recap. Use project Membership to keep the source with decisions and tasks in an encrypted project backup."
+          ]
+        ],
+        "tip": [
+          "If a file is rejected",
+          "Re-export a plain caption track without extra styling, or prepare a permitted TXT copy. Renaming media does not create a transcript. Cancel a doubtful preview and check Library before importing again."
+        ]
+      }
+    ],
+    "context": "import"
+  },
+  {
+    "id": "t10",
+    "title": "Manual notes",
+    "task": "Write a note and practice from it",
+    "keywords": "new note blank write highlights practice flashcards headings save conflict",
+    "related": [
+      "t11",
+      "t28",
+      "t33"
+    ],
+    "sections": [
+      {
+        "id": "note",
+        "title": "Write your first note",
+        "intro": "A note works without a call. Use it for a lesson, a list of questions, an in-person conversation or an idea you want to act on later.",
+        "steps": [
+          [
+            "Open a blank page",
+            "Choose *New note* on Home. If a saved outline opens, use *Use blank* before you start typing. This choice is just for this note."
+          ],
+          [
+            "Or start from an outline",
+            "Choose *Start from an outline*. Pick an example or choose *My outlines* and *Use*. Try a project brief for a client or a study outline for class."
+          ],
+          [
+            "Write and name it",
+            "Replace the prompts with your own words. A short title like “Studio visit” helps you find it later. If you leave the title blank, Minutes uses the date."
+          ],
+          [
+            "Save before closing",
+            "Choose *Save note*. Wait for confirmation and check the title in *Library*. Use the Notes editor to make changes or turn a line into a task."
+          ],
+          [
+            "Return to a note",
+            "Select text to save a highlight with *Add to brief* or start *Track action*. Choose *Save changes* when ready. If another window saved a different edit, compare the latest version with your draft. Combine them in the editor or save the draft as a new note."
+          ]
+        ],
+        "tip": [
+          "Already working in a project?",
+          "Use New note there and choose *Save & link*. If the project changed before the link finished, look for the saved note in Library before trying again."
+        ],
+        "figure": {
+          "file": "t10-note.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            153,
+            536
+          ],
+          "pointer": 563,
+          "caption": "A one-time Freelance brief. The prompts are editable and the counter shows how much space is left."
+        }
+      },
+      {
+        "id": "practice",
+        "title": "Practice from your notes",
+        "intro": "Use your own answers to prepare for an interview, learn names or rehearse a talk. The cards work locally, without a provider account.",
+        "steps": [
+          [
+            "Open a set",
+            "Open your note or select a few lines. Press *Ctrl+K*, find *Practice cards* and select it. With the *Study notes* style, the same control is near the style choices."
+          ],
+          [
+            "Write a pair",
+            "On one line write *Who opens the workshop?* On the very next line write *Sam*. Add another question and answer below. You can also put a term, a colon, a space and its meaning on one line."
+          ],
+          [
+            "Check the count",
+            "A question needs an answer. Check skipped lines and fix the copy before *Start practice*. A set holds 16,000 characters. If a paste is rejected, shorten it and retry."
+          ],
+          [
+            "Try it from memory",
+            "Say your answer, then choose *Show answer*. Pick *Again* to revisit the card or *Got it* to move on. At the end, repeat the missed cards or choose *Restart all*."
+          ]
+        ],
+        "tip": [
+          "Keep a reusable set",
+          "Changes to the practice copy and your progress disappear when you close it. Save the pairs in your original note if you want to practice again later. Check the source before relying on your answers."
+        ],
+        "figure": {
+          "file": "t10-practice.png",
+          "width": 400,
+          "height": 760,
+          "crop": [
+            136,
+            488
+          ],
+          "pointer": 553,
+          "caption": "The heading is skipped. Three pairs are ready to practice."
+        }
+      }
+    ],
+    "context": "notes"
+  },
+  {
+    "id": "t11",
+    "title": "Transcript imports",
+    "task": "Bring in text, WebVTT or SRT",
+    "keywords": "import transcript VTT SRT TXT paste captions timestamps speaker labels",
+    "related": [
+      "t14",
+      "t17",
+      "t36"
+    ],
+    "sections": [
+      {
+        "id": "import",
+        "title": "Bring in a transcript",
+        "intro": "Use this when a class, call or video already has captions. No meeting needs to be running. Start with a file you are allowed to use.",
+        "steps": [
+          [
+            "Choose the source",
+            "On Home, choose *Import transcript*. Select *Choose file* or *Paste text*. The limit is 2 MiB. A file should use UTF-8 text encoding."
+          ],
+          [
+            "Select the transcript source",
+            "Leave *General* for literal TXT. Choose *Google Meet* or *Zoom* for named text lines like “Lee: Hello” or “[00:14] Lee: Hello”. Other timed options include “00:01:32 Lee: Hello”, “Lee (00:14): Hello” and “Lee 00:01:32: Hello”. Use elapsed offsets. Avoid mixing timed and untimed remarks. For subtitle prefixes, select the speaker option explicitly."
+          ],
+          [
+            "Pick the right format",
+            "VTT and SRT contain times. Keep those lines and the blank spaces between cues. For ordinary TXT use one remark per nonblank line."
+          ],
+          [
+            "Name the conversation",
+            "Enter a meeting title or choose *Use file name*. Remove private names if the title could be visible to someone else."
+          ],
+          [
+            "Set the start time",
+            "Choose the actual date and time. Cue times are measured from that point. Use *Enter time in UTC* only for a time given in UTC. Check the preview before importing."
+          ],
+          [
+            "Check the format",
+            "Use up to 10,000 turns in a file. Use a period before milliseconds in WebVTT and a comma in SRT. A timed cue must end after it starts. Check the line number on any error before trying again."
+          ]
+        ],
+        "tip": [
+          "Keep the original",
+          "Import creates a new record. Keep the source file. For a project file with tasks, history and slides, use *Restore project* instead."
+        ],
+        "figure": {
+          "file": "t11-import.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            0,
+            840
+          ],
+          "pointer": 444,
+          "caption": "An imported workshop with five turns. One overlap needs review before you rely on the timing."
+        },
+        "example": {
+          "question": "Which format keeps the start and end times of a subtitle?",
+          "answers": [
+            [
+              "A plain text line",
+              "The General preset leaves timestamps as text. The Meet and Zoom presets can read elapsed start times. Use a supported caption track for complete cue timing."
+            ],
+            [
+              "A WebVTT or SRT cue",
+              "Keep both timestamps and a blank line between cues, then check the preview."
+            ]
+          ],
+          "correct": 1
+        }
+      },
+      {
+        "id": "labels",
+        "title": "Check names and timing",
+        "intro": "Two people may share a name. One person may appear under two labels. Check what they actually said before changing a label.",
+        "steps": [
+          [
+            "Look at the speaker list",
+            "Open *Edit speaker names* in the import preview. Select the source label and read its examples. For plain text, review any speaker prefixes before accepting them."
+          ],
+          [
+            "Compare similar names",
+            "If your new name matches another label, choose *Compare labels*. Check the first and last lines. Change the display name or choose *Reset name*. The two sources stay separate."
+          ],
+          [
+            "Review the flags",
+            "Open the flagged turns and choose a line to inspect it. An overlap can be two people talking at once. Fix the source and choose it again if the timing is wrong."
+          ],
+          [
+            "Create the record",
+            "Choose *Import meeting*. Check the turn count and use *People* to see the original labels. The new meeting starts unassigned. Choose *Projects* → *Membership* to link it."
+          ]
+        ],
+        "tip": [
+          "Avoid putting words in the wrong person's mouth",
+          "A label such as “Studio mic” may represent everyone in the room. Leave it as a shared label when you cannot confirm who spoke."
+        ],
+        "figure": {
+          "file": "t11-labels.png",
+          "width": 360,
+          "height": 770,
+          "crop": [
+            31,
+            476
+          ],
+          "pointer": 92,
+          "caption": "Two sources would display as Lee. Their quoted lines let you check before making a change."
+        }
+      }
+    ],
+    "context": "notes"
+  },
+  {
+    "id": "t12",
+    "title": "Meeting capture controls",
+    "task": "Pause, resume and end capture",
+    "keywords": "focus notes stop archive saved pause resume private break",
+    "related": [
+      "t07",
+      "t13",
+      "t25"
+    ],
+    "sections": [
+      {
+        "id": "pause",
+        "title": "Stay with the conversation",
+        "intro": "When the group is moving quickly, give the transcript more space. You can pause saving at any time and check exactly what restarts.",
+        "steps": [
+          [
+            "Choose Focus",
+            "This hides extra navigation. *Esc* brings it back. Use *Ctrl+K* to reach other tools. Your meeting keeps going when you change views."
+          ],
+          [
+            "Write while listening",
+            "Use *Write alongside* when it appears to keep your own notes close. Otherwise, open *Brief*. Write a question or capture the reason behind a decision."
+          ],
+          [
+            "Choose Pause all",
+            "Pause before a private aside. Check the status. Minutes pauses caption capture and stops AI audio and slide sharing. It does not mute the Teams call."
+          ],
+          [
+            "Choose Resume captions",
+            "Wait for private words to leave the Teams caption tray. Choose *Resume captions* and check the first saved line. Restart AI audio or slides separately if appropriate."
+          ]
+        ],
+        "tip": [
+          "What session time includes",
+          "Session time includes waiting and pauses. It can be longer than the saved conversation. Check the last caption and last save times for reassurance."
+        ],
+        "figure": {
+          "file": "t12-pause.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            10,
+            553
+          ],
+          "pointer": 167,
+          "caption": "The panel says Paused. Earlier lines are still readable. Resume captions is the way back."
+        }
+      },
+      {
+        "id": "end",
+        "title": "End with a saved meeting",
+        "intro": "Your call ending and your notes being saved are two different events. Check the save while you still have the meeting in view.",
+        "steps": [
+          [
+            "Stop the capture",
+            "Choose *End*. Stop sharing and check the browser indicator. Wait for *Meeting archived* and *Saved locally*. Start the next call in a separate Teams tab."
+          ],
+          [
+            "Check the receipt",
+            "Open *Capture receipt & backup*. Check turns, time and any gaps. The session timer includes pauses and time spent waiting for the first words."
+          ],
+          [
+            "Choose how to review",
+            "*Quick recap* is useful for a short reply. *Full review* lets you check individual remarks and build longer minutes. *Export* offers files for work outside Minutes."
+          ],
+          [
+            "Follow up",
+            "Open *More review tools* for source comparisons, drafting, assignments and slides when available. You can also return through *Library* later."
+          ]
+        ],
+        "tip": [
+          "If the save is in doubt",
+          "Keep the panel open. Check Health and follow the recovery message. Preserve any recoverable text before reloading or switching profiles. A green save confirms storage. You still need to check accuracy."
+        ],
+        "figure": {
+          "file": "t12-end.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            0,
+            761
+          ],
+          "pointer": 272,
+          "caption": "A four-turn call with an archive receipt and the final transcript on the same screen."
+        }
+      }
+    ],
+    "context": "live"
+  },
+  {
+    "id": "t13",
+    "title": "Capture health and troubleshooting",
+    "task": "Check that a meeting is saving",
+    "keywords": "gaps lag delayed save retry missing receipt status labels diagnostics",
+    "related": [
+      "t12",
+      "t45",
+      "t46"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Know what has been saved",
+        "intro": "A transcript can look current while a save is still pending. Check the two times at the top, especially after a connection problem or a long call.",
+        "steps": [
+          [
+            "Health",
+            "Open *Health* for the capture history. Compare *Last caption* with *Last save*. Quiet moments can leave both unchanged."
+          ],
+          [
+            "Waiting or captions off",
+            "If someone is speaking, check that Teams captions are visible in the right language. The shortcut *Alt+Shift+C* in Teams toggles captions. Check whether they are already on first."
+          ],
+          [
+            "Saving or not saved",
+            "Keep Teams and Minutes open. Use the offered retry. If Minutes offers recovery in Teams, save the pending JSON somewhere private before reloading."
+          ],
+          [
+            "Missing lines",
+            "Look for *Capture gap* and check the timeline. A diagnostic report helps investigate a layout change. It cannot supply missing speech."
+          ],
+          [
+            "Read the connection message",
+            "*Meeting unavailable* can mean Teams is reconnecting. *Not hearing from Teams* means the panel is waiting for its page. If captions are on but missing, use *Settings* → *Diagnostics* to preview a report. Check what it contains before copying."
+          ]
+        ],
+        "tip": [
+          "Treat a recovery copy as private",
+          "Pending JSON can contain meeting text. Saving the copy does not repair local storage. Check recovery before deleting anything."
+        ],
+        "figure": {
+          "file": "t13-steps.png",
+          "width": 360,
+          "height": 840,
+          "crop": [
+            9,
+            665
+          ],
+          "pointer": 116,
+          "caption": "The last line is marked Captured. The top bar confirms a local save."
+        }
+      }
+    ],
+    "context": "live"
+  },
+  {
+    "id": "t14",
+    "title": "Speakers and corrections",
+    "task": "Rename a speaker or fix wording",
+    "keywords": "people identity labels merge transcript corrections glossary",
+    "related": [
+      "t11",
+      "t24",
+      "t31"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Find a line or fix a name",
+        "intro": "A turn is one speaker’s remark. Use a filter to find the right turn before changing a display name or the person credited for it.",
+        "steps": [
+          [
+            "Find a phrase",
+            "Use *Search transcript*. Clear the search to see all turns. Use *Go to* for a turn number or elapsed time. Jumping clears the filters."
+          ],
+          [
+            "Look up the speaker",
+            "In *People*, search for a name or original label. *Show turns* filters the transcript. Check what the person actually said."
+          ],
+          [
+            "Choose the right correction",
+            "For one error, select the affected turns and choose *Assign speaker*. Use the pencil for a name change across the meeting. Merge labels only if you know they belong together."
+          ],
+          [
+            "Check recurring wording",
+            "Under *Meeting glossary*, replace a recurring term in this meeting. Use a project dictionary for future calls."
+          ],
+          [
+            "Preserve attribution",
+            "Choose *Person*, *Conference room*, *Dial-in*, *Shared device or group* or *Unknown*. Set a display name and save. Select a turn and choose *Correct text* for one wording change. *Use original* brings the caption back. Read exports carefully because original names and text can remain."
+          ]
+        ],
+        "tip": [
+          "Be careful with shared rooms",
+          "One Teams label can represent several people. Check the context before assigning names. Word share counts words for speakers marked Person. It does not measure time spent talking."
+        ],
+        "figure": {
+          "file": "t14-steps.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            194,
+            574
+          ],
+          "pointer": 406,
+          "caption": "Show turns is a quick way to verify a name. Edits in People keep the original labels."
+        }
+      }
+    ],
+    "context": "notes"
+  },
+  {
+    "id": "t15",
+    "title": "Bookmarks and annotations",
+    "task": "Mark a quote or flag a promise",
+    "keywords": "bookmark highlight action decision brief flag annotations",
+    "related": [
+      "t28",
+      "t36",
+      "t42"
+    ],
+    "sections": [
+      {
+        "id": "steps",
+        "title": "Remember the important part",
+        "intro": "Use a bookmark when something sounds important. Use a flag if it sounds like a promise. You can decide what to do about it after the meeting.",
+        "steps": [
+          [
+            "Mark the moment",
+            "Choose *Bookmark* for a quote or *Flag* for a possible action. An assigned Chrome shortcut works while the panel is open on this call."
+          ],
+          [
+            "Add a thought",
+            "Type in *Add a note to this moment* and press Enter or choose *Save note*. The quote stays linked even as new remarks arrive."
+          ],
+          [
+            "Fix the link",
+            "If the speaker moved on, choose *Previous remark?* Compare the linked and earlier lines, then choose *Use previous* if that’s what you meant."
+          ],
+          [
+            "Tidy up later",
+            "Use *Edit* to change your wording, *Undo* to reverse a mistake or *Dismiss* to put the message away. Revisit the marked turn in review."
+          ],
+          [
+            "Add a specific annotation",
+            "Choose a remark and *Add to brief*. Pick a highlight, bookmark, decision, open question or action item. Check the text, owner and date before saving. During a long silence, a bookmark may have a time without a recent remark."
+          ]
+        ],
+        "tip": [
+          "A flag is a reminder",
+          "A flag leaves an item for your review. It assigns nothing and sends no notification. Check the owner and due date before adding it to the action register."
+        ],
+        "figure": {
+          "file": "t15-steps.png",
+          "width": 400,
+          "height": 840,
+          "crop": [
+            70,
+            675
+          ],
+          "pointer": 272,
+          "caption": "The note box belongs to the bookmarked moment. It stays put while the transcript moves."
+        }
+      }
+    ],
+    "context": "live"
+  }
+]

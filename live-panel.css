@@ -1,0 +1,439 @@
+.live-alternative {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  padding: 6px 8px;
+  border-radius: var(--radius-m);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  text-align: start;
+  overflow-wrap: anywhere;
+  width: 100%;
+  font: 500 13px/1.5 var(--font-body);
+  margin: 5px 0;
+}
+.live-alternative:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.live-shortcuts,
+.live-actions,
+.live-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+.live-shortcuts {
+  margin-left: auto;
+  margin-right: var(--space-xs);
+  gap: 0;
+}
+.live-shortcuts button {
+  min-height: 32px;
+  font: 600 var(--font-size-200)/1.4 var(--font-body);
+  border: 0;
+  background: transparent;
+  color: var(--accent-text);
+  padding: 6px;
+  cursor: pointer;
+  border-radius: var(--radius-m);
+}
+.live-shortcuts button:hover {
+  background: var(--accent-soft);
+}
+.live-shortcuts button:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.live-top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.live-dialog {
+  width: min(500px, calc(100% - 20px));
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+.live-body {
+  padding: 16px;
+}
+.live-body,
+.live-stack,
+#live-approval,
+#live-config,
+#live-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+.live-body p,
+#live-strip p {
+  margin: 0;
+  line-height: 1.5;
+}
+.live-body p,
+.live-body ol {
+  font-size: 13px;
+  color: var(--muted);
+}
+#live-config {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+#live-dialog {
+  scroll-padding-block: 64px 12px;
+}
+#live-active {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 19px;
+  font-variant-numeric: tabular-nums;
+  background: var(--success-bg);
+  color: var(--ok);
+  padding: 8px 10px;
+  border-color: transparent;
+}
+#live-active::before {
+  content: "";
+  flex: 0 0 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#live-dialog[data-state="streaming"] #live-active {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+#live-dialog[data-state="streaming"] #live-config > :not(#live-account),
+#live-dialog[data-state="streaming"] #live-account > .live-stack > label,
+#live-dialog[data-state="streaming"] #live-connection,
+#live-issue:empty,
+#live-term-notice:empty,
+#live-membership:empty,
+#live-history:empty {
+  display: none;
+}
+#live-controls {
+  display: grid;
+  gap: 10px;
+}
+#live-approved > summary {
+  color: var(--accent-text);
+  font-weight: 600;
+  padding-block: 8px;
+  cursor: pointer;
+}
+#live-dialog #live-active.live-attention,
+#live-dialog[data-state="stopped"] #live-active,
+#live-term-notice,
+#live-membership.live-mismatch,
+#live-issue {
+  color: var(--warning);
+  background: var(--warning-bg);
+  border-radius: var(--radius-l);
+  padding: 8px 10px;
+}
+#live-config > legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+#live-config .backup-field {
+  color: var(--fg);
+  font: 600 14px/20px var(--font-body);
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+#live-config .backup-field :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  min-height: 36px;
+  padding-inline: 8px;
+  font: 400 14px/20px var(--font-body);
+  text-overflow: ellipsis;
+  border-bottom-color: var(--border-hover);
+}
+#live-mode-help,
+#live-membership:not(.live-mismatch) {
+  margin-top: -6px;
+}
+#live-config > details,
+#live-account details {
+  min-width: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+#live-config > details[open],
+#live-account details[open] {
+  padding-bottom: 12px;
+}
+#live-account details:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+#live-config > details > summary,
+#live-account details > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  color: var(--fg);
+  font: 600 14px/20px var(--font-body);
+  cursor: pointer;
+  padding: 7px 4px 7px 0;
+}
+#live-config > details > summary::after,
+#live-account details > summary::after {
+  content: "";
+  flex: 0 0 8px;
+  height: 8px;
+  border: solid var(--accent-text);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+  margin-inline-start: auto;
+}
+#live-config > details[open] > summary::after,
+#live-account details[open] > summary::after {
+  transform: rotate(225deg) translate(-1px, -1px);
+}
+#live-config > details > summary:hover,
+#live-account details > summary {
+  color: var(--accent-text);
+}
+#live-vocabulary {
+  min-width: 0;
+  font: 400 13px/18px var(--font-body);
+  color: var(--muted);
+}
+#live-projects,
+#live-account > .live-stack {
+  margin-top: 8px;
+}
+#live-account > .live-stack {
+  padding: 8px 12px;
+  border-radius: var(--radius-l);
+  background: var(--elevated);
+  gap: 6px;
+}
+#live-account .live-actions button {
+  min-width: 0;
+  padding-inline: 8px;
+  font-size: 13px;
+  min-height: 36px;
+}
+.live-note,
+#live-strip,
+.live-entry {
+  background: var(--elevated);
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-l);
+}
+.live-note {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+#live-feedback:empty,
+#live-review-notice:empty,
+#live-words:empty {
+  display: none;
+}
+#live-feedback:not(:empty),
+#live-review-notice:not(:empty) {
+  padding: 10px;
+  border-left: 3px solid var(--accent);
+  background: var(--elevated);
+  font-size: 14px;
+}
+#live-term-check {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding-block: 8px;
+  border-block: 1px solid var(--border-subtle);
+}
+#live-term-check #live-membership {
+  margin-top: 0;
+}
+#live-term-check .live-actions {
+  justify-content: space-between;
+  gap: 4px;
+}
+#live-term-count {
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#live-check-terms {
+  min-height: 32px;
+  padding: 4px 8px;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  font-size: 13px;
+}
+#live-terms[tabindex="0"],
+#live-approved-terms {
+  max-height: 144px;
+  overflow: auto;
+  white-space: pre-wrap;
+  padding: 10px;
+  color: var(--fg);
+  background: var(--elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-l);
+}
+#live-terms strong {
+  color: var(--accent-text);
+}
+#setup-project {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#setup-data > summary {
+  cursor: pointer;
+  color: var(--accent-text);
+  font: 600 13px/20px var(--font-body);
+  padding-block: var(--space-xs);
+}
+#setup-data > p {
+  margin-top: var(--space-xs);
+  font: 400 13px/19px var(--font-body);
+}
+#live-data-use {
+  color: var(--fg);
+  border-inline-start: 3px solid var(--brand-stroke);
+  padding-inline-start: var(--space-s);
+}
+#live-terms:focus-visible,
+#live-approved-terms:focus-visible,
+#live-history:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.live-entry {
+  display: grid;
+  gap: 8px;
+}
+.live-entry .live-warning {
+  color: var(--live);
+  font-weight: 600;
+}
+#live-strip {
+  margin-top: 6px;
+  padding: 6px 8px;
+  overflow-wrap: anywhere;
+  border-color: var(--accent);
+}
+#live-strip .live-actions {
+  gap: 5px;
+}
+#live-strip .button {
+  font-size: 12px;
+  min-height: 32px;
+  padding: 3px 7px;
+}
+#live-status {
+  text-align: left;
+  flex: 1;
+  min-width: 88px;
+  font-weight: 600;
+}
+#live-words {
+  max-height: 5em;
+  overflow: auto;
+  font-size: 14px;
+}
+/* Keep controls below the speech strip in place when each partial becomes
+   a final. Recovery messages remain free to wrap. Standard has no strip. */
+#live-strip:has(#live-stop:not([hidden])) #live-words {
+  display: block;
+  height: 3em;
+  scrollbar-gutter: stable;
+}
+#live-strip:has(#live-stop:not([hidden])) #live-status {
+  min-height: 2lh;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 399px) {
+  #live-strip:has(#live-stop:not([hidden])) #live-status {
+    min-height: 3lh;
+  }
+}
+#live-history {
+  padding-left: 20px;
+  max-height: 130px;
+  overflow: auto;
+}
+#live-target {
+  color: var(--fg);
+  font: 600 15px/21px var(--font-body);
+}
+#live-price {
+  white-space: pre-line;
+  font-variant-numeric: tabular-nums;
+  background: var(--accent-soft);
+  color: var(--fg);
+  border-radius: var(--radius-l);
+  padding: 10px;
+}
+#live-price::first-line {
+  font-weight: 600;
+}
+#live-approval {
+  gap: 10px;
+}
+#live-approval .check-label {
+  align-items: start;
+  cursor: pointer;
+  font: 500 14px/20px var(--font-body);
+  color: var(--fg);
+}
+#live-start {
+  min-height: 42px;
+  white-space: normal;
+}
+#live-review-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+#live-review-actions button {
+  font-size: 13px;
+  line-height: 18px;
+  min-height: 36px;
+  padding-inline: 4px;
+  white-space: normal;
+}
+@media (max-width: 360px) {
+  #live-review-actions button {
+    font-size: 12px;
+  }
+  #live-account > .live-stack {
+    padding-inline: 8px;
+  }
+  #live-config .backup-field select {
+    font-size: 13px;
+  }
+}
+@media (max-width: 340px) {
+  .live-shortcuts button {
+    font-size: 12px;
+    padding: 5px 3px;
+  }
+  .live-top {
+    padding: 10px;
+  }
+  .live-body {
+    padding: 12px;
+  }
+}
