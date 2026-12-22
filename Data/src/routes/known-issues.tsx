@@ -14,9 +14,9 @@ function KnownIssues() {
   return (
     <LegalPage title="Known issues in Minutes 3.0.1">
       <p>
-        The release owner waived the timer and large library recovery checks for this candidate.
-        Both issues remain open. The figures below come from earlier Windows tests with synthetic
-        data. We did not repeat the tests for this preview.
+        Two issues remain open. Updates can lag under load, and a large library recovery can
+        run out of memory. We waived both checks for 3.0.1. The figures below come from earlier
+        Windows tests with fictional records. We have no newer measurements for these checks.
       </p>
 
       <h2>Updates can fall behind during capture</h2>

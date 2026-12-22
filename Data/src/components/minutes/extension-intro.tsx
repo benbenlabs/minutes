@@ -104,7 +104,7 @@ export function ExtensionIntro({
       </div>
       <p className="mt-1 flex items-start gap-2 text-sm text-muted sm:mt-2">
         <LockKeyhole className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-        Use a separate Chrome profile and fictional examples. Build the 3.0.1 preview locally.
+        Try the extension in a separate Chrome profile with fictional examples.
       </p>
     </div>
   );
@@ -242,6 +242,18 @@ export function ExtensionIntro({
         </a>
         <a href="/licenses/" className="min-h-9 content-center underline underline-offset-4">
           Licenses
+        </a>
+        <a
+          href="https://github.com/benbenlabs/minutes"
+          className="min-h-9 content-center underline underline-offset-4"
+        >
+          GitHub
+        </a>
+        <a
+          href="https://benbenlabs.com/"
+          className="min-h-9 content-center underline underline-offset-4"
+        >
+          Benben Labs
         </a>
       </div>
     </section>

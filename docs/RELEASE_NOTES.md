@@ -1,10 +1,10 @@
-# Minutes 3.0.1 · Source preview
+# Minutes 3.0.1
 
-This stabilization candidate preserves the existing storage and backup formats. It prepares portable static and Node builds. Both exclude extension packages. Existing approved downloads and checksums must remain available independently. The release owner waived two checks for 3.0.1. [Timer delays and high memory use during large library recovery](../KNOWN_ISSUES.md) remain open. The separate single-project recovery test passed. Keep the current installation and verify recovery with a separate synthetic profile. This preview has no 3.0.1 binary or store release.
+Minutes 3.0.1 preserves existing storage and backup formats. The static site and Node server builds exclude extension packages. Check the [installation page](https://minutes.benbenlabs.com/download/) for available Chrome versions and their checksums. The release owner waived two checks for 3.0.1. [Timer delays and high memory use during large library recovery](../KNOWN_ISSUES.md) remain open. The separate single-project recovery test passed. Keep the current installation and verify recovery in a separate profile.
 
 ## Template for a future authorized release
 
-Use this outline for a specific build of Minutes by Benben Labs. The source preview is summarized in the [changelog](../CHANGELOG.md). Omit empty sections.
+Use this outline for a specific build of Minutes by Benben Labs. See the [changelog](../CHANGELOG.md) for changes by version. Omit empty sections.
 
 ## Version and status
 

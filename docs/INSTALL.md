@@ -1,10 +1,10 @@
 # Install and recover Minutes
 
-Follow [the offline guide instructions](../site/guide/README.md) to open the illustrated setup walkthrough at topic `t02`. These instructions cover a local source build of Minutes by Benben Labs. Use fictional material in a new profile. Leave providers disconnected.
+Check the [Chrome installation page](https://minutes.benbenlabs.com/download/) for available versions and their checksums. Before extracting a downloaded ZIP, compare its SHA-256 digest with all 64 characters in the matching checksum. Stop if they differ. Continue with [Open the extension](#open-the-extension). These instructions and the [illustrated guide](https://minutes.benbenlabs.com/guide/#t02) describe Minutes 3.0.1. Earlier versions may differ. Use fictional material in a new profile. Leave providers disconnected.
 
-Use a clean checkout with the extension files at the root and the companion in `Data/`. Build the extension locally from the same checkout. The installation page explains how to build 3.0.1 from source. Keep both directories together.
+To build 3.0.1 yourself, use a clean checkout with the extension files at the root and the companion in `Data/`. Keep both directories together.
 
-## Prepare the tools
+## Build from source
 
 Use Node.js 24.19.0 and pnpm 11.19.0 for a matching build. The manifest requires Chrome 116 or newer. Use an up-to-date Chrome installation and a new profile. Leave other installations and browser profiles intact.
 
@@ -22,7 +22,7 @@ The test command runs a selected set of automated checks. Its success alone does
 
 ## Open the extension
 
-1. Extract the versioned ZIP from `dist/` to a new, stable folder. Keep this folder while the extension is installed.
+1. Extract your downloaded ZIP or the versioned ZIP from `dist/` to a new, stable folder. Keep this folder while the extension is installed.
 2. In a new Chrome profile, visit `chrome://extensions`. Enable Developer mode and choose **Load unpacked**. Select the extracted folder containing `manifest.json`.
 3. Open Minutes from the toolbar. Select **Try a sample** to explore a fictional meeting.
 4. Create a vault. Store the passphrase and recovery key separately. Create a short sample note, close the panel, reopen it and confirm the note is present.
@@ -76,6 +76,6 @@ The companion’s own library backup can retain additional saved versions and dr
 ### Before changing builds
 
 - Before changing installations, restore a copy in an isolated profile. Verify counts, final remarks, linked evidence and project membership. A key alone cannot recreate missing data.
-- To update an unpacked installation, preserve the old directory and a verified backup. Try the new folder in a separate profile first. A different extension identity or website origin can have a different vault.
-- To roll back, stop the new server or disable the candidate in the test profile. Return to the previous build, original profile and original origin. Use a verified compatible backup if restoration is necessary. Do not point an older build at a newly migrated vault without confirming compatibility.
+- To update an unpacked installation, preserve the old directory and a verified backup. Try the new folder in a separate profile first. A different unpacked folder can change the extension ID. A different ID, browser profile or website origin can have a different vault.
+- To roll back, stop the new server or disable the new extension in the separate profile. Return to the previous build, original profile and original origin. Use a verified compatible backup if restoration is necessary. Do not point an older build at a newly migrated vault without confirming compatibility.
 - Clearing browser storage or removing the extension can discard local data. Confirm that independent recovery works before uninstalling.

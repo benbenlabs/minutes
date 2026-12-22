@@ -16,14 +16,15 @@ function Support() {
       <p>
         Search the <a href="/guide/">illustrated guide</a> or go straight to{" "}
         <a href="/guide/#t02">installation</a>, <a href="/guide/#t13">capture troubleshooting</a>{" "}
-        or <a href="/guide/#t39">recovery</a>. For offline help with a local build, open{" "}
-        <code>site/guide/index.html</code> from that build.
+        or <a href="/guide/#t39">recovery</a>. Save the guide as an HTML file to read it offline.
+        Minutes 3.0.1 also includes text help in the extension.
       </p>
 
       <h2 id="extension">Set up the Chrome extension</h2>
       <p>
-        Follow the <a href="/download/">local installation steps</a> in a fresh Chrome profile.
-        Try a sample before using real material. For live captions, join Microsoft Teams on the
+        Follow the <a href="/download/">Chrome installation steps</a> in a fresh Chrome profile.
+        Start with fictional content. This guide covers 3.0.1. Check the version listed on the
+        download page before following it. For live captions, join Microsoft Teams on the
         web, unlock the extension and check the spoken language. With permission, turn on Teams
         captions and check that Minutes is capturing. Live operation is unverified in 3.0.1.
         For Google Meet and Zoom, use <a href="/guide/#t11">Import transcript</a> with authorized

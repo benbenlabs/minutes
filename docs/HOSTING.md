@@ -22,7 +22,16 @@ Use a new empty web root containing only the contents of `Data/.output/static/`.
 
 When migrating existing installations, keep any previous manifest and tutorial URLs working through exact, same-origin host aliases. Keep those deployment-specific rules outside the portable source. Never redirect a vault to a new origin.
 
-Keep existing approved extension downloads and their checksums available at their original URLs. This static directory excludes them. Hold any switch until the same files and checksums can be served and verified independently.
+Host approved downloads separately from the site build. Preserve the original 2.6.0 files at `/minutes-chrome.zip` and `/minutes-chrome.zip.sha256` in either configuration. Verify their bytes and checksums before any switch.
+
+By default, `/download/` links only to those two files. Set `MINUTES_DOWNLOAD_301=1` when building only if separately approved downloads are ready at all four paths below.
+
+- `/downloads/minutes-chrome-v3.0.1.zip`
+- `/downloads/minutes-chrome-v3.0.1.zip.sha256`
+- `/downloads/minutes-chrome-v2.6.0.zip`
+- `/downloads/minutes-chrome-v2.6.0.zip.sha256`
+
+This setting changes only the links and copy on the installation page. It never copies a ZIP or checksum into the site. Check the ZIP manifest version and SHA-256 against the matching record at every published URL. Keep the original files available when reverting the site.
 
 The legacy install query can display iOS instructions on the client. Require JavaScript for the interactive app. Preserve Fragments and searches in the guide. The offline guide can also be opened from `site/guide/index.html`. Do not promise a complete offline browser application.
 

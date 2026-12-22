@@ -1,13 +1,13 @@
 # Changelog
 
-## 3.0.1 · Stabilization preview
+## 3.0.1 · Backups and installation
 
 - Added a static hosting output alongside the portable Node build. Keep the existing origin when moving hosts.
-- Separated local extension packaging from website delivery. The Install page explains how to build from reviewed source.
+- Separated local extension packaging from website delivery. The [Install page](https://minutes.benbenlabs.com/download/) lists available versions, checksums and recovery steps.
 - Reworked temporary memory handling during encrypted backup. Existing capacity and recovery limitations still apply.
 - Documented [timer delays and high memory use during large library recovery](KNOWN_ISSUES.md). The owner waived these two release checks for 3.0.1. Both limitations remain open. Live services and capture are unverified.
 
-## 3.0.0 · Earlier review
+## 3.0.0 · Transcript imports and help
 
 ### Added
 
@@ -22,8 +22,8 @@ Microsoft Teams on the web is the only implemented live integration. Google Meet
 
 ### Verification limits
 
-The local review used fictional examples and simulated services. Live Teams behavior, real provider acceptance, native permission prompts and billing remain unverified for this candidate. The throttled responsiveness check missed its target. Larger recovery failures remain open despite smaller successful runs. Accessibility testing is paused.
+Tests used fictional examples and simulated services. Live Teams behavior, real provider acceptance, native permission prompts and billing remain unverified. The throttled responsiveness check missed its target. Larger recovery failures remain open despite smaller successful runs. Accessibility testing is paused.
 
 ### Before upgrading
 
-Back up the original vault and project files. Verify a representative restore in a separate profile. Read the [installation and rollback instructions](docs/INSTALL.md). No store or hosted release is announced here.
+Back up the original vault and project files. Verify a representative restore in a separate profile. Read the [installation and rollback instructions](docs/INSTALL.md).

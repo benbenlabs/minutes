@@ -52,8 +52,15 @@ export function LegalPage({ title, children }: LegalPageProps) {
         {children}
       </article>
       <footer className="mt-5 space-y-2 text-sm text-muted">
-        <p>Minutes by Benben Labs</p>
+        <p>
+          Minutes by{" "}
+          <a className="text-accent-text underline underline-offset-2" href="https://benbenlabs.com/">
+            Benben Labs
+          </a>
+        </p>
         <div className="flex flex-wrap gap-x-5 gap-y-2 text-accent-text underline-offset-2 [&_a]:underline">
+          <a href="/overview/">About Minutes</a>
+          <a href="https://github.com/benbenlabs/minutes">GitHub</a>
           <a href="/licenses/">Licenses and credits</a>
           <a href="/licenses/license.txt">Mozilla Public License 2.0</a>
           <a href="/licenses/notice.txt">Project notice</a>

@@ -489,10 +489,20 @@ function ReviewContent() {
             Changelog
           </Link>
           <a
-            href="https://benbenlabs.com"
+            href="https://github.com/benbenlabs/minutes"
+            target="_blank"
+            rel="noopener noreferrer"
             className="min-h-8 content-center underline-offset-4 hover:text-fg hover:underline"
           >
-            Minutes by Benben Labs
+            GitHub<span className="sr-only"> (new tab)</span>
+          </a>
+          <a
+            href="https://benbenlabs.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-8 content-center underline-offset-4 hover:text-fg hover:underline"
+          >
+            Minutes by Benben Labs<span className="sr-only"> (new tab)</span>
           </a>
         </footer>
         <TeamsDialog open={teamsOpen && !conflict} onOpenChange={setTeamsOpen} />

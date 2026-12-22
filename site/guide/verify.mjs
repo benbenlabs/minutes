@@ -8,7 +8,8 @@ const failures = [];
 const check = (condition, message) => { if (!condition) failures.push(message); };
 const site = process.argv.indexOf("--site");
 const root = site === -1 ? null : resolve(process.argv[site+1]);
-const routes = new Set(["../","../overview/","../demo/"]);
+const routes = new Set(["../","../overview/","../demo/","../download/"]);
+const external = new Set(["https://benbenlabs.com/","https://github.com/benbenlabs/minutes"]);
 const manifest = JSON.parse(read("../../manifest.json"));
 const web = read("index.html");
 const offline = read("../../guide.html");
@@ -76,6 +77,8 @@ function inspect(html, standalone) {
     if (link.startsWith("#")) {
       check(targets.has(link.slice(1)),`Missing ${variant} target ${link}`);
       seen.add(link);
+    } else if (!standalone && external.has(link)) {
+      seen.add(link);
     } else {
       check(!standalone && routes.has(link),`Unexpected ${variant} route ${link}`);
       if (root && link === "../" && process.argv.includes("--server-entry")) {
@@ -85,7 +88,7 @@ function inspect(html, standalone) {
     }
   }
   if (!standalone) {
-    for (const link of routes) check(seen.has(link),`Missing product route ${link}`);
+    for (const link of [...routes, ...external]) check(seen.has(link),`Missing product route ${link}`);
     for (const g of groups) check(seen.has("#"+g.id) && html.includes(`data-nav="${g.id}"`),`Missing navigation to ${g.id}`);
     for (const row of index) check(targets.has(row.id),`Bad search destination ${row.id}`);
     for (const [,id] of html.matchAll(/\bdata-copy="([^"]+)"/g)) check(targets.has(id),`Invalid section link ${id}`);

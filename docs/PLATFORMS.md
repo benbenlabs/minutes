@@ -1,6 +1,6 @@
 # Meeting platforms and transcript imports
 
-**Minutes by Benben Labs · 3.0.1 source preview.** Start with **New note**, **Try a sample** or **Import transcript**. No provider account is needed. See the [illustrated guide](https://minutes.benbenlabs.com/guide/) for [Teams](https://minutes.benbenlabs.com/guide/#t07), [Google Meet](https://minutes.benbenlabs.com/guide/#t08) and [Zoom](https://minutes.benbenlabs.com/guide/#t09).
+**Minutes by Benben Labs · 3.0.1.** Start with **New note**, **Try a sample** or **Import transcript**. No provider account is needed. See the [illustrated guide](https://minutes.benbenlabs.com/guide/) for [Teams](https://minutes.benbenlabs.com/guide/#t07), [Google Meet](https://minutes.benbenlabs.com/guide/#t08) and [Zoom](https://minutes.benbenlabs.com/guide/#t09).
 
 Get permission from the organizer and participants before retaining or sharing any content. Follow organizational rules and platform controls. If someone declines or withdraws permission, leave capture off or stop it. Visible captions alone do not establish permission to save them. Check separately before using images, tab audio or external services.
 
@@ -14,7 +14,7 @@ Get permission from the organizer and participants before retaining or sharing a
 | Other sources | None | General TXT, VTT or SRT | Confirm the preview, speaker labels and start time before import. |
 | Minutes archives | None | Use the existing Library or project restore workflow | Keep the original file and its own unlock method. |
 
-The candidate was exercised with synthetic captions, import examples, slides and simulated providers. Actual exports can vary by client, language, account and administrator settings. Live Teams behavior, native permission prompts, real provider access, accuracy, costs and performance remain unverified. The independent synthetic capture adapter is a development tool. Proposed integrations below are outside this build.
+Tests used synthetic captions, import examples, slides and simulated providers. Actual exports can vary by client, language, account and administrator settings. Live Teams behavior, native permission prompts, real provider access, accuracy, costs and performance remain unverified. The independent synthetic capture adapter is a development tool. Proposed integrations below are outside this build.
 
 ## Microsoft Teams on the web
 
@@ -62,7 +62,7 @@ An illustrative transcript-only prototype could take one engineer 4–7 weeks. N
 ## File handling and next steps
 
 - **General** preserves each nonblank TXT line, including embedded timestamps. The named presets accept `Name: words` with or without elapsed offsets. Keep one consistent timed or untimed layout. Only Meet accepts standalone time markers. Use elapsed time from the entered start throughout. Plain text does not supply cue end times. For wall-clock stamps, irregular rows, mixed speakers or uncertain text, switch to General and check the literal lines.
-- Choose UTF-8 files up to 2 MiB. The parser has upper bounds of 10,000 turns, 512 unique names and 60,000 lines, with 16,000 UTF-16 units per line or cue. These limits do not establish reliable performance at that size. Candidate testing is capped at 2,000 turns per workload. Encoded archive size can impose a tighter limit. Check subtitle numbering and ordered timestamps. Separate subtitle cues with blank lines. Convert other formats only with permission.
+- Choose UTF-8 files up to 2 MiB. The parser has upper bounds of 10,000 turns, 512 unique names and 60,000 lines, with 16,000 UTF-16 units per line or cue. These limits do not establish reliable performance at that size. Testing for 3.0.1 is capped at 2,000 turns per workload. Encoded archive size can impose a tighter limit. Check subtitle numbering and ordered timestamps. Separate subtitle cues with blank lines. Convert other formats only with permission.
 - Inspect the preview for overlapping cues, missing speakers and repeated remarks. Distinct source lines remain distinct even when speech repeats. Correct display names without changing the original labels. Enter the title and start, using UTC for ambiguous local times. Import creates a new ended meeting. File provenance does not certify coverage or speaker identity.
 - Keep the original, especially if a save is unconfirmed. Retry in the same preview to check the original operation. Starting again creates a different copy. Find the result in Library, review its turns, confirm decisions and actions against their evidence, then generate minutes or a follow-up draft. Link the meeting to a project to retain related work. Use a project backup for reviews, slides and task history. An encrypted library copy covers a different set of records.
 

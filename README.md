@@ -2,7 +2,7 @@
 
 **Write a note, organize a transcript, and follow a decision back to the words that prompted it.** Minutes is a free, local-first Chrome extension with an optional browser companion. Use it for personal notes, classes, interviews or team meetings. The core tools need no Minutes account, subscription or AI provider. There are no ads or default telemetry.
 
-**3.0.1 is a source preview.** Build the extension locally. No 3.0.1 binary or store release is included. Start in a fresh browser profile with fictional content. Keep the original copy of anything you import.
+**This repository contains Minutes 3.0.1.** Check the [Chrome installation page](https://minutes.benbenlabs.com/download/) for available versions and checksums. You can also [build this version locally](docs/INSTALL.md). Start in a fresh browser profile with fictional content. Keep the original copy of anything you import.
 
 > **[Known issues in 3.0.1](KNOWN_ISSUES.md)** — Updates can lag under heavy browser load. Restoring a large library can use substantial memory. Check saved words during capture and verify a backup in a separate profile before replacing the original.
 
@@ -13,7 +13,7 @@
 | Start with | What to try |
 | --- | --- |
 | A blank page | Write a note or pick an outline. Try the built-in sample to see a recap before setting up a vault. |
-| An authorized Microsoft Teams web meeting | Try the caption capture workflow, check the save indicator and bookmark a remark. Live operation remains unverified for this candidate. Slides need separate approval. |
+| An authorized Microsoft Teams web meeting | Try the caption capture workflow, check the save indicator and bookmark a remark. Live operation remains unverified for 3.0.1. Slides need separate approval. |
 | A Google Meet or Zoom transcript | Choose **Import transcript**, select the source, then preview named text or a supported subtitle file. These platforms are import-only. |
 | A follow-up | Review evidence, correct speakers, confirm decisions and tasks, then draft an email. You choose what to send. |
 | A recurring project | Connect related meetings, review open work and prepare the next agenda. Keep an encrypted project backup. |
@@ -49,6 +49,6 @@ Read [Contributing](CONTRIBUTING.md), [Governance](GOVERNANCE.md) and the [Code 
 
 ## License and attribution
 
-The [Mozilla Public License 2.0](LICENSE) covers first-party source code for the extension, companion, site, guide software, tests and build scripts, except where separately identified. See [NOTICE](NOTICE) for the scope and exceptions. The hosted preview links to its source under Licenses.
+The [Mozilla Public License 2.0](LICENSE) covers first-party source code for the extension, companion, site, guide software, tests and build scripts, except where separately identified. See [NOTICE](NOTICE) for the scope and exceptions. The [Licenses page](https://minutes.benbenlabs.com/licenses/) links to the source for the hosted version.
 
 Keep the [runtime credits](NOTICE) and [third-party notices](THIRD_PARTY_NOTICES.md) with the material they cover. The studio logo, product icon, brand artwork and official distribution identity are separate from the code license. See [brand guidance](TRADEMARKS.md) for attribution and forks and [maintainer instructions](docs/MAINTAINERS.md) for release review.

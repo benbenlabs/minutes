@@ -275,19 +275,19 @@
       {
         "id": "update",
         "title": "Compare releases in separate profiles",
-        "intro": "Keep the known working version with its own data. Try this preview separately with fictional notes.",
+        "intro": "Keep the known working version with its own data. Try the new version separately with fictional notes.",
         "steps": [
           [
             "Save first",
-            "Finish edits and wait for confirmation. End capture, verify a whole-library backup and keep a separate project file where needed. Record the version under *chrome://extensions*."
+            "Finish edits and wait for confirmation. End capture, verify a whole-library backup and keep a separate project file where needed. Record the version, extension ID and folder under *chrome://extensions*."
           ],
           [
-            "Check the candidate",
-            "Read its installation and migration notes. Keep the previous folder. Compare the local package with its supplied checksums and review new permissions before loading it."
+            "Check the new version",
+            "Keep the previous folder untouched. Check the new ZIP against its SHA-256 checksum. Read the installation instructions and any new permissions before loading it."
           ],
           [
             "Try a clean profile",
-            "Load the unpacked folder in a fresh profile, create a new vault and work with a fictional note. Restore a matching synthetic backup only in a compatible reader. Verify a citation and reopen after a restart."
+            "Extract the ZIP into a new folder and load it in a fresh profile. Create a vault and try a fictional note. Restore a copy of a compatible backup there. Check the meeting count, last words and attachments after restarting."
           ],
           [
             "Return safely",
@@ -296,7 +296,7 @@
         ],
         "tip": [
           "Missing notes after an update",
-          "Check the profile, extension entry and vault. A separate unpacked installation can have separate storage. Preserve both installations and avoid resetting data while you investigate."
+          "Check the profile, extension ID and vault. Changing the unpacked folder can change the extension ID and leave your original vault out of view. Preserve both installations and avoid resetting data while you investigate."
         ]
       }
     ],
@@ -365,7 +365,7 @@
           ],
           [
             "Identify the feature",
-            "Read the support and contribution files in your source copy. Note the build, browser and platform. Check known issues. Use a fresh profile and fictional examples."
+            "Check known issues at minutes.benbenlabs.com/known-issues. Record your Minutes version, browser and operating system. Reproduce the problem in a fresh profile with fictional examples."
           ],
           [
             "Describe a small example",
@@ -373,15 +373,15 @@
           ],
           [
             "Report a bug or suggest a feature",
-            "Use GitHub Issues in benbenlabs/minutes for ordinary bugs, compatibility reports, suggestions and feature requests. Check SUPPORT.md first. Leave out real data, credentials, recovery keys, private screenshots and backup files."
+            "Use github.com/benbenlabs/minutes/issues for ordinary bugs, compatibility reports, suggestions and feature requests. Leave out real data, credentials, recovery keys, private screenshots and backup files."
           ],
           [
             "Keep security reports confidential",
-            "Use the private vulnerability reporting form in the Security tab of benbenlabs/minutes on GitHub. If it is unavailable, follow SECURITY.md. Never put sensitive details in email or public issues."
+            "Use the private vulnerability reporting form in the Security tab of benbenlabs/minutes on GitHub. If it is unavailable, ask support for a confidential channel without sharing incident details. Never put sensitive details in email or public issues."
           ],
           [
             "Propose a correction",
-            "For a documentation change, include the topic link and the control label. For code, follow CONTRIBUTING.md, update the affected guide topic and include focused local verification. Check the project’s release status before submitting."
+            "Include the topic link, the control label and the change you suggest. Contributors can find the contribution guidelines in the Minutes repository on GitHub."
           ]
         ],
         "tip": [

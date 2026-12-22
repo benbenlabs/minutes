@@ -103,15 +103,19 @@
       {
         "id": "steps",
         "title": "Use a separate Chrome profile",
-        "intro": "Use the 3.0.1 preview with fictional content in a fresh profile. Leave your regular installation in place. Live meetings and provider connections are unverified.",
+        "intro": "These steps cover 3.0.1. Check the version on the download page first. Earlier versions may have different features. Keep your regular installation and try fictional content in a fresh profile. Live meetings and provider connections are unverified.",
         "steps": [
           [
-            "Create a test profile",
+            "Create a separate profile",
             "Open the Chrome profile menu. Add a new profile, continue without signing in and keep sync off. Give it a name you will recognize, such as Minutes practice. You need Chrome 116 or newer."
           ],
           [
-            "Find the folder",
-            "Build from the 3.0.1 source using *docs/INSTALL.md*. Extract the ZIP from *dist/* to a new folder. Find the folder containing *manifest.json* at its top level. Keep the folder in a stable location."
+            "Check the ZIP",
+            "See minutes.benbenlabs.com/download/ for available versions. Compare the SHA-256 of your ZIP with the checksum for that version. Stop if they differ. Extract the ZIP into a new folder and keep that folder in place."
+          ],
+          [
+            "Find the manifest",
+            "Open the extracted folder. Look for *manifest.json* at the top level. If you see a single folder instead, open it and look for the manifest there."
           ],
           [
             "Load Minutes",
@@ -119,11 +123,11 @@
           ],
           [
             "Check the version",
-            "Look for *Minutes* and the version shown at the top of this article. Pin it from the Extensions menu. Click its toolbar icon to begin. An older version can mean you chose a different folder or profile."
+            "Check that *Minutes* shows the version you downloaded. If it differs, check the folder and profile before continuing. Pin Minutes from the Extensions menu and click its toolbar icon."
           ],
           [
             "Pick a first task",
-            "Try the sample before setup. Create a vault to save notes and imports. The companion website is a separate app with its own storage."
+            "In 3.0.1, choose *Try a sample* before setup. Create a vault to save notes and imports. Store its recovery key separately from your passphrase. The website keeps its own vault."
           ]
         ],
         "tip": [
@@ -331,7 +335,7 @@
       {
         "id": "steps",
         "title": "First meeting checklist",
-        "intro": "Walk through a fictional planning meeting with the sample or interactive demo. Live calls are unverified in this preview. These are the checks to make before depending on a real capture.",
+        "intro": "Walk through a fictional planning meeting with the sample or interactive demo. Live calls are unverified in 3.0.1. These are the checks to make before depending on a real capture.",
         "steps": [
           [
             "Before you begin",

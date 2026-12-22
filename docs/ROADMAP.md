@@ -1,6 +1,6 @@
 # Roadmap
 
-The 3.0.1 source preview is feature-frozen. Current priorities are capture reliability, responsiveness and recovery. The ideas below are for discussion after this review. None implies a release date or a commitment to build a feature.
+Version 3.0.1 is closed to new features. Current priorities are capture reliability, responsiveness and recovery. The ideas below are for discussion. None implies a release date or a commitment to build a feature.
 
 ## Next
 

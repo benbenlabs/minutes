@@ -91,6 +91,7 @@ function article(t,g,rules) {
     <h1>${escape(t.title)} ${copy(t.id,t.title)}</h1>
     <div class="meta"><span>${version}</span><button type="button" data-print>Print article</button></div>
     <p class="context">${prose(catalog.contexts[t.context])}</p>
+    ${t.id === "t02" || t.id === "t48" ? '<p><a data-install href="../download/">Chrome downloads and checksums</a></p>' : ""}
     ${t.sections.length>1?`<nav class="contents" aria-label="On this page">${t.sections.map(s =>
       `<a href="#${t.id}-${s.id}">${escape(s.title)}</a>`).join("")}</nav>`:""}
     ${t.sections.map(s => section(s,t.id,rules)).join("")}
@@ -172,7 +173,7 @@ export function render() {
       <h2>Common tasks</h2>
       <div class="featured">${catalog.featured.map(id=>row(byId(id))).join("")}</div>
       <p class="fine">Search works offline and stays on this page. Press <kbd>/</kbd> to start. Use ↑ and ↓ to choose a topic, Enter to open it and Esc to clear.</p>
-      <p class="fine">Keep this HTML file to read and print articles offline. Illustrations use fictional examples. Live meetings and provider connections are unverified in this preview.</p>
+      <p class="fine">Keep this HTML file to read and print articles offline. Illustrations use fictional examples. Live meetings and provider connections are unverified in 3.0.1.</p>
     </section>
     <section id="all" tabindex="-1" class="page">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Guide</a><span>›</span>All topics</nav>
@@ -180,7 +181,7 @@ export function render() {
       ${groups.map(g => `<h2><a href="#${g.id}">${escape(g.title)} ${arrow}</a></h2><div class="directory">${g.topics.map(topicLink).join("")}</div>`).join("")}
     </section>
     ${pages}
-    <footer><a href="#home">Guide home</a><a href="#all">All topics</a><a href="#t50">Get support</a><span>${attribution}</span></footer>
+    <footer><a href="#home">Guide home</a><a href="#all">All topics</a><a href="#t50">Get support</a><a href="https://github.com/benbenlabs/minutes">GitHub</a><span>${name} by <a href="https://benbenlabs.com/">${escape(catalog.source)}</a></span></footer>
   </main>
 </div>
 <dialog id="zoom"><div><button type="button" id="close">Close</button></div><figure></figure></dialog>

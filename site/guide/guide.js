@@ -17,6 +17,11 @@
 
   // The exported document also works as a lone file, away from the larger site.
   if (offline) {
+    // Keep standalone copies independent of the location of the saved guide.
+    all("[data-install]").forEach(a => {
+      a.href = "https://minutes.benbenlabs.com/download/";
+      a.textContent += " (online)";
+    });
     const local = [["#t01", "Welcome"], ["#t06", "Rehearse"], ["#t40", "Web app help"]];
     all(".product a").forEach((a,i) => {
       a.href = local[i][0];

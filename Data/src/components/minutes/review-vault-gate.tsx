@@ -409,6 +409,22 @@ export function ReviewVaultGate({
             >
               Privacy<span className="sr-only"> (new tab)</span>
             </a>
+            <a
+              href="https://github.com/benbenlabs/minutes"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-8 content-center text-sm underline underline-offset-4"
+            >
+              GitHub<span className="sr-only"> (new tab)</span>
+            </a>
+            <a
+              href="https://benbenlabs.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-8 content-center text-sm underline underline-offset-4"
+            >
+              Benben Labs<span className="sr-only"> (new tab)</span>
+            </a>
           </div>
         </section>
       )}

@@ -5,7 +5,7 @@ export const Route = createFileRoute("/changelog")({
   head: () =>
     informationHead(
       "Changelog",
-      "Review changes to Minutes hosting, backups and transcript imports before trying the 3.0.1 candidate.",
+      "See what changed in Minutes 3.0.1 and how to protect your notes before updating.",
     ),
   component: Changelog,
 });
@@ -13,19 +13,19 @@ export const Route = createFileRoute("/changelog")({
 function Changelog() {
   return (
     <LegalPage title="Changelog">
-      <h2>3.0.1 · Stabilization preview</h2>
+      <h2>3.0.1 · Backups and installation</h2>
       <p>
-        This build is a source preview. Start with fictional material in a fresh profile.
+        Try Minutes in a separate browser profile with fictional material first.
         Live Teams capture and external providers still need verification.
       </p>
       <ul>
         <li>
-          The companion now supports static hosting alongside the portable Node server. Keep
-          the same scheme, hostname and port so the browser can find your vault.
+          The companion can now run on a static website. Use the same browser profile and
+          site address, including the protocol and port, to return to your vault.
         </li>
         <li>
-          The website and Chrome extension now build as separate packages. Follow the{" "}
-          <a href="/download/">installation instructions</a> to build the extension locally.
+          The website and Chrome extension can update independently. Check the version on
+          the <a href="/download/">installation page</a> before downloading the extension.
         </li>
         <li>
           Encrypted backups now handle temporary data differently in memory. The storage and
@@ -33,12 +33,12 @@ function Changelog() {
         </li>
       </ul>
       <p>
-        The release owner waived two checks for 3.0.1. Timer delays under load and high memory
-        use during large library recovery remain open. See the{" "}
+        Timer delays under load and high memory use during large library recovery remain open.
+        We waived both checks for 3.0.1. See the{" "}
         <Link to="/known-issues">measurements and recovery precautions</Link>.
       </p>
 
-      <h2>3.0.0 · Earlier review</h2>
+      <h2>3.0.0 · Transcript imports and help</h2>
       <ul>
         <li>
           Google Meet and Zoom gained import options for authorized transcripts, including
@@ -48,10 +48,6 @@ function Changelog() {
         <li>
           The <a href="/guide/">searchable guide</a> became available offline with links from
           setup, import, settings, review and recovery.
-        </li>
-        <li>
-          Contributors gained a simulated caption source, a shared interface for capture
-          sources and tools to verify a locally built extension.
         </li>
       </ul>
       <h2>Earlier versions</h2>
@@ -76,7 +72,7 @@ function Changelog() {
 
       <h2>Before updating</h2>
       <p>
-        Before changing builds, keep the original installation. Back up your library and
+        Keep your original installation and browser profile. Back up your library and
         projects, then <a href="/guide/#t39">test recovery</a> in a separate profile. Review{" "}
         <Link to="/privacy">what optional providers receive</Link> before connecting an account.
       </p>

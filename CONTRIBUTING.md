@@ -1,6 +1,6 @@
 # Contribute to Minutes
 
-Start with a small task from the [roadmap](docs/ROADMAP.md) or describe a problem in [GitHub Issues](https://github.com/benbenlabs/minutes/issues). The 3.0.1 source preview is in feature freeze. Reproducible bug reports, fixes, compatibility notes and guide improvements are welcome. Discuss changes to permissions, data formats, providers and capture behavior before implementation. Read the [Code of conduct](CODE_OF_CONDUCT.md).
+Start with a small task from the [roadmap](docs/ROADMAP.md) or describe a problem in [GitHub Issues](https://github.com/benbenlabs/minutes/issues). Version 3.0.1 is closed to new features. Reproducible bug reports, fixes, compatibility notes and guide improvements are welcome. Discuss changes to permissions, data formats, providers and capture behavior before implementation. Read the [Code of conduct](CODE_OF_CONDUCT.md).
 
 ## Set up
 
